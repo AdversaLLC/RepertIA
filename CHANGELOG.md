@@ -4,6 +4,14 @@
 
 Estratto dalla sezione «Aggiornamenti» del manuale (src/README.md). Per ogni versione: cosa cambia, come è stata provata, cosa non è stato provato.
 
+## Non rilasciato (ramo `hailstorm/esame-recuperati`, non fa parte delle release di RepertIA)
+
+**Esame dei file recuperati col carving.** Dopo PhotoRec ogni file recuperato viene riletto dai byte (`src/forense_recuperati.py`, con il codice di controllo di custodian in `src/custodian/`): tipo dal contenuto e non dall'estensione stimata da PhotoRec, compresi i file di modelli di IA (GGUF, safetensors, PyTorch, ONNX, HDF5, pickle, npy); struttura (complete, header-size, truncated, damaged, not checkable) con lo strumento che lo dice; data scritta nel file con la sua fonte; nome proposto dal contenuto (per i file Python dal codice letto con `ast`, senza eseguirlo); duplicati per SHA-256 fra i file recuperati. I risultati vanno nella tabella `carved_esame` e in `carving/file_recuperati_esame.csv`. Nessun file viene rinominato, spostato o cancellato, e i modelli non vengono mai caricati.
+
+**Come è stato provato.** `python3 tools/prova_esame_recuperati.py` su 11 file costruiti apposta (Linux, Python 3): tutte le prove riuscite; `tools/lingua_controlla.py`: 0 testi senza traduzione.
+
+**Cosa NON è stato provato.** Un caso vero di RepertIA con PhotoRec (qui mancano pytsk3 e PhotoRec): l'aggancio in `run_carving` è stato solo letto, non eseguito. Il collaudo di RepertIA non è stato eseguito. I risultati non compaiono ancora nell'interfaccia, nella relazione, nel rapporto portatile né fra gli strumenti dell'agente. Duplicati rispetto ai file ancora presenti nel file system, quasi-duplicati e catene di versioni non sono inclusi. File ONNX, HDF5, pickle e npy: riconoscimento non coperto da questa prova.
+
 ## 3.0.8
 
 **Ultimo accesso dei file nel triage di un volume montato.** Aprire un file attraverso il sistema operativo può spostarne la data di ultimo accesso. Su Windows e su Linux RepertIA ora apre i file del volume chiedendo al sistema di non aggiornarla (Windows: `SetFileTime` sull'handle di lettura; Linux: `O_NOATIME`, che vale per il proprietario del file o per l'amministratore); macOS non ha un equivalente. Se il volume è montato in scrittura, prima di aprire un file RepertIA ne legge la data di ultimo accesso e la annota nel registro del caso (evento `ultimo_accesso_sorgente`: percorso, ultimo accesso e ultima modifica in UTC, e se l'apertura è avvenuta con la protezione), una volta per file e per sessione: il valore di partenza resta documentato anche dove il sistema lo aggiorna. Le annotazioni sono scritte a gruppi, al più 200 file per riga del registro. L'avviso alla scelta del volume, il pannello del caso e il report dicono che cosa vale per quel caso: volume montato in sola lettura, apertura protetta oppure no; il report conta i file annotati e quelli aperti senza protezione. L'elenco delle cartelle non apre i file e non ne sposta le date.

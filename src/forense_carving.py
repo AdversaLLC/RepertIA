@@ -767,4 +767,15 @@ def run_carving(case, con):
     cdir.mkdir(exist_ok=True)
     res = {"photorec": run_photorec(case, con, cdir), "bulk_extractor": run_bulk(case, con, cdir),
            "dir": str(cdir), "ts": now()}
+    if res["photorec"]:
+        # esame dei file recuperati (tipo dal contenuto, struttura, duplicati): non tocca i file, e se non riesce
+        # il carving resta valido
+        try:
+            import forense_recuperati
+            res["esame"] = forense_recuperati.esamina(case.root, con, cdir)
+            if res["esame"]:
+                print(tr("Esame dei file recuperati: {n} file; ").format(n=res["esame"]["file"])
+                      + ", ".join(f"{k} {v}" for k, v in res["esame"]["conti"].items()))
+        except Exception as e:  # noqa: BLE001
+            print(tr("Attenzione: ") + tr("Esame dei file recuperati non riuscito: {e}").format(e=e))
     return res if (res["photorec"] or res["bulk_extractor"]) else None

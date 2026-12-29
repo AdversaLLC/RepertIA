@@ -6365,5 +6365,7 @@
  "sistema operativo in evidenza: riga per Riepilogo e report con versione, data e fonte dichiarata": "operating system highlighted: line for Summary and report with version, date and declared source",
  "avvio portatile: dichiarato nell'ambiente del caso e nel report solo quando RepertIA è partito così": "portable start: declared in the case environment and in the report only when RepertIA was started that way",
  "Conto gli elementi che il report può includere…": "Counting the items the report can include…",
- "Nei casi grandi la prima volta può richiedere qualche minuto; poi la finestra si apre subito, finché il caso non cambia.": "In large cases the first time may take a few minutes; after that the window opens at once, until the case changes."
+ "Nei casi grandi la prima volta può richiedere qualche minuto; poi la finestra si apre subito, finché il caso non cambia.": "In large cases the first time may take a few minutes; after that the window opens at once, until the case changes.",
+ "Esame dei file recuperati: {n} file; ": "Examination of the recovered files: {n} files; ",
+ "Esame dei file recuperati non riuscito: {e}": "Examination of the recovered files failed: {e}"
 }

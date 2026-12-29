@@ -5,6 +5,14 @@ full; earlier versions are summarised (details in the Italian change log).*
 
 For every version: what changes, how it was tested, what was not tested.
 
+## Unreleased (branch `hailstorm/esame-recuperati`, not part of RepertIA's releases)
+
+**Examination of the files recovered by carving.** After PhotoRec every recovered file is read again from its bytes (`src/forense_recuperati.py`, with custodian's checking code in `src/custodian/`): type from the content and not from the extension estimated by PhotoRec, including AI model files (GGUF, safetensors, PyTorch, ONNX, HDF5, pickle, npy); structure (complete, header-size, truncated, damaged, not checkable) with the tool that says so; date written in the file with its source; name proposed from the content (for Python files from the code read with `ast`, without running it); duplicates by SHA-256 among the recovered files. The results go into the `carved_esame` table and into `carving/file_recuperati_esame.csv`. No file is renamed, moved or deleted, and models are never loaded.
+
+**How it was tested.** `python3 tools/prova_esame_recuperati.py` on 11 purpose-built files (Linux, Python 3): all checks passed; `tools/lingua_controlla.py`: 0 texts without translation.
+
+**What was NOT tested.** A real RepertIA case with PhotoRec (pytsk3 and PhotoRec are missing here): the hook in `run_carving` was only read, not run. RepertIA's acceptance test was not run. The results do not yet appear in the interface, in the report, in the portable report or among the agent's tools. Duplicates against files still present in the file system, near-duplicates and version chains are not included. ONNX, HDF5, pickle and npy files: recognition not covered by this test.
+
 ## 3.0.8
 
 **Last access of files in the triage of a mounted volume.** Opening a file through the operating system can move its last access date. On Windows and Linux RepertIA now opens the files of the volume asking the system not to update it (Windows: `SetFileTime` on the read handle; Linux: `O_NOATIME`, which applies to the owner of the file or to the administrator); macOS has no equivalent. If the volume is mounted read-write, before opening a file RepertIA reads its last access date and records it in the case log (event `ultimo_accesso_sorgente`: path, last access and last modification in UTC, and whether the file was opened with the protection), once per file and per session: the starting value stays documented even where the system updates it. The records are written in groups, at most 200 files per log line. The notice shown when the volume is chosen, the case panel and the report say what applies to that case: volume mounted read-only, protected opening or not; the report counts the files recorded and those opened without protection. Listing the folders does not open the files and does not move their dates.
