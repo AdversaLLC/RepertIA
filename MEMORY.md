@@ -23,10 +23,25 @@ Short, dated, factual. Newest first. Update it when a decision is made or a test
   2.0 GB) are all reported as `pytorch`, AI model, structure `complete`, read by header and zip directory only.
 - Code graph: `tools/codegraph.py` (tree-sitter) built over RepertIA, the uploads, Just.jl and craft-anything.
 
+### Hailstorm builds (found and tested 2026-12-29)
+- 2026-12-17 build rebuilt from the bundle: 214 of 215 files match its own `MANIFEST.sha256`; missing
+  `docs/EXPERIENCE.md`. The original tarball was not in the bundle.
+- 2026-12-14 build tarball found intact; SHA-256 starts `56409037` as recorded (spec 007).
+- Tests on the rebuilt 12-17 tree: recsort 86 passed; Julia core 28 of 28; recoverx `cargo test` 16 passed and
+  1 ignored; recoverkit 2 passed (with `RECOVERX` set); filehunter 17 passed and 1 skipped (after installing
+  gguf, safetensors, pyzipper, onnx, py7zr, h5py). `finder/test_find_docs.py` cannot run: it imports
+  `test_find_py`, which the build does not contain.
+- Real run: `hailstorm recover-sort` on a FAT16 image with two deleted files kept both (hash and source checks
+  pass), `verify` found 0 problems, the image was unchanged.
+- `caine_python_recovery.sh` v2.0.0 on the same kind of image: both deleted files recovered byte-identical,
+  notebook valid, carving completed, image unchanged. Not tested on NTFS, ext4 or real devices.
+- These engines are not in this repository yet; they were delivered as `recovery-sorting-programs.zip`.
+
 ### Set up, not yet used
 - Julia 1.12.0 in the build sandbox; Just.jl 0.1.1 installs and precompiles (needs `scryer-prolog` and `swipl` on
   the path to answer questions).
-- Scryer Prolog and Hayabusa 4.6.1 were building from source when this was written. SWI-Prolog: not installed.
+- Scryer Prolog built from source; SWI-Prolog installed. Hayabusa 4.6.1 built from the upload and starts, but
+  refuses to process logs without its `rules/config` folder, which is a separate repository.
 - BMad Deep Recon configured; no report written yet.
 
 ### Not checked
@@ -39,7 +54,11 @@ Short, dated, factual. Newest first. Update it when a decision is made or a test
 - Just.jl (`754706a`): 8 source files, 1,070 lines; runs each question on SWI-Prolog and Scryer and checks they agree.
 - craft-anything (`6e11ce4`): Rust, about 346,000 lines; studies an app and has an agent rebuild it clean-room.
 - Uploads unpack to 7,719 files. The two PIDSMaker zips are identical. The two Marquez copies differ in 76 files.
-- Still missing: the earlier Hailstorm engines (recoverx, filehunter, recoverkit, recsort).
+- The earlier Hailstorm engines were found in the knowledge bundle (four zips, 25,300 files). See below.
+- `julog-beta3.tar.gz` is JULog, a Java logging library from 2002. It is not Julog.jl.
+- The Just.jl proof package (2026-12-28): 122 of 122 file hashes match and the list's fingerprint matches the
+  statement. `STATEMENT.txt.asc` is not in the zip, so the signature was not checked. Its `work/just-code-better`
+  folder holds more than the GitHub repository (skills, tests, a package); not yet read.
 
 ### Open questions for the owner
 - New project name?
