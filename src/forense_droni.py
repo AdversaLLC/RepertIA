@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0): voli dei droni in ogni caso: estrazioni (cartella, zip, tar) e copie forensi delle memorie.
+"""JustInTime (3.0): voli dei droni in ogni caso: estrazioni (cartella, zip, tar) e copie forensi delle memorie.
 
 Fonti: registri TXT delle app DJI letti da ALEAPP (versioni 1-12; dalla 13 la telemetria è cifrata e NON si legge: non si
 contatta DJI e non si tocca la cifratura, resta solo il riepilogo), sottotitoli .SRT dei video DJI, CSV di Litchi e Airdata,

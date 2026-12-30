@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
 """
-forense_estesa.py - Analisi estese di RepertIA (By silvexe).
+forense_estesa.py - Analisi estese di JustInTime (By silvexe).
 
 Completano l'analisi del file system con il contenuto che TSK da solo non mostra:
   archivi   ZIP, RAR, 7z, tar, gz, cab, iso... (7-Zip) e posta elettronica (PST/OST con
@@ -59,7 +59,7 @@ ADDONS_EXT = {
     "trascrizione": N_("trascrizione automatica degli audio"),
     "mosaico": N_("mosaico dei video (fotogrammi a intervalli regolari)"),
 }
-# moduli Python (inclusi nei pacchetti di RepertIA) necessari a ciascuna analisi
+# moduli Python (inclusi nei pacchetti di JustInTime) necessari a ciascuna analisi
 NEEDS = {"archivi": ("pypff",), "artefatti": ("pyregf", "pyscca", "pylnk", "pyolecf"),
          "vss": ("pyvshadow", "pytsk3"), "anomalie": (), "ocr": (), "phash": ("PIL",),
          "trascrizione": (), "mosaico": ("PIL",)}
@@ -996,13 +996,13 @@ def run(case, con, what):
     if miss:
         py = None if os.environ.get("REPERTIA_NO_REEXEC") else bundled_python_with(miss)
         if py:
-            print(tr("Uso il Python incluso in RepertIA ({py}) per {v1}.").format(py=py, v1=tr(ADDONS_EXT[what])), flush=True)
+            print(tr("Uso il Python incluso in JustInTime ({py}) per {v1}.").format(py=py, v1=tr(ADDONS_EXT[what])), flush=True)
             con.commit()
             r = subprocess.run([py, "-u", str(HERE / "forense_agent.py"), "prepara", "--case", str(case.root),
                                 "--aggiungi", what], env=dict(os.environ, REPERTIA_NO_REEXEC="1"))
             return "altro" if r.returncode == 0 else False
         if what != "archivi":
-            print(tr("Mancano i moduli Python {v1}: avvia RepertIA dall'app (Mac) o dall'installazione "
+            print(tr("Mancano i moduli Python {v1}: avvia JustInTime dall'app (Mac) o dall'installazione "
                      "(Windows), che li includono.").format(v1=', '.join(miss)), flush=True)
             return False
         print(tr("libpff non disponibile: i PST/OST non verranno aperti (archivi, mbox ed EML sì)."), flush=True)
@@ -1241,7 +1241,7 @@ def report_md(case):
             for t, d in sysrows:
                 L.append(f"- {t}" + (f" ({d})" if d else ""))
             if m.get("fuso_dispositivo") and any(t.startswith("Fuso orario:") for t, _ in sysrows):
-                L.append(tr("- Fuso usato in RepertIA per le date FAT/exFAT e per i valori in ora locale del registro: "
+                L.append(tr("- Fuso usato in JustInTime per le date FAT/exFAT e per i valori in ora locale del registro: "
                             "{v1}. Controllare che coincida con il «Fuso orario» del sistema indicato sopra.").format(v1=fa.fuso_testo(m)))
             if m.get("installazioni_windows") and len(m["installazioni_windows"]) > 1:
                 L.append(tr("- Installazioni di Windows analizzate: ") + ", ".join(
@@ -1257,7 +1257,7 @@ def report_md(case):
             cnt = dict(con.execute("SELECT cat, COUNT(*) FROM artifacts GROUP BY cat").fetchall())
             lbl = dict(ART_CATS, messaggi=N_("Messaggi delle chat")) if fa.is_mobile(case) else ART_CATS   # smartphone (2.20)
             L += ["", tr("Elementi raccolti: ") + ", ".join(f"{tr(lbl.get(k, k))} {v}" for k, v in cnt.items()) +
-                  tr(". L'elenco completo è nella sezione Artefatti di sistema di RepertIA e nel report portatile."), ""]
+                  tr(". L'elenco completo è nella sezione Artefatti di sistema di JustInTime e nel report portatile."), ""]
         if "archivi" in est:
             a = est["archivi"]
             L += [tr("## Archivi e posta elettronica"), "",
@@ -1271,7 +1271,7 @@ def report_md(case):
             L += [tr("## Mosaico dei video"), "",
                   tr("- Video trovati: {v}; mosaici preparati: {f} ({n} fotogrammi presi a intervalli regolari, ognuno con il suo "
                      "istante), in `estratti/mosaici/`.").format(v=mo.get("video", 0), f=mo.get("fatti", 0), n=mo.get("fotogrammi", 16)),
-                  tr("- Il mosaico è un aiuto per la consultazione prodotto da RepertIA: il reperto è il video, e quello che accade "
+                  tr("- Il mosaico è un aiuto per la consultazione prodotto da JustInTime: il reperto è il video, e quello che accade "
                      "fra un fotogramma e l'altro non si vede."), ""]
         if fa.table_exists(con, "anomalies"):
             rows = con.execute("SELECT kind, path, detail FROM anomalies WHERE kind <> 'volume' ORDER BY sev DESC, kind, path LIMIT 300").fetchall()
@@ -1494,10 +1494,10 @@ def agent_tools(case):
             txt += "\n\n" + tr("Intestazioni di trasporto originali: assenti nel file (Received, Message-ID e indirizzi IP "
                                 "non disponibili).")
         if any(x in str(fmt or "").upper() for x in ("PST", "OST", "MSG")):       # «PST/OST», «MSG»
-            txt += "\n" + (tr("Se esportata, questa mail diventa un .eml RICOSTRUITO da RepertIA (il formato {f} non contiene "
-                              "la mail come file): in cima riporta queste intestazioni, il resto lo ricompone RepertIA; la "
+            txt += "\n" + (tr("Se esportata, questa mail diventa un .eml RICOSTRUITO da JustInTime (il formato {f} non contiene "
+                              "la mail come file): in cima riporta queste intestazioni, il resto lo ricompone JustInTime; la "
                               "loro copia esatta va nel file _{intest}.txt accanto.") if (hdr or "").strip()
-                           else tr("Se esportata, questa mail diventa un .eml RICOSTRUITO da RepertIA (il formato {f} non contiene "
+                           else tr("Se esportata, questa mail diventa un .eml RICOSTRUITO da JustInTime (il formato {f} non contiene "
                                    "la mail come file), senza intestazioni originali.")).format(
                 f=fmt, intest=tr("intestazioni_ORIGINALI"))
         return fa.clip(txt)
@@ -1651,7 +1651,7 @@ def agent_tools(case):
 
     def read_invoice(invoice_id: int, start: int = 0) -> str:
         """Tutti i dati di una fattura elettronica: cedente e cessionario con sede, trasmissione, righe con quantità e
-        prezzi, riepilogo IVA, pagamenti (modalità, scadenza, IBAN), allegati con nome e SHA-256. È una resa di RepertIA
+        prezzi, riepilogo IVA, pagamenti (modalità, scadenza, IBAN), allegati con nome e SHA-256. È una resa di JustInTime
         dei dati scritti nel file: l'originale è il file XML, che si cita con offset e inode (o con il file firmato che
         lo contiene). Totali e dati non sono verificati.
 
@@ -1737,9 +1737,9 @@ def prompt_extra(case):
                           "nome. Il Ccn c'è solo se il file lo conserva (di solito nella posta inviata). read_email mostra "
                           "le intestazioni di trasporto originali quando il file le ha (nei PST/OST spesso mancano nella "
                           "posta inviata): Received, Message-ID e indirizzi IP si leggono solo da lì. Una mail di PST/OST "
-                          "o MSG esportata dall'analista è un .eml RICOSTRUITO da RepertIA (nome con _{ric}), non il "
+                          "o MSG esportata dall'analista è un .eml RICOSTRUITO da JustInTime (nome con _{ric}), non il "
                           "messaggio originale byte per byte: in cima riporta le intestazioni di trasporto originali, se il "
-                          "file le ha, mentre corpo, struttura MIME e allegati li ricompone RepertIA; la copia esatta delle "
+                          "file le ha, mentre corpo, struttura MIME e allegati li ricompone JustInTime; la copia esatta delle "
                           "intestazioni come registrate nel file è il _{intest}.txt accanto, citato con il suo SHA-256 nel "
                           ".eml: per IP e catena Received cita quel file e il file di posta. _{orig} sono solo i file "
                           "copiati così come sono nel reperto (.eml, .msg). Tu non esporti mail: le esporta l'analista "
@@ -1758,8 +1758,8 @@ def prompt_extra(case):
                           b=d.get("bus") or "", mo=d.get("modello") or "?", s=d.get("seriale") or "?",
                           r=tr("sì") if d.get("sola_lettura") else tr("no")))
     ro = case.meta.get("raccolta_origine")
-    if ro:                              # (3.0.7) sorgente logica nata da una raccolta in archivio di RepertIA
-        out.append(tr("- La sorgente è una raccolta fatta con RepertIA il {d} da «{s}»: contiene solo i file scelti da chi l'ha "
+    if ro:                              # (3.0.7) sorgente logica nata da una raccolta in archivio di JustInTime
+        out.append(tr("- La sorgente è una raccolta fatta con JustInTime il {d} da «{s}»: contiene solo i file scelti da chi l'ha "
                       "fatta. Percorso, stato (cancellato o no) e date dei file sono quelli della sorgente d'origine, presi dal "
                       "manifest dell'archivio; file_metadata riporta anche inode, offset e SHA-256 che il file aveva alla "
                       "raccolta.").format(d=ro.get("data_utc") or "?", s=(ro.get("sorgente") or {}).get("descrizione") or "?"))

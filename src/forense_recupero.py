@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0): record cancellati nei database SQLite, letti dai byte di una copia di lavoro.
+"""JustInTime (3.0): record cancellati nei database SQLite, letti dai byte di una copia di lavoro.
 
 Sono risultati DA VERIFICARE: non sono mai mescolati alle righe del database. Si accetta una lettura solo se i conti
 delle lunghezze tornano; se ne restano più d'una, il record è «ambiguo» e non vale come recupero. Livelli:

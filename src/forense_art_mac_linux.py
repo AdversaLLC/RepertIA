@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - cronologia dei browser (tutti i sistemi) e artefatti di macOS e Linux.
+"""JustInTime - cronologia dei browser (tutti i sistemi) e artefatti di macOS e Linux.
 
 (3.0.4) Codice spostato da forense_estesa.py senza modifiche, per avere file più corti. Si carica tramite
 forense_estesa, che ne riesporta i nomi: gli altri moduli continuano a usare «fe.<nome>». I nomi che possono

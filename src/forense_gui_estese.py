@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - interfaccia, analisi estese: risultati, anteprime, azioni.
+"""JustInTime - interfaccia, analisi estese: risultati, anteprime, azioni.
 
 (3.0.4) Codice spostato da forense_gui.py senza modifiche, per avere file più corti. Si carica tramite
 forense_gui, che ne riesporta i nomi: gli altri moduli continuano a usare «G.<nome>». I nomi che possono

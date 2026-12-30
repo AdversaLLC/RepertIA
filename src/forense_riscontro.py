@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - riscontro con altri strumenti forensi (By silvexe).
+"""JustInTime - riscontro con altri strumenti forensi (By silvexe).
 
 Confronta l'elenco dei file del caso con un elenco esportato da un altro strumento sulla STESSA copia
 forense (Autopsy, FTK Imager, X-Ways, EnCase, Magnet AXIOM, Sleuth Kit `fls -m`…): file trovati da
 entrambi, con hash uguale o diverso, file trovati da uno solo, stato «cancellato» discordante.
 È il riscontro con un secondo strumento da citare nel verbale: lo strumento esterno legge la copia per
-conto suo, quindi un hash uguale è una conferma indipendente del contenuto estratto da RepertIA.
+conto suo, quindi un hash uguale è una conferma indipendente del contenuto estratto da JustInTime.
 
 Formati riconosciuti da soli (CSV con `,` `;` o tabulazione, anche UTF-16):
 - FTK Imager «Export File Hash List»       (MD5, SHA1, FileNames)
@@ -216,7 +216,7 @@ def riscontro(case, ext_path, strumento="", progress=None):
         notes = []
         if r["deleted"] is not None and bool(dele) != r["deleted"]:
             stats["cancellato_discorde"] += 1
-            notes.append(tr("cancellato: RepertIA {v1}, altro strumento {v2}").format(v1=tr('sì') if dele else tr('no'), v2=tr('sì') if r['deleted'] else tr('no')))
+            notes.append(tr("cancellato: JustInTime {v1}, altro strumento {v2}").format(v1=tr('sì') if dele else tr('no'), v2=tr('sì') if r['deleted'] else tr('no')))
         if r["size"] is not None and size is not None and r["size"] != size:
             stats["dimensione_diversa"] += 1
             notes.append(tr("dimensione {size} contro {size2}").format(size=size, size2=r['size']))
@@ -230,7 +230,7 @@ def riscontro(case, ext_path, strumento="", progress=None):
         else:
             stats["hash_diverso"] += 1
             esito = tr("HASH DIVERSO")
-            notes.append("; ".join(tr("{a} RepertIA {y} / altro {x}").format(a=a, y=y, x=x) for a, x, y in cmp_ if x != y))
+            notes.append("; ".join(tr("{a} JustInTime {y} / altro {x}").format(a=a, y=y, x=x) for a, x, y in cmp_ if x != y))
         out.append((esito, r["path"], fpath, f"{part}/{inode}", ", ".join(a for a, _x, _y in cmp_), md5 or "", " · ".join(notes)))
         if i % 500 == 0:
             say(tr("Riscontro: {i} di {v1} righe confrontate").format(i=i, v1=len(rows)))
@@ -239,7 +239,7 @@ def riscontro(case, ext_path, strumento="", progress=None):
             if (part, str(inode)) in used or VIRTUAL.search(fpath):
                 continue
             stats["solo_repertia"] += 1
-            out.append((tr("solo in RepertIA"), "", fpath, f"{part}/{inode}", "", "", tr("cancellato") if dele else ""))
+            out.append((tr("solo in JustInTime"), "", fpath, f"{part}/{inode}", "", "", tr("cancellato") if dele else ""))
     con.close()
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     d = case.root / "riscontri"
@@ -267,7 +267,7 @@ def riscontro(case, ext_path, strumento="", progress=None):
 def testo(s):
     return (tr("{uguali} file con hash uguale, {hash_diverso} con hash diverso, {senza_hash} presenti in "
                "entrambi senza hash, {solo_esterno} solo nell'altro strumento, {solo_repertia} solo in "
-               "RepertIA, {cancellato_discorde} con stato «cancellato» discorde").format(uguali=s['uguali'], hash_diverso=s['hash_diverso'], senza_hash=s['senza_hash'], solo_esterno=s['solo_esterno'], solo_repertia=s['solo_repertia'], cancellato_discorde=s['cancellato_discorde']))
+               "JustInTime, {cancellato_discorde} con stato «cancellato» discorde").format(uguali=s['uguali'], hash_diverso=s['hash_diverso'], senza_hash=s['senza_hash'], solo_esterno=s['solo_esterno'], solo_repertia=s['solo_repertia'], cancellato_discorde=s['cancellato_discorde']))
 
 
 def riscontro_md(s):
@@ -279,7 +279,7 @@ def riscontro_md(s):
             tr("- File trovati da entrambi con hash DIVERSO: {hash_diverso}").format(hash_diverso=s['hash_diverso']),
             tr("- File trovati da entrambi, l'altro strumento non riporta hash: {senza_hash}").format(senza_hash=s['senza_hash']),
             tr("- Stato «cancellato» discorde: {cancellato_discorde}; dimensione diversa: {dimensione_diversa}").format(cancellato_discorde=s['cancellato_discorde'], dimensione_diversa=s['dimensione_diversa']),
-            tr("- Solo nell'altro strumento: {solo_esterno}; solo in RepertIA: {solo_repertia} (voci "
+            tr("- Solo nell'altro strumento: {solo_esterno}; solo in JustInTime: {solo_repertia} (voci "
                "virtuali di Sleuth Kit escluse; l'altro elenco può essere parziale, per esempio solo una "
                "cartella o solo i file con hash)").format(solo_esterno=s['solo_esterno'], solo_repertia=s['solo_repertia']),
             tr("- Dettaglio: `{csv}`").format(csv=s['csv'])]
@@ -290,7 +290,7 @@ def report_md(case):
     if not r:
         return []
     L = [tr("## Riscontro con altri strumenti"), "",
-         tr("Elenchi esportati da altri strumenti forensi sulla stessa copia e confrontati con quello di RepertIA "
+         tr("Elenchi esportati da altri strumenti forensi sulla stessa copia e confrontati con quello di JustInTime "
          "(un hash uguale è calcolato in modo indipendente dai due strumenti)."), ""]
     for s in r:
         L += riscontro_md(s) + [""]

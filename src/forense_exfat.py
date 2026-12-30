@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - exFAT: catena dei cluster dei file cancellati e mappa dei cluster allocati.
+"""JustInTime - exFAT: catena dei cluster dei file cancellati e mappa dei cluster allocati.
 
 (3.0.4) Codice spostato da forense_agent.py senza modifiche, per avere file più corti. Si carica tramite
 forense_agent, che ne riesporta i nomi: gli altri moduli continuano a usare «fa.<nome>». I nomi che possono
@@ -230,7 +230,7 @@ class MappaAllocati:
 
 def segna_riusati(case, offset, con, fs):
     """(3.0.2) Un file cancellato i cui blocchi oggi sono assegnati a un altro file restituisce (in parte) il contenuto di
-    quel file. Per ogni cancellato (deleted = 1, file) si controllano tutti i blocchi che RepertIA leggerebbe (le runlist
+    quel file. Per ogni cancellato (deleted = 1, file) si controllano tutti i blocchi che JustInTime leggerebbe (le runlist
     di Sleuth Kit, o la catena exFAT se si segue) e, se anche uno è assegnato, la voce diventa CANC_BLOCCHI_RIUSATI.
     Solo NTFS, FAT, exFAT ed ext; registro «cancellati_blocchi_riusati». Restituisce quanti ne ha segnati."""
     try:

@@ -1,0 +1,4 @@
+86 passed in 26.56s
+17 passed, 1 skipped, 15 warnings in 5.96s
+2 passed in 0.11s
+test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.10s

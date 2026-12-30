@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0.4) - servizi di Windows con lo stato di esecuzione, letti dalla memoria di services.exe.
+"""JustInTime (3.0.4) - servizi di Windows con lo stato di esecuzione, letti dalla memoria di services.exe.
 
 Su Windows MemProcFS elenca i servizi (/sys/services/services.txt) quando i simboli di debug sono nella cartella
 locale. Su Mac e Linux lo stesso MemProcFS (5.19.3 e 5.19.4) non ci riesce: cerca in services.pdb il simbolo `ServiceDatabase`,

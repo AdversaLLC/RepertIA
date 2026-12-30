@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - carving (PhotoRec, bulk_extractor) e flussi senza sprechi di spazio.
+"""JustInTime - carving (PhotoRec, bulk_extractor) e flussi senza sprechi di spazio.
 
 (3.0.4) Codice spostato da forense_agent.py senza modifiche, per avere file più corti. Si carica tramite
 forense_agent, che ne riesporta i nomi: gli altri moduli continuano a usare «fa.<nome>». I nomi che possono
@@ -184,7 +184,7 @@ class UnallocMap:
 
 # ------------------------------------------------------------ flussi senza sprechi di spazio
 # Un disco da 1 TB acquisito in un E01 da 40 GB NON deve diventare un file da 1 TB nel caso.
-# RepertIA non crea più la copia raw completa: Sleuth Kit legge l'E01 direttamente e, quando uno
+# JustInTime non crea più la copia raw completa: Sleuth Kit legge l'E01 direttamente e, quando uno
 # strumento ha bisogno di un file raw (PhotoRec), gli si passa solo ciò che serve, in forma
 # "compatta": i blocchi da 1 MiB interamente a zero non vengono scritti e una mappa riporta ogni
 # offset del file compatto all'offset reale nell'immagine. Il file temporaneo si cancella a fine lavoro.
@@ -677,7 +677,7 @@ def _bulk_image_size(out):
 def run_bulk(case, con, cdir):
     if not shutil.which("bulk_extractor"):
         print(tr("bulk_extractor non disponibile (")
-              + (tr("componente non trovato: reinstalla RepertIA") if IS_WIN else install_hint("bulk_extractor"))
+              + (tr("componente non trovato: reinstalla JustInTime") if IS_WIN else install_hint("bulk_extractor"))
               + tr("): salto le tracce."))
         return None
     out = cdir / "bulk_extractor"
@@ -765,6 +765,7 @@ def run_carving(case, con):
         return None
     cdir = case.root / "carving"
     cdir.mkdir(exist_ok=True)
+    con.execute("DROP TABLE IF EXISTS carved_esame")   # un esame vecchio non deve descrivere file nuovi con lo stesso nome
     res = {"photorec": run_photorec(case, con, cdir), "bulk_extractor": run_bulk(case, con, cdir),
            "dir": str(cdir), "ts": now()}
     if res["photorec"]:

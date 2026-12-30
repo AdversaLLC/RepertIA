@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (2.20) – portachiavi (keychain) di iOS per iLEAPP.
+"""JustInTime (2.20) – portachiavi (keychain) di iOS per iLEAPP.
 
 Il portachiavi di un iPhone si acquisisce a parte rispetto all'estrazione del file system (es. GrayKey): alcune app
-(Signal, Session, SimpleX…) tengono lì la chiave del loro database. RepertIA non lo legge e non lo decifra: ne
+(Signal, Session, SimpleX…) tengono lì la chiave del loro database. JustInTime non lo legge e non lo decifra: ne
 calcola lo SHA-256, lo registra nel registro a catena, NON lo copia nel caso (si usa dal suo percorso, come
 l'estrazione) e lo passa a iLEAPP con --keychain. La decifratura e la lettura sono di iLEAPP (scripts/ios_keychain.py
 e scripts/artifacts/keychain.py).

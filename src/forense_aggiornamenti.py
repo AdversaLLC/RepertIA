@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0.1): avviso di nuove versioni.
+"""JustInTime (3.0.1): avviso di nuove versioni.
 
 Nulla si aggiorna da solo: si legge soltanto quale è l'ultima versione pubblicata su GitHub e, se è più nuova di questa,
 la pagina lo dice; scaricare e installare resta una scelta dell'analista, dal browser.
@@ -23,7 +23,7 @@ import urllib.request
 
 from forense_lingua import tr
 
-REPO = "silvexe/RepertIA"
+REPO = "AdversaLLC/just-in-time-file-recovery"
 PAGINA = f"https://github.com/{REPO}/releases"
 # REPERTIA_AGGIORNAMENTI_URL serve solo al collaudo (finto server locale)
 URL = os.environ.get("REPERTIA_AGGIORNAMENTI_URL") or f"https://api.github.com/repos/{REPO}/releases/latest"
@@ -37,7 +37,7 @@ SICUREZZA_RE = re.compile(r"\[(sicurezza|security)\]", re.I)
 
 
 def versione(s):
-    """«v3.0.1» o «3.0.1» → (3, 0, 1); None se il formato non è quello delle release di RepertIA."""
+    """«v3.0.1» o «3.0.1» → (3, 0, 1); None se il formato non è quello delle release di JustInTime."""
     m = TAG_RE.match(str(s or "").strip())
     return tuple(int(x) for x in m.groups()) if m else None
 
@@ -66,7 +66,7 @@ def _leggi(url, massimo, versione_app):
     locale = u.hostname in ("127.0.0.1", "localhost") and "REPERTIA_AGGIORNAMENTI_URL" in os.environ
     if u.scheme != "https" and not locale:
         raise ValueError(tr("indirizzo non sicuro"))
-    req = urllib.request.Request(url, headers={"User-Agent": f"RepertIA/{versione_app}",
+    req = urllib.request.Request(url, headers={"User-Agent": f"JustInTime/{versione_app}",
                                                "Accept": "application/vnd.github+json"})
     with urllib.request.urlopen(req, timeout=10, context=None if locale else _ctx()) as r:
         dati = r.read(massimo + 1)
@@ -107,7 +107,7 @@ def controlla(versione_app):
     if out["esito"] != "nuova":
         return out
     assets = [a for a in rel.get("assets") or [] if isinstance(a, dict)]
-    nome = f"RepertIA-{v}-{pacchetto_sistema()}"
+    nome = f"JustInTime-{v}-{pacchetto_sistema()}"
     pk = next((a for a in assets if a.get("name") == nome), None)
     if pk:
         out["pacchetto"] = nome

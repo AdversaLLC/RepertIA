@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - artefatti di Windows: parser dei formati binari, ShellBags, Google Drive, Ricerca, Internet Explorer, Sticky Notes, SRUM, eventi, journal USN, thumbcache.
+"""JustInTime - artefatti di Windows: parser dei formati binari, ShellBags, Google Drive, Ricerca, Internet Explorer, Sticky Notes, SRUM, eventi, journal USN, thumbcache.
 
 (3.0.4) Codice spostato da forense_estesa.py senza modifiche, per avere file più corti. Si carica tramite
 forense_estesa, che ne riesporta i nomi: gli altri moduli continuano a usare «fe.<nome>». I nomi che possono
@@ -1382,7 +1382,7 @@ PAGING_FILE = (("pagefile.sys", N_("file di paging (memoria virtuale)")),
 
 def win_paging(A, ctx, part):
     """pagefile.sys, swapfile.sys e hiberfil.sys nella radice del volume: dichiarati tra gli artefatti di sistema con
-    dimensione e, per hiberfil.sys, i primi byte letti. RepertIA non li interpreta: non ricostruisce i processi, non
+    dimensione e, per hiberfil.sys, i primi byte letti. JustInTime non li interpreta: non ricostruisce i processi, non
     decomprime hiberfil.sys e non li affianca a un dump della RAM; il contenuto in chiaro si cerca con la ricerca
     nei byte dell'intera copia e con il carving. Lo si dichiara, perché «nessun risultato» non vale come «niente dentro»."""
     hr = getattr(ctx, "hr", None) or HeadReader(ctx.case)
@@ -1404,8 +1404,8 @@ def win_paging(A, ctx, part):
             vis = firma.decode("ascii") if firma and all(32 <= b < 127 for b in firma) else (firma.hex() if firma else "")
             dati["primi_byte"] = head[:8].hex()
             det += "; " + (tr("primi quattro byte «{v}»").format(v=vis) if vis else tr("primi byte non letti"))
-            det += tr("; il contenuto è in parte o del tutto compresso, secondo la versione di Windows: RepertIA non lo decomprime e non lo converte in un dump della memoria")
-        det += tr("; RepertIA non interpreta questo file (nessun processo, nessuna pagina ricostruita): le stringhe in chiaro si cercano con la ricerca nei byte dell'intera copia e con il carving; un risultato vuoto non indica che il file non contenga dati utili")
+            det += tr("; il contenuto è in parte o del tutto compresso, secondo la versione di Windows: JustInTime non lo decomprime e non lo converte in un dump della memoria")
+        det += tr("; JustInTime non interpreta questo file (nessun processo, nessuna pagina ricostruita): le stringhe in chiaro si cercano con la ricerca nei byte dell'intera copia e con il carving; un risultato vuoto non indica che il file non contenga dati utili")
         A.add("sistema", None, tr("File di memoria {name} presente").format(name=Path(path).name), det, "", (p, inode, path), dati)
 
 

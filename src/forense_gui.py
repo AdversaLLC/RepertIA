@@ -29,9 +29,9 @@ from forense_lingua import tr, N_  # noqa: E402
 
 TOKEN = secrets.token_urlsafe(24)
 # (3.0.7) Chiave d'avvio: la pagina (che contiene il codice delle richieste) si consegna solo a chi presenta la chiave,
-# cioè al browser che RepertIA apre da sé o a chi copia l'indirizzo completo dalla finestra del programma. Prima
+# cioè al browser che JustInTime apre da sé o a chi copia l'indirizzo completo dalla finestra del programma. Prima
 # bastava chiedere «/» per avere il codice: lo poteva fare qualunque programma o utente dello stesso computer, e con
-# RepertIA avviato come amministratore (lettura dei dispositivi) significava comandarlo senza averne i privilegi.
+# JustInTime avviato come amministratore (lettura dei dispositivi) significava comandarlo senza averne i privilegi.
 # Con FORENSE_NO_BROWSER (prove automatiche e strumenti di sviluppo, che aprono la pagina da sé) la chiave non si chiede.
 CHIAVE = secrets.token_urlsafe(24)
 CHIAVE_ATTIVA = not os.environ.get("FORENSE_NO_BROWSER")
@@ -43,17 +43,17 @@ def chiave_ok(k):
 
 def pagina_chiave():
     """Pagina senza dati né codice, per chi chiede «/» senza la chiave: se questo browser l'ha già avuta (stessa
-    origine) la ripresenta, altrimenti spiega da dove si apre RepertIA."""
+    origine) la ripresenta, altrimenti spiega da dove si apre JustInTime."""
     import html as _h
-    msg = [tr("Questa pagina si apre dalla scheda che RepertIA ha aperto all'avvio."),
+    msg = [tr("Questa pagina si apre dalla scheda che JustInTime ha aperto all'avvio."),
            tr("Se l'hai chiusa, copia l'indirizzo completo scritto nella finestra del programma (quello che finisce con «?k=…»), "
-              "oppure chiudi RepertIA e riavvialo."),
+              "oppure chiudi JustInTime e riavvialo."),
            tr("La chiave cambia a ogni avvio: serve perché altri programmi o altri utenti di questo computer non possano "
-              "comandare RepertIA.")]
-    return ("<!doctype html><html><head><meta charset=\"utf-8\"><title>RepertIA</title>"
+              "comandare JustInTime.")]
+    return ("<!doctype html><html><head><meta charset=\"utf-8\"><title>JustInTime</title>"
             "<meta name=\"referrer\" content=\"no-referrer\"></head>"
             "<body style=\"font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:12vh auto;max-width:560px;padding:0 20px;color:#1c1c1e\">"
-            "<div id=\"m\" hidden><h2 style=\"font-size:19px\">RepertIA</h2>" + "".join(f"<p>{_h.escape(x)}</p>" for x in msg) + "</div>"
+            "<div id=\"m\" hidden><h2 style=\"font-size:19px\">JustInTime</h2>" + "".join(f"<p>{_h.escape(x)}</p>" for x in msg) + "</div>"
             "<script>(function(){var q=new URLSearchParams(location.search),k=null;"
             "try{k=localStorage.getItem('repertia_chiave')}catch(e){}"
             "if(!q.has('k')&&k){location.replace('/?k='+encodeURIComponent(k));return}"
@@ -478,9 +478,9 @@ def lavori_in_corso():
 
 
 def chiudi(b):
-    """(3.0.6) Pulsante «Chiudi»: ferma RepertIA del tutto (server e programmi avviati). Con lavori in corso e senza
+    """(3.0.6) Pulsante «Chiudi»: ferma JustInTime del tutto (server e programmi avviati). Con lavori in corso e senza
     `forza` restituisce l'elenco, e la pagina chiede conferma. Uscendo con codice 0 si chiude anche la finestra da cui
-    RepertIA è partito: su Windows il .bat finisce, su Linux il terminale della voce di menu, sul Mac avvia.command chiude
+    JustInTime è partito: su Windows il .bat finisce, su Linux il terminale della voce di menu, sul Mac avvia.command chiude
     la sua finestra del Terminale."""
     lavori = lavori_in_corso()
     if lavori and not b.get("forza"):
@@ -554,17 +554,17 @@ def _as_str(t):
 _PS_PROPRIETARIA = ("$f=New-Object System.Windows.Forms.Form -Property @{TopMost=$true;ShowInTaskbar=$false;"
                     "Opacity=0;FormBorderStyle='None';StartPosition='CenterScreen';Width=1;Height=1};"
                     "$f.Show();"
-                    "try{Add-Type -Namespace RepertIA -Name Fin -MemberDefinition '"
+                    "try{Add-Type -Namespace JustInTime -Name Fin -MemberDefinition '"
                     "[DllImport(\"user32.dll\")]public static extern IntPtr GetForegroundWindow();"
                     "[DllImport(\"user32.dll\")]public static extern uint GetWindowThreadProcessId(IntPtr h,IntPtr p);"
                     "[DllImport(\"kernel32.dll\")]public static extern uint GetCurrentThreadId();"
                     "[DllImport(\"user32.dll\")]public static extern bool AttachThreadInput(uint a,uint b,bool f);"
                     "[DllImport(\"user32.dll\")]public static extern bool SetForegroundWindow(IntPtr h);';"
-                    "$t=[RepertIA.Fin]::GetWindowThreadProcessId([RepertIA.Fin]::GetForegroundWindow(),[IntPtr]::Zero);"
-                    "$m=[RepertIA.Fin]::GetCurrentThreadId();"
-                    "[void][RepertIA.Fin]::AttachThreadInput($m,$t,$true);"
-                    "[void][RepertIA.Fin]::SetForegroundWindow($f.Handle);"
-                    "[void][RepertIA.Fin]::AttachThreadInput($m,$t,$false)}catch{};"
+                    "$t=[JustInTime.Fin]::GetWindowThreadProcessId([JustInTime.Fin]::GetForegroundWindow(),[IntPtr]::Zero);"
+                    "$m=[JustInTime.Fin]::GetCurrentThreadId();"
+                    "[void][JustInTime.Fin]::AttachThreadInput($m,$t,$true);"
+                    "[void][JustInTime.Fin]::SetForegroundWindow($f.Handle);"
+                    "[void][JustInTime.Fin]::AttachThreadInput($m,$t,$false)}catch{};"
                     "$f.Activate();")
 
 
@@ -590,7 +590,7 @@ def _scelta(cmd, titolo):
 
 
 def utente_sudo():
-    """(3.0.8) Linux, RepertIA avviato con sudo: l'utente che lo ha lanciato, come (nome, uid, gid, cartella personale);
+    """(3.0.8) Linux, JustInTime avviato con sudo: l'utente che lo ha lanciato, come (nome, uid, gid, cartella personale);
     None se non si è amministratore, se non si è passati da sudo o se l'utente non si trova."""
     if IS_MAC or IS_WIN or not hasattr(os, "geteuid") or os.geteuid() != 0:
         return None
@@ -604,8 +604,8 @@ def utente_sudo():
 
 def apri_nel_browser(url):
     """Apre un indirizzo o un file nel browser predefinito. (3.0.8) Su Linux il browser avviato da qui ereditava la
-    cartella di lavoro di RepertIA (con l'avvio portatile quella sulla pendrive, che restava occupata finché il browser
-    era aperto) e le sue variabili: lo si avvia da «/», senza le variabili di RepertIA e di Python. Con sudo il browser
+    cartella di lavoro di JustInTime (con l'avvio portatile quella sulla pendrive, che restava occupata finché il browser
+    era aperto) e le sue variabili: lo si avvia da «/», senza le variabili di JustInTime e di Python. Con sudo il browser
     avviato da amministratore non parte: lo si avvia come l'utente che ha lanciato sudo, nella sua sessione."""
     if not IS_MAC and not IS_WIN and shutil.which("xdg-open"):
         env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTHON", "FORENSE_", "REPERTIA_"))}
@@ -731,7 +731,7 @@ _PS_REVEAL = (
     "$sh=New-Object -ComObject Shell.Application;"
     "$prima=@($sh.Windows()|ForEach-Object{try{[long]$_.HWND}catch{}});"
     "if($s){Start-Process explorer.exe -ArgumentList ('/select,\"'+$s+'\"')}else{Start-Process explorer.exe -ArgumentList ('\"'+$c+'\"')};"
-    "Add-Type -Namespace RepertIA -Name Fm -MemberDefinition '"
+    "Add-Type -Namespace JustInTime -Name Fm -MemberDefinition '"
     "[DllImport(\"user32.dll\")]public static extern IntPtr GetForegroundWindow();"
     "[DllImport(\"user32.dll\")]public static extern uint GetWindowThreadProcessId(IntPtr h,IntPtr p);"
     "[DllImport(\"kernel32.dll\")]public static extern uint GetCurrentThreadId();"
@@ -745,14 +745,14 @@ _PS_REVEAL = (
     "$n=@($w|Where-Object{$prima -notcontains [long]$_.HWND});"
     "if($n.Count){$h=[long]$n[-1].HWND}elseif($i -ge 10 -and $w.Count){$h=[long]$w[-1].HWND}};"
     "if($h){$p=[IntPtr]$h;"
-    "$t=[RepertIA.Fm]::GetWindowThreadProcessId([RepertIA.Fm]::GetForegroundWindow(),[IntPtr]::Zero);"
-    "$m=[RepertIA.Fm]::GetCurrentThreadId();"
-    "[void][RepertIA.Fm]::AttachThreadInput($m,$t,$true);"
-    "if([RepertIA.Fm]::IsIconic($p)){[void][RepertIA.Fm]::ShowWindow($p,9)};"
-    "[void][RepertIA.Fm]::BringWindowToTop($p);"
-    "[void][RepertIA.Fm]::SetForegroundWindow($p);"
-    "[void][RepertIA.Fm]::AttachThreadInput($m,$t,$false);"
-    "if([RepertIA.Fm]::GetForegroundWindow() -eq $p){'davanti'}else{'aperta'}}else{'non trovata'}")
+    "$t=[JustInTime.Fm]::GetWindowThreadProcessId([JustInTime.Fm]::GetForegroundWindow(),[IntPtr]::Zero);"
+    "$m=[JustInTime.Fm]::GetCurrentThreadId();"
+    "[void][JustInTime.Fm]::AttachThreadInput($m,$t,$true);"
+    "if([JustInTime.Fm]::IsIconic($p)){[void][JustInTime.Fm]::ShowWindow($p,9)};"
+    "[void][JustInTime.Fm]::BringWindowToTop($p);"
+    "[void][JustInTime.Fm]::SetForegroundWindow($p);"
+    "[void][JustInTime.Fm]::AttachThreadInput($m,$t,$false);"
+    "if([JustInTime.Fm]::GetForegroundWindow() -eq $p){'davanti'}else{'aperta'}}else{'non trovata'}")
 
 
 def _reveal_win(p):
@@ -826,7 +826,7 @@ def ewf_ok():
 
 
 def strumenti_stato(plaso, plaso_msg):
-    """(3.0) Tutti gli strumenti che RepertIA usa, per gruppo: programmi trovati e moduli caricati. id = voce della spiegazione."""
+    """(3.0) Tutti gli strumenti che JustInTime usa, per gruppo: programmi trovati e moduli caricati. id = voce della spiegazione."""
     import forense_estesa as fe
     import forense_mobile_leapp as fml
     import forense_trascrizione as ftr
@@ -1059,28 +1059,28 @@ def addon_check(what):
             raise ValueError(motivo)
     elif what == "ocr":
         if not fe_mod().tesseract():
-            raise ValueError(tr("Per l'OCR serve Tesseract: ") + (tr("reinstalla RepertIA o esegui 'Aggiorna strumenti'")
+            raise ValueError(tr("Per l'OCR serve Tesseract: ") + (tr("reinstalla JustInTime o esegui 'Aggiorna strumenti'")
                                                              if IS_WIN else fa.install_hint("tesseract")))
     elif what == "phash":
         fe = fe_mod()
         if fe.missing_modules("phash") and not fe.bundled_python_with(["PIL"]):
-            raise ValueError(tr("Per gli hash percettivi serve Pillow: avvia RepertIA dall'app (Mac) o dall'installazione (Windows)."))
+            raise ValueError(tr("Per gli hash percettivi serve Pillow: avvia JustInTime dall'app (Mac) o dall'installazione (Windows)."))
     elif what == "mosaico":             # (3.0.7) fotogrammi con ffmpeg, composti con Pillow
         fe = fe_mod()
         if not shutil.which("ffmpeg"):
-            raise ValueError(tr("Per il mosaico dei video serve ffmpeg: reinstalla RepertIA o esegui 'Aggiorna strumenti'."))
+            raise ValueError(tr("Per il mosaico dei video serve ffmpeg: reinstalla JustInTime o esegui 'Aggiorna strumenti'."))
         if fe.missing_modules("mosaico") and not fe.bundled_python_with(["PIL"]):
-            raise ValueError(tr("Per il mosaico dei video serve Pillow: avvia RepertIA dall'app (Mac) o dall'installazione (Windows)."))
+            raise ValueError(tr("Per il mosaico dei video serve Pillow: avvia JustInTime dall'app (Mac) o dall'installazione (Windows)."))
     elif what == "vss":
         fe = fe_mod()
         miss = fe.missing_modules("vss")
         if miss and not fe.bundled_python_with(miss):
-            raise ValueError(tr("Per le copie shadow servono libvshadow e pytsk3: avvia RepertIA dall'app (Mac) "
+            raise ValueError(tr("Per le copie shadow servono libvshadow e pytsk3: avvia JustInTime dall'app (Mac) "
                              "o dall'installazione (Windows), che li includono."))
     elif what == "trascrizione":        # (2.20) motore, ffmpeg e modello scelto (installato con il consenso)
         import forense_trascrizione as ftr
         if not ftr.exe() or not ftr.ffmpeg():
-            raise ValueError(tr("Motore di trascrizione o ffmpeg non trovati: reinstalla RepertIA."))
+            raise ValueError(tr("Motore di trascrizione o ffmpeg non trovati: reinstalla JustInTime."))
         mid = ((SES.case.meta if SES.case else {}).get("trascrizione_opzioni") or {}).get("modello")
         if mid not in ftr.installed():
             raise ValueError(tr("Il modello scelto non è installato: installalo dalla finestra della trascrizione."))
@@ -1098,7 +1098,7 @@ def trascr_check(o):
     o["scope"] = "tutti" if o["scope"] == "selezione" else o["scope"]
     o.pop("scelti", None)
     if not ftr.exe() or not ftr.ffmpeg():
-        raise ValueError(tr("Motore di trascrizione o ffmpeg non trovati: reinstalla RepertIA."))
+        raise ValueError(tr("Motore di trascrizione o ffmpeg non trovati: reinstalla JustInTime."))
     if o["modello"] not in ftr.installed():
         raise ValueError(tr("Il modello scelto non è installato: installalo dalla finestra della trascrizione."))
     return o
@@ -1619,11 +1619,11 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError(tr("Dispositivo non trovato: controlla che sia collegato."))
             if IS_WIN:
                 if PREP.running or SES.busy:
-                    raise ValueError(tr("Un lavoro è in corso: attendi che finisca prima di riavviare RepertIA."))
+                    raise ValueError(tr("Un lavoro è in corso: attendi che finisca prima di riavviare JustInTime."))
                 if not fd.riavvia_come_amministratore():
-                    raise ValueError(tr("Riavvio come amministratore non riuscito o annullato: chiudi RepertIA e riavvialo con il "
+                    raise ValueError(tr("Riavvio come amministratore non riuscito o annullato: chiudi JustInTime e riavvialo con il "
                                         "tasto destro → «Esegui come amministratore»."))
-                return {"riavviato": True, "message": tr("Si sta aprendo un altro RepertIA come amministratore: usa quello. "
+                return {"riavviato": True, "message": tr("Si sta aprendo un altro JustInTime come amministratore: usa quello. "
                                                          "Questo puoi chiuderlo con «Chiudi».")}
             if not fd.dai_permesso(p):
                 raise ValueError(tr("Permesso non dato. ") + fd.come_ottenere(p))
@@ -1764,7 +1764,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError(info["permesso"])
                 if info.get("dest_sul_disco"):
                     raise ValueError(tr("La cartella del caso sta sul disco che vuoi esaminare: scegline una su un altro disco "
-                                        "(per esempio la pendrive da cui hai avviato RepertIA), altrimenti RepertIA scriverebbe sul disco in esame."))
+                                        "(per esempio la pendrive da cui hai avviato JustInTime), altrimenti JustInTime scriverebbe sul disco in esame."))
                 fuso = None
                 if str(b.get("fuso") or "").strip():
                     fuso = fa.fuso_valido(b.get("fuso"))
@@ -1788,7 +1788,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError(info["permesso"])
             if info.get("dest_sul_disco"):                             # (3.0.7) triage sul computer acceso
                 raise ValueError(tr("La cartella del caso sta sul disco che vuoi esaminare: scegline una su un altro disco "
-                                    "(per esempio la pendrive da cui hai avviato RepertIA), altrimenti RepertIA scriverebbe sul disco in esame."))
+                                    "(per esempio la pendrive da cui hai avviato JustInTime), altrimenti JustInTime scriverebbe sul disco in esame."))
             if dest:
                 fa.register_case_home(dest)
                 st = fa._raw_settings(); st["ultima_cartella_casi"] = str(dest); fa.save_settings(st)
@@ -1801,7 +1801,7 @@ class Handler(BaseHTTPRequestHandler):
             missing = [k for k in ("sleuthkit",) if not requirements()[k]]
             if missing:
                 raise ValueError(tr("Manca The Sleuth Kit: ")
-                                 + (tr("reinstalla RepertIA") if IS_WIN
+                                 + (tr("reinstalla JustInTime") if IS_WIN
                                     else fa.install_hint("sleuthkit" if fa.IS_MAC else "sleuthkit libewf")))
             if not dest:
                 fa.CASES_HOME.mkdir(parents=True, exist_ok=True)
@@ -1936,7 +1936,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/prep_answer":
             PREP.answer(b)
             return {"ok": True}
-        if path == "/api/chiudi":                       # (3.0.6) pulsante «Chiudi»: ferma RepertIA
+        if path == "/api/chiudi":                       # (3.0.6) pulsante «Chiudi»: ferma JustInTime
             return chiudi(b)
         if path == "/api/prep_stop":
             PREP.stop()
@@ -2069,7 +2069,7 @@ class Handler(BaseHTTPRequestHandler):
             d = choose_folder(tr("Scegli dove salvare il log diagnostico"))
             if not d:
                 return {"cancelled": True}
-            f = unique(Path(d) / f"RepertIA_diagnostica_{stamp_now()}.txt")
+            f = unique(Path(d) / f"JustInTime_diagnostica_{stamp_now()}.txt")
             f.write_text(diag_testo(), encoding="utf-8")
             return {"path": str(f)}
         if path == "/api/diag_js":
@@ -2346,7 +2346,7 @@ class Handler(BaseHTTPRequestHandler):
                 conf["url"] = url
                 if b.get("api_key") is not None:
                     conf["api_key"] = b["api_key"].strip()
-            if b.get("contesto") is not None:         # (3.0.4) contesto dei modelli che RepertIA fa caricare
+            if b.get("contesto") is not None:         # (3.0.4) contesto dei modelli che JustInTime fa caricare
                 try:
                     n = int(b["contesto"])
                 except (TypeError, ValueError):

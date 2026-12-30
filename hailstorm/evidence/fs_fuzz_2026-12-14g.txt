@@ -1,0 +1,15 @@
+### old binary f713a8c3 (first 12 lines of result)
+seed 20261214: 627 damaged images, 1881 runs (info, carve, recover each)
+memory limit per run: 1024 MiB
+crashes: 113   hangs over 60 s: 0   planted PNG not carved: 0   GAP lines printed: 0
+ext4 images: made with mkfs.ext4
+  CRASH ('ntfs fragment: MFT and mirror past the end (the reported crash)', 'info', 101, 'note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace')
+  CRASH ('ntfs fragment: MFT and mirror past the end (the reported crash)', 'carve', 101, 'note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace')
+  CRASH ('ntfs fragment: MFT and mirror past the end (the reported crash)', 'recover', 101, 'note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace')
+  CRASH ('ntfs-like cut at 512', 'info', 101, 'note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace')
+### new binary 23267d64
+seed 20261214: 627 damaged images, 1881 runs (info, carve, recover each)
+memory limit per run: 1024 MiB
+crashes: 0   hangs over 60 s: 0   planted PNG not carved: 0   GAP lines printed: 448
+ext4 images: made with mkfs.ext4
+PASS

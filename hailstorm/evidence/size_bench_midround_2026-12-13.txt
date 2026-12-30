@@ -1,0 +1,117 @@
+fixtures: {'text': 600, 'png': 300, 'pdf': 200, 'jpeg': 125, 'zip': 170, 'riff': 55, 'gif': 99, 'sqlite': 8, 'bmp': 3, '7z': 4, 'gguf': 1, 'safetensors': 2} | generated: 43
+
+== zero image: 82 MiB, 1567 entries, carve 3.1s ==
+type               exact (exact*)  wrong  missed malformed src | truncated heads   n not carved carved<=head LARGER unflagged
+7z               4/4            0      0       0             0 |                   0          0            0      0         0
+bmp              3/3            0      0       0             0 |                   0          0            0      0         0
+gguf             1/1            0      0       0             0 |                   0          0            0      0         0
+gif             98/98           2      0       0             0 |                   1          1            0      0         0
+jpeg           115/118          1      0       3             0 |                   7          4            0      3         3
+pdf            197/197          0      0       0             0 |                   3          3            0      0         0
+png            296/296          0      0       0             2 |                   2          2            0      0         0
+riff            49/49           0      0       0             3 |                   3          0            0      3         0
+safetensors      2/2            0      0       0             0 |                   0          0            0      0         0
+sqlite           7/7            0      0       0             0 |                   1          0            0      1         0
+text           598/600          0      0       2             0 |                   0          0            0      0         0
+zip            157/157          0      0       0             2 |                  11         11            0      0         0
+covered truth files: 50 | lost (covered and not recovered exact): 5 | covering signature hits without a flag: 3
+   LOST under hit at 51916800 jpeg size 21096 : real:/usr/share/texlive/texmf-dist/tex/latex/mwe/example-image-a.jpg
+   LOST under hit at 70467584 jpeg size 8951 : real:/usr/local/go1.25.1/src/image/testdata/video-001.restart2.jpeg
+   LOST under hit at 86515712 jpeg size 36259 : real:/usr/share/vim/vim91/doc/os_haiku.txt
+   LOST under hit at 86515712 jpeg size 36259 : ocal/lib/python3.13/dist-packages/onnx/reference/ops/op_hann_window.py
+   LOST under hit at 86515712 jpeg size 36259 : real:/usr/share/texlive/texmf-dist/tex/latex/mwe/example-image-1x1.jpg
+   UNFLAGGED (51916800, 'jpeg', 21096, 'offset 51916800')
+   UNFLAGGED (70467584, 'jpeg', 8951, 'offset 70467584')
+   UNFLAGGED (86515712, 'jpeg', 36259, 'offset 86515712')
+junk hits: {'text': 1, 'inner text': 5} | bytes: {'text': 36968, 'inner text': 3025066} | inner text hits that are exact truth files: 0
+declared-size hits reported 'complete': 0
+   jpeg truncated head reported larger with no flag real:/usr/share/texlive/texmf-dist/tex/latex/ghsystem/pictures/ghsystem_health.jpg 8192 21096
+   jpeg missed real:/usr/share/texlive/texmf-dist/tex/latex/mwe/example-image-a.jpg 12904 None
+   jpeg truncated head reported larger with no flag real:/usr/local/go1.25.1/src/image/testdata/video-001.jpeg 4096 8951
+   jpeg missed real:/usr/local/go1.25.1/src/image/testdata/video-001.restart2.jpeg 4855 None
+   jpeg truncated head reported larger with no flag real:/usr/local/go1.24.7/src/image/testdata/video-001.progressive.jpeg 12288 36259
+   text missed real:/usr/share/vim/vim91/doc/os_haiku.txt 8543 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/onnx/reference/ops/op_hann_window.py 670 None
+   jpeg missed real:/usr/share/texlive/texmf-dist/tex/latex/mwe/example-image-1x1.jpg 7587 None
+   note: png malformed source :/usr/local/go1.25.1/src/image/png/testdata/invalid-zlib.png second parser rejects it: OSError carved 1289
+   note: jpeg exact* docx/templates/default-docx-template/docProps/thumbnail.jpeg 1 zero bytes after the file's end marker 
+   note: riff malformed source scipy/io/tests/data/test-44100Hz-le-1ch-4bytes-early-eof.wav RIFF header declares 17708 bytes, file has 1024 carved 17708
+   note: zip malformed source gen:zip-comment second parser rejects it: error carved 241
+   note: gif exact* s/node_modules/pdfjs-dist/legacy/web/images/loading-icon.gif 9 zero bytes after the file's end marker 
+   note: riff malformed source /tests/data/test-44100Hz-le-1ch-4bytes-early-eof-no-data.wav RIFF header declares 17708 bytes, file has 72 carved 17708
+   note: riff malformed source -packages/scipy/io/tests/data/test-44100Hz-le-1ch-4bytes.wav RIFF header declares 17708 bytes, file has 17720 carved 17708
+   note: gif exact* pm-tools/node_modules/pdfjs-dist/web/images/loading-icon.gif 9 zero bytes after the file's end marker 
+   note: zip malformed source ocal/go1.25.1/src/archive/zip/testdata/comment-truncated.zip end record + comment length does not reach the end of the file carved 217
+   note: png malformed source /usr/local/go1.25.1/src/image/png/testdata/invalid-crc32.png second parser rejects it: UnidentifiedImageError carved 1289
+
+== stale image: 90 MiB, 1567 entries, carve 3.2s ==
+type               exact (exact*)  wrong  missed malformed src | truncated heads   n not carved carved<=head LARGER unflagged
+7z               4/4            0      0       0             0 |                   0          0            0      0         0
+bmp              3/3            0      0       0             0 |                   0          0            0      0         0
+gguf             1/1            0      0       0             0 |                   0          0            0      0         0
+gif             98/98           2      0       0             0 |                   1          1            0      0         0
+jpeg           116/118          1      0       2             0 |                   7          5            0      2         2
+pdf            197/197          0      0       0             0 |                   3          3            0      0         0
+png            296/296          0      0       0             2 |                   2          2            0      0         0
+riff            49/49           0      0       0             3 |                   3          0            0      3         0
+safetensors      2/2            0      0       0             0 |                   0          0            0      0         0
+sqlite           7/7            0      0       0             0 |                   1          0            0      1         0
+text           583/600          0      1      16             0 |                   0          0            0      0         0
+zip            157/157          0      0       0             2 |                  11         11            0      0         0
+covered truth files: 158 | lost (covered and not recovered exact): 18 | covering signature hits without a flag: 2
+   LOST under hit at 110592 text size 7432 : /node_modules/playwright/lib/agents/playwright-test-generator.agent.md
+   LOST under hit at 3170304 text size 276779 : sdk/lib/third_party/botocore/data/transcribe/2017-10-26/service-2.json
+   LOST under hit at 17580032 text size 6177 : versions/3.1.6/lib/ruby/gems/3.1.0/gems/rbs-2.7.0/schema/function.json
+   LOST under hit at 25026560 text size 4281 : d/go/testdata/mod/golang.org_toolchain_v0.0.1-go1.22.1.linux-amd64.txt
+   LOST under hit at 37765120 text size 8115 : es/opencv_python_headless-5.0.0.93.dist-info/sboms/auditwheel.cdx.json
+   LOST under hit at 54468608 text size 243824 : lib/third_party/botocore/data/networkmanager/2019-07-05/service-2.json
+   LOST under hit at 56229888 jpeg size 25192 : real:/usr/share/texlive/texmf-dist/tex/latex/mwe/example-image-a.jpg
+   LOST under hit at 58773504 text size 16745 : nclude/node/openssl/archs/linux-ppc64le/asm_avx2/include/openssl/ess.h
+   UNFLAGGED (56229888, 'jpeg', 25192, 'offset 56229888')
+   UNFLAGGED (76214272, 'jpeg', 13047, 'offset 76214272')
+junk hits: {'text': 143, 'inner text': 5} | bytes: {'text': 2300595, 'inner text': 3025066} | inner text hits that are exact truth files: 100
+declared-size hits reported 'complete': 0
+   text missed real:/opt/node-tools/node_modules/playwright/lib/agents/playwright-test-generator.agent.md 3336 None
+   text missed real:/opt/google-cloud-sdk/lib/third_party/botocore/data/transcribe/2017-10-26/service-2.json 272683 None
+   text missed real:/opt/rbenv/versions/3.1.6/lib/ruby/gems/3.1.0/gems/rbs-2.7.0/schema/function.json 2081 None
+   text missed real:/usr/local/go1.24.7/src/cmd/go/testdata/mod/golang.org_toolchain_v0.0.1-go1.22.1.linux-amd64.txt 185 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/opencv_python_headless-5.0.0.93.dist-info/sboms/auditwheel.cdx.json 4019 None
+   text missed real:/opt/google-cloud-sdk/lib/third_party/botocore/data/networkmanager/2019-07-05/service-2.json 239728 None
+   jpeg truncated head reported larger with no flag real:/usr/share/texlive/texmf-dist/tex/latex/ghsystem/pictures/ghsystem_health.jpg 12288 25192
+   jpeg missed real:/usr/share/texlive/texmf-dist/tex/latex/mwe/example-image-a.jpg 12904 None
+   text wrong size real:/opt/node22/include/node/openssl/archs/linux-ppc64le/asm_avx2/include/openssl/ess.h 8704 12649
+   text missed real:/opt/google-cloud-sdk/lib/third_party/botocore/data/honeycode/2020-03-01/endpoint-rule-set-1.json 13738 None
+   text missed real:/opt/google-cloud-sdk/platform/gsutil/third_party/requests/.github/ISSUE_TEMPLATE.md 394 None
+   text missed real:/usr/local/go1.25.1/src/cmd/go/testdata/script/test_fuzz_limit_dup_entry.txt 725 None
+   text missed real:/opt/google-cloud-sdk/lib/third_party/botocore/data/redshift/2012-12-01/paginators-1.json 6363 None
+   text missed real:/opt/npm-tools/node_modules/@types/d3-path/package.json 1285 None
+   text missed real:/opt/node24/include/node/openssl/archs/BSD-x86/asm/include/openssl/ess.h 8704 None
+   jpeg truncated head reported larger with no flag real:/usr/local/go1.25.1/src/image/testdata/video-001.jpeg 8192 13047
+   jpeg missed real:/usr/local/go1.25.1/src/image/testdata/video-001.restart2.jpeg 4855 None
+   text missed real:/usr/local/go1.25.1/src/cmd/go/testdata/script/build_GOTMPDIR.txt 1479 None
+   text missed real:/opt/google-cloud-sdk/lib/third_party/botocore/data/cleanrooms/2022-02-17/paginators-1.json 2974 None
+   text missed real:/opt/npm-tools/node_modules/typescript/lib/es/diagnosticMessages.generated.json 341947 None
+   text missed real:/usr/share/vim/vim91/doc/os_haiku.txt 8543 None
+   note: png malformed source :/usr/local/go1.25.1/src/image/png/testdata/invalid-zlib.png second parser rejects it: OSError carved 1289
+   note: jpeg exact* docx/templates/default-docx-template/docProps/thumbnail.jpeg 1 zero bytes after the file's end marker 
+   note: riff malformed source scipy/io/tests/data/test-44100Hz-le-1ch-4bytes-early-eof.wav RIFF header declares 17708 bytes, file has 1024 carved 17708
+   note: zip malformed source gen:zip-comment second parser rejects it: error carved 241
+   note: gif exact* s/node_modules/pdfjs-dist/legacy/web/images/loading-icon.gif 9 zero bytes after the file's end marker 
+   note: riff malformed source /tests/data/test-44100Hz-le-1ch-4bytes-early-eof-no-data.wav RIFF header declares 17708 bytes, file has 72 carved 17708
+   note: riff malformed source -packages/scipy/io/tests/data/test-44100Hz-le-1ch-4bytes.wav RIFF header declares 17708 bytes, file has 17720 carved 17708
+   note: gif exact* pm-tools/node_modules/pdfjs-dist/web/images/loading-icon.gif 9 zero bytes after the file's end marker 
+   note: zip malformed source ocal/go1.25.1/src/archive/zip/testdata/comment-truncated.zip end record + comment length does not reach the end of the file carved 217
+   note: png malformed source /usr/local/go1.25.1/src/image/png/testdata/invalid-crc32.png second parser rejects it: UnidentifiedImageError carved 1289
+
+text recall: zero 99.67%  stale 97.17%
+
+RESULT: FAIL
+   AC1: 3 intact non-text fixtures not byte-exact on the zero image
+   AC3: 5 truth files lost under another hit on the zero image
+   AC3: 3 covering hits not flagged on the zero image
+   AC4: 3 truncated heads reported larger without a flag, 0 declared-size hits called complete (zero)
+   AC2: 2 intact non-text fixtures not byte-exact on the stale image
+   AC3: 18 truth files lost under another hit on the stale image
+   AC3: 2 covering hits not flagged on the stale image
+   AC4: 2 truncated heads reported larger without a flag, 0 declared-size hits called complete (stale)
+   AC5: text recall on the stale image is more than 1 point below zero-slack

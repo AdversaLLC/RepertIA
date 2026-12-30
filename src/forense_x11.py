@@ -10,7 +10,7 @@ oppure dal titolo: con zenity 4 la apre il servizio del sistema (xdg-desktop-por
 
 Si lancia come programma a parte:  python forense_x11.py <pid di zenity> <titolo della finestra> [secondi di attesa]
 È un processo separato di proposito: la libreria X11, se trova un errore, chiude il processo che la usa; così non può
-chiudere RepertIA. Usa solo la libreria X11 del sistema (ctypes): niente programmi da installare. Con Wayland, senza
+chiudere JustInTime. Usa solo la libreria X11 del sistema (ctypes): niente programmi da installare. Con Wayland, senza
 DISPLAY o senza libX11 esce senza fare nulla. Non scrive nulla."""
 import ctypes
 import ctypes.util

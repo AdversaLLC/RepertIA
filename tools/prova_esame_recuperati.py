@@ -51,6 +51,29 @@ def pytorch():
     return buf.getvalue()
 
 
+def voc():
+    return b"Creative Voice File\x1a" + struct.pack("<HHH", 26, 0x10A, (~0x10A + 0x1234) & 0xFFFF) + b"\x01\x04\0\0abcd\0"
+
+
+def lzh(tronca=False):
+    corpo = b"-lh0-" + struct.pack("<IIIBB", 4, 4, 0, 0x20, 0) + b"\x01A" + b"\0\0"
+    b = bytes([len(corpo), sum(corpo) & 0xFF]) + corpo + b"dati\0"
+    return b[:-3] if tronca else b
+
+
+def mz(pe=False):
+    h = bytearray(b"MZ" + struct.pack("<4H", 128, 1, 0, 4)).ljust(128, b"\0")
+    h[60:64] = struct.pack("<I", 64 if pe else 0x00D00000)
+    if pe:
+        h[64:68] = b"PE\0\0"
+    return bytes(h)
+
+
+def pcxlib():
+    voce = b"\0" + b"PROVA   .PCX\0" + struct.pack("<III", 154, 5, 0)
+    return b"\x01\xcaCopyright (c) Genus Microprogramming, Inc. 1988-94".ljust(128, b"\0") + voce + b"\x0a\x05\x01\x01\0"
+
+
 PY_CLASSE = b'"""Strumento di prova."""\nimport os\n\n\nclass RicercaVeloce:\n    def avvia(self):\n        return os.getcwd()\n'
 PY_PROG = b'import argparse\np = argparse.ArgumentParser(prog="ordina-reperti")\np.parse_args()\n'
 PY_ROTTO = b'import os\n\ndef f(x):\n    return (x +\n'
@@ -70,6 +93,14 @@ FILE = [
     ("f0003100.py", PY_PROG, ("python", "complete", 0, 0, "ordina-reperti", None)),
     ("f0003200.py", PY_ROTTO, ("python", "damaged", 0, 0, None, None)),
     ("f0004000.txt", TESTO, ("text", None, 0, 0, None, None)),
+    ("f0005000.voc", voc(), ("voc", "complete", 0, 0, None, None)),
+    ("f0005100.voc", voc()[:-3], ("voc", "truncated", 0, 0, None, None)),
+    ("f0005200.lzh", lzh(), ("lzh", "complete", 0, 0, None, None)),
+    ("f0005300.lzh", lzh(True), ("lzh", "truncated", 0, 0, None, None)),
+    ("f0005400.exe", mz(), ("dos-mz", "header-size", 0, 0, None, None)),
+    ("f0005500.exe", mz(True), ("pe", None, 0, 0, None, None)),
+    ("f0005600.pcl", pcxlib(), ("pcxlib", "complete", 0, 0, None, None)),
+    ("f0005700.pcl", pcxlib()[:-2], ("pcxlib", "truncated", 0, 0, None, None)),
 ]
 
 

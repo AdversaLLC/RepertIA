@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (2.20) – ricerca veloce nei risultati del caso.
+"""JustInTime (2.20) – ricerca veloce nei risultati del caso.
 
 Cerca, mentre si scrive, in quello che il caso mostra come risultato: artefatti (di sistema dei dischi, iLEAPP/ALEAPP,
 chiamate, riepiloghi delle chat), messaggi con i nomi degli allegati, conversazioni, rubriche, posta. (3.0) Cerca anche, senza

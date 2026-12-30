@@ -4,7 +4,7 @@
 """
 forense_portatile.py - RepertIA by silvexe.
 Report portatile: il caso esportato in una cartella con index.html che si apre in qualsiasi
-browser, offline, senza RepertIA e senza la copia forense. Contiene il catalogo completo
+browser, offline, senza JustInTime e senza la copia forense. Contiene il catalogo completo
 (file anche cancellati, date, hash, metadati, testi indicizzati, timeline, tracce, reperti)
 e il contenuto dei file scelti: solo reperti e selezioni, anche documenti e immagini fino a
 una dimensione, oppure tutti i file del supporto. Niente modello AI.
@@ -1265,7 +1265,7 @@ def _export_portable(case, opts, progress, pstate):
                        "e delle selezioni esportate"),
             "tutti": tr("il contenuto di tutti i file del supporto")}[mode]
     (out / "LEGGIMI.txt").write_text(
-        tr("REPORT PORTATILE - RepertIA (By silvexe)\r\n\r\nCaso: {name}\r\nGenerato: "
+        tr("REPORT PORTATILE - Just-in-Time File Recovery (basato su RepertIA di silvexe)\r\n\r\nCaso: {name}\r\nGenerato: "
            "{generated}\r\n\r\nApri index.html con un browser (Chrome, Edge, Firefox, Safari): funziona "
            "offline,\r\nsenza installare nulla e senza la copia forense. Copia l'intera cartella: "
            "index.html\r\nda solo non basta.\r\n\r\nContiene il catalogo completo del supporto (file anche "
@@ -1274,7 +1274,7 @@ def _export_portable(case, opts, progress, pstate):
            "anteprime\r\n(pagine dei documenti) in 'anteprime'. Le note che aggiungi restano nel tuo "
            "browser:\r\nesportale dal pannello Note per consegnarle.\r\n\r\nINTEGRITA'\r\nimpronte.csv "
            "contiene lo SHA-256 di ogni file del report; IMPRONTA_REPORT.txt contiene\r\nlo SHA-256 di "
-           "impronte.csv, registrato da RepertIA al momento della generazione.\r\n").format(name=case.root.name, generated=info['generated'], what=what),
+           "impronte.csv, registrato da JustInTime al momento della generazione.\r\n").format(name=case.root.name, generated=info['generated'], what=what),
         encoding="utf-8")
 
     # --- impronte di integrità (riusa gli hash già calcolati dei file inclusi)

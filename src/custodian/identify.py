@@ -47,6 +47,8 @@ CLASSES = {
     "gguf": ("AI-Models", ["gguf"]), "safetensors": ("AI-Models", ["safetensors"]), "onnx": ("AI-Models", ["onnx"]),
     "pytorch": ("AI-Models", ["pt", "pth", "bin"]), "pickle": ("AI-Models", ["pkl", "pickle"]),
     "npy": ("AI-Models", ["npy"]), "npz": ("AI-Models", ["npz"]),
+    "voc": ("Audio", ["voc"]), "lzh": ("Archives", ["lzh", "lha"]), "pcxlib": ("Images", ["pcl"]),
+    "dos-mz": ("Executables", ["exe", "ovl", "com", "sys"]),
     "pe": ("Executables", ["exe", "dll", "sys"]), "elf": ("Executables", ["so", "elf", ""]), "macho": ("Executables", ["dylib", ""]),
     "python": ("Code", ["py"]), "javascript": ("Code", ["js", "mjs"]), "shell": ("Code", ["sh"]),
     "json": ("Data", ["json"]), "xml": ("Data", ["xml"]), "html": ("Documents", ["html", "htm"]),
@@ -118,6 +120,18 @@ def _ole_subtype(path: Path) -> str:
     return "doc"
 
 
+def _mz_subtype(path: Path, head: bytes) -> str:
+    """'pe' only when e_lfanew really leads to a PE signature; plain DOS programs keep other data at 0x3C."""
+    if len(head) >= 64:
+        off = struct.unpack("<I", head[60:64])[0]
+        if off >= 4:
+            with open(path, "rb") as fh:
+                fh.seek(off)
+                if fh.read(4) == b"PE\0\0":
+                    return "pe"
+    return "dos-mz"
+
+
 def sniff(path: Path) -> dict:
     """Return {type_is, type_acts_like, mime_magic, entropy_head, printable}."""
     size = path.stat().st_size
@@ -163,7 +177,10 @@ def sniff(path: Path) -> dict:
     elif h[:4] == b"GGUF": t = "gguf"
     elif h[:4] == b"!BDN": t = "pst"
     elif h[:6] == b"\x93NUMPY": t = "npy"
-    elif h[:2] == b"MZ": t = "pe"
+    elif h[:2] == b"MZ": t = _mz_subtype(path, h)
+    elif h[:20] == b"Creative Voice File\x1a": t = "voc"
+    elif h[2:5] == b"-lh" and h[6:7] == b"-" and h[5:6] in b"01234567dx" and h[20:21] in (b"\x00", b"\x01", b"\x02"): t = "lzh"
+    elif h.startswith(b"\x01\xcaCopyright (c) Genus Microprogramming"): t = "pcxlib"
     elif h[:4] == b"\x7fELF": t = "elf"
     elif h[:4] in (b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe", b"\xca\xfe\xba\xbe"): t = "macho"
     elif h[:4] == b"\x00\x00\x01\x00": t = "ico"

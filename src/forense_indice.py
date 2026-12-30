@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - indice del testo dei documenti e dei metadati.
+"""JustInTime - indice del testo dei documenti e dei metadati.
 
 (3.0.4) Codice spostato da forense_agent.py senza modifiche, per avere file più corti. Si carica tramite
 forense_agent, che ne riesporta i nomi: gli altri moduli continuano a usare «fa.<nome>». I nomi che possono
@@ -525,7 +525,7 @@ def exif_run(con, target, mapping):
             return None
         taken, taken_tag = pick_meta_date(clean)
         if taken_tag:
-            clean["RepertIA:DataScelta"] = taken_tag      # da quale campo viene la data mostrata
+            clean["JustInTime:DataScelta"] = taken_tag      # da quale campo viene la data mostrata
         lat, lon = gps_da(clean)
         con.execute("INSERT INTO meta VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                     (*info, g("Make"), g("Model"),

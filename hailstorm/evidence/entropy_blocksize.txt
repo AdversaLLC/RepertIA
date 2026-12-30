@@ -1,0 +1,12 @@
+block=    4096 text.gz   n= 2535 random-like=83.4% compressed=16.4% dense=0.1%
+block=    4096 text.xz   n=  947 random-like=100.0%
+block=    4096 aes.bin   n= 4096 random-like=99.9% compressed=0.1%
+block=    4096 photo.png n=  109 compressed=96.3% dense=1.8% random-like=0.9% structured=0.9%
+block=   65536 text.gz   n=  159 compressed=95.6% random-like=4.4%
+block=   65536 text.xz   n=   60 random-like=100.0%
+block=   65536 aes.bin   n=  256 random-like=100.0%
+block=   65536 photo.png n=    7 compressed=100.0%
+block= 1048576 text.gz   n=   10 compressed=100.0%
+block= 1048576 text.xz   n=    4 random-like=100.0%
+block= 1048576 aes.bin   n=   16 random-like=100.0%
+block= 1048576 photo.png n=    1 compressed=100.0%

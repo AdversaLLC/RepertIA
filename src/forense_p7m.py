@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - file firmati .p7m (CAdES / PKCS#7 SignedData con il documento dentro).
+"""JustInTime - file firmati .p7m (CAdES / PKCS#7 SignedData con il documento dentro).
 
 (3.0.7) Legge la busta con la sola libreria standard: documento contenuto, firmatari (dal certificato indicato in
 ogni firma), data di firma dichiarata, e confronta l'impronta del documento con quella scritta negli attributi
@@ -20,7 +20,7 @@ from pathlib import Path
 
 from forense_lingua import tr, N_
 
-AVVERTENZA = N_("Firma e certificato non verificati: RepertIA legge i dati scritti nel file e confronta l'impronta del "
+AVVERTENZA = N_("Firma e certificato non verificati: JustInTime legge i dati scritti nel file e confronta l'impronta del "
                 "documento con quella firmata; validità della firma, del certificato e dell'ente vanno controllate con "
                 "uno strumento di verifica delle firme.")
 

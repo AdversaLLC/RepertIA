@@ -562,7 +562,7 @@ def _testo_sezioni(sezioni, rientro=""):
 
 def come_testo(ris, intestazione):
     """Il risultato di `analizza` come testo. `intestazione`: righe (chiave, valore) sul file (nome, percorso, impronta)."""
-    out = [f"RepertIA — {ris['titolo']}", ""]
+    out = [f"JustInTime — {ris['titolo']}", ""]
     out += _testo_sezioni([{"titolo": tr("File analizzato"), "righe": [[k, str(v)] for k, v in intestazione if v not in (None, "")]}])
     out += _testo_sezioni(ris["sezioni"])
     for v in ris.get("voci") or []:

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0): scarica un estratto di mappa da Protomaps (formato PMTiles v3), solo su richiesta dell'analista e solo
+"""JustInTime (3.0): scarica un estratto di mappa da Protomaps (formato PMTiles v3), solo su richiesta dell'analista e solo
 senza un caso aperto: il controllo è nel server. Si chiedono solo zone dell'elenco, mai un riquadro libero, così il server
 esterno non può ricavare il luogo di un'indagine. Dati OpenStreetMap (ODbL), separati dal programma.
 Solo libreria standard."""

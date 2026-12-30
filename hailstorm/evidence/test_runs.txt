@@ -1,0 +1,267 @@
+### 2026-12-07T22:20:23Z recoverx cargo test (RAR_FIXTURES=rarfile@d2f7df6)
+test entropy::tests::extremes ... ok
+test entropy::tests::text_is_structured ... ok
+test fat::tests::lfn_checksum_known_value ... ok
+test image::tests::bad_sectors_are_zero_and_mapped_everything_else_exact ... ok
+test image::tests::clean_source_is_one_pass_and_byte_exact ... ok
+test image::tests::map_roundtrip_and_resume_only_redoes_unfinished ... ok
+test image::tests::map_set_coalesces ... ok
+test image::tests::retry_recovers_flaky_sectors ... ok
+test ntfs::tests::fixup_detects_torn_sector ... ok
+test ntfs::tests::runlist_with_sparse_and_negative_offset ... ok
+test rar::tests::crc32_known_vector ... ok
+test rar::tests::end_blocks_self_validate ... ok
+test entropy::tests::random_blocks_are_random_like_at_expected_rate ... ok
+test rar::tests::vint_roundtrip ... ok
+test rar::tests::prefilter_is_exact ... ok
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+### rar_oracle.py
+pass ctime0.rar (1 entries; ok)
+pass ctime1.rar (1 entries; ok)
+pass ctime2.rar (1 entries; ok)
+pass ctime3.rar (1 entries; ok)
+pass ctime4.rar (1 entries; ok)
+pass ctime5.rar (1 entries; ok)
+pass rar15-comment-lock.rar (2 entries; compressed-unverified,ok)
+pass rar15-comment.rar (2 entries; compressed-unverified,ok)
+pass rar2-unix-owner.rar (1 entries; compressed-unverified)
+pass rar202-comment-nopsw.rar (2 entries; ok)
+pass rar202-comment-psw.rar (2 entries; encrypted)
+pass rar3-comment-hpsw.rar (headers encrypted: 0 entries without password, oracle used one)
+pass rar3-comment-plain.rar (2 entries; compressed-unverified)
+pass rar3-comment-psw.rar (2 entries; encrypted)
+pass rar3-old.rar (volume set of 3: ['vols/bigfile.txt', 'vols/smallfile.txt'])
+pass rar3-owner.rar (2 entries; ok)
+pass rar3-readonly-unix.rar (2 entries; dir,ok)
+pass rar3-readonly-win.rar (2 entries; dir,ok)
+pass rar3-solid.rar (2 entries; compressed-unverified)
+pass rar3-subdirs.rar (10 entries; dir,ok)
+pass rar3-symlink-unix.rar (3 entries; ok)
+pass rar3-versions.rar (1 entries; ok)
+pass rar3-vols.part1.rar (volume set of 3: ['vols/bigfile.txt', 'vols/smallfile.txt'])
+pass rar3-vols.part2.rar (later volume; oracle lists the set under part 1)
+pass rar3-vols.part3.rar (later volume; oracle lists the set under part 1)
+pass rar5-blake.rar (2 entries; compressed-unverified,ok)
+pass rar5-crc.rar (2 entries; compressed-unverified,ok)
+pass rar5-dups.rar (9 entries; compressed-unverified,ok)
+pass rar5-evil-symlink-traversal.rar (2 entries; ok)
+pass rar5-hlink.rar (3 entries; compressed-unverified,ok)
+pass rar5-hpsw.rar (headers encrypted: 0 entries without password, oracle used one)
+pass rar5-owner.rar (2 entries; ok)
+pass rar5-psw-blake.rar (2 entries; encrypted)
+pass rar5-psw.rar (2 entries; encrypted)
+pass rar5-quick-open.rar (2 entries; compressed-unverified)
+pass rar5-readonly-unix.rar (2 entries; dir,ok)
+pass rar5-readonly-win.rar (2 entries; dir,ok)
+pass rar5-solid-qo.rar (4 entries; compressed-unverified)
+pass rar5-solid.rar (2 entries; compressed-unverified)
+pass rar5-subdirs.rar (10 entries; dir,ok)
+pass rar5-symlink-unix.rar (3 entries; ok)
+pass rar5-symlink-win.rar (9 entries; dir,ok)
+pass rar5-times.rar (1 entries; compressed-unverified)
+pass rar5-times2.rar (1 entries; ok)
+pass rar5-versions.rar (1 entries; ok)
+pass rar5-vols.part1.rar (volume set of 3: ['vols/bigfile.txt', 'vols/smallfile.txt'])
+pass rar5-vols.part2.rar (later volume; oracle lists the set under part 1)
+pass rar5-vols.part3.rar (later volume; oracle lists the set under part 1)
+pass seektest.rar (2 entries; compressed-unverified,ok)
+pass unicode.rar (2 entries; compressed-unverified)
+pass unicode2.rar (2 entries; ok)
+
+51 archives checked, 0 failed
+
+### rar_damage.py
+pass         rar5-dups.rar: clean walk has no damage 9 entries
+pass         rar5-dups.rar: header of entry 0 damaged -> other 8 entries recovered 
+pass         rar5-dups.rar: rebuild after entry 0 damage re-walks clean 
+pass         rar5-dups.rar: rebuild after entry 0 damage listed by 7-Zip identically 
+pass         rar5-dups.rar: header of entry 1 damaged -> other 8 entries recovered 
+pass         rar5-dups.rar: rebuild after entry 1 damage re-walks clean 
+pass         rar5-dups.rar: rebuild after entry 1 damage listed by 7-Zip identically 
+pass         rar5-dups.rar: header of entry 2 damaged -> other 8 entries recovered 
+pass         rar5-dups.rar: rebuild after entry 2 damage re-walks clean 
+pass         rar5-dups.rar: rebuild after entry 2 damage listed by 7-Zip identically 
+pass         rar5-dups.rar: header of entry 3 damaged -> other 8 entries recovered 
+pass         rar5-dups.rar: rebuild after entry 3 damage re-walks clean 
+pass         rar5-dups.rar: rebuild after entry 3 damage listed by 7-Zip identically 
+pass         rar5-dups.rar: header of entry 4 damaged -> other 8 entries recovered 
+pass         rar5-dups.rar: rebuild after entry 4 damage re-walks clean 
+pass         rar5-dups.rar: rebuild after entry 4 damage listed by 7-Zip identically 
+pass         rar5-dups.rar: header of entry 5 damaged -> other 8 entries recovered 
+pass         rar5-dups.rar: rebuild after entry 5 damage re-walks clean 
+pass         rar5-dups.rar: rebuild after entry 5 damage listed by 7-Zip identically 
+pass         rar5-dups.rar: header of entry 6 damaged -> other 8 entries recovered 
+pass         rar5-dups.rar: rebuild after entry 6 damage re-walks clean 
+pass         rar5-dups.rar: rebuild after entry 6 damage listed by 7-Zip identically 
+pass         rar5-dups.rar: header of entry 7 damaged -> other 8 entries recovered 
+pass         rar5-dups.rar: rebuild after entry 7 damage re-walks clean 
+pass         rar5-dups.rar: rebuild after entry 7 damage listed by 7-Zip identically 
+pass         rar5-dups.rar: header of entry 8 damaged -> other 8 entries recovered 
+pass         rar5-dups.rar: rebuild after entry 8 damage re-walks clean 
+pass         rar5-dups.rar: rebuild after entry 8 damage listed by 7-Zip identically 
+not checked  rar5-dups.rar: stored data damage no stored entries
+pass         rar5-dups.rar: 4 KiB junk prefix -> same entries 
+pass         rar3-subdirs.rar: clean walk has no damage 10 entries
+pass         rar3-subdirs.rar: header of entry 0 damaged -> other 9 entries recovered 
+pass         rar3-subdirs.rar: rebuild after entry 0 damage re-walks clean 
+pass         rar3-subdirs.rar: rebuild after entry 0 damage listed by 7-Zip identically 
+pass         rar3-subdirs.rar: header of entry 1 damaged -> other 9 entries recovered 
+pass         rar3-subdirs.rar: rebuild after entry 1 damage re-walks clean 
+pass         rar3-subdirs.rar: rebuild after entry 1 damage listed by 7-Zip identically 
+pass         rar3-subdirs.rar: header of entry 2 damaged -> other 9 entries recovered 
+pass         rar3-subdirs.rar: rebuild after entry 2 damage re-walks clean 
+pass         rar3-subdirs.rar: rebuild after entry 2 damage listed by 7-Zip identically 
+pass         rar3-subdirs.rar: header of entry 3 damaged -> other 9 entries recovered 
+pass         rar3-subdirs.rar: rebuild after entry 3 damage re-walks clean 
+pass         rar3-subdirs.rar: rebuild after entry 3 damage listed by 7-Zip identically 
+pass         rar3-subdirs.rar: header of entry 4 damaged -> other 9 entries recovered 
+pass         rar3-subdirs.rar: rebuild after entry 4 damage re-walks clean 
+pass         rar3-subdirs.rar: rebuild after entry 4 damage listed by 7-Zip identically 
+pass         rar3-subdirs.rar: header of entry 5 damaged -> other 9 entries recovered 
+pass         rar3-subdirs.rar: rebuild after entry 5 damage re-walks clean 
+pass         rar3-subdirs.rar: rebuild after entry 5 damage listed by 7-Zip identically 
+pass         rar3-subdirs.rar: header of entry 6 damaged -> other 9 entries recovered 
+pass         rar3-subdirs.rar: rebuild after entry 6 damage re-walks clean 
+pass         rar3-subdirs.rar: rebuild after entry 6 damage listed by 7-Zip identically 
+pass         rar3-subdirs.rar: header of entry 7 damaged -> other 9 entries recovered 
+pass         rar3-subdirs.rar: rebuild after entry 7 damage re-walks clean 
+pass         rar3-subdirs.rar: rebuild after entry 7 damage listed by 7-Zip identically 
+pass         rar3-subdirs.rar: header of entry 8 damaged -> other 9 entries recovered 
+pass         rar3-subdirs.rar: rebuild after entry 8 damage re-walks clean 
+pass         rar3-subdirs.rar: rebuild after entry 8 damage listed by 7-Zip identically 
+pass         rar3-subdirs.rar: header of entry 9 damaged -> other 9 entries recovered 
+pass         rar3-subdirs.rar: rebuild after entry 9 damage re-walks clean 
+pass         rar3-subdirs.rar: rebuild after entry 9 damage listed by 7-Zip identically 
+pass         rar3-subdirs.rar: stored data damage -> crc-mismatch on sub/dir2/file2.txt rc=5
+pass         rar3-subdirs.rar: --strict rebuild drops the bad entry only 
+pass         rar3-subdirs.rar: 7-Zip test of strict rebuild 
+pass         rar3-subdirs.rar: manifest has a row for every file entry 4 rows
+pass         rar3-subdirs.rar: 4 KiB junk prefix -> same entries 
+pass         rar5-subdirs.rar: clean walk has no damage 10 entries
+pass         rar5-subdirs.rar: header of entry 0 damaged -> other 9 entries recovered 
+pass         rar5-subdirs.rar: rebuild after entry 0 damage re-walks clean 
+pass         rar5-subdirs.rar: rebuild after entry 0 damage listed by 7-Zip identically 
+pass         rar5-subdirs.rar: header of entry 1 damaged -> other 9 entries recovered 
+pass         rar5-subdirs.rar: rebuild after entry 1 damage re-walks clean 
+pass         rar5-subdirs.rar: rebuild after entry 1 damage listed by 7-Zip identically 
+pass         rar5-subdirs.rar: header of entry 2 damaged -> other 9 entries recovered 
+pass         rar5-subdirs.rar: rebuild after entry 2 damage re-walks clean 
+pass         rar5-subdirs.rar: rebuild after entry 2 damage listed by 7-Zip identically 
+pass         rar5-subdirs.rar: header of entry 3 damaged -> other 9 entries recovered 
+pass         rar5-subdirs.rar: rebuild after entry 3 damage re-walks clean 
+pass         rar5-subdirs.rar: rebuild after entry 3 damage listed by 7-Zip identically 
+pass         rar5-subdirs.rar: header of entry 4 damaged -> other 9 entries recovered 
+pass         rar5-subdirs.rar: rebuild after entry 4 damage re-walks clean 
+pass         rar5-subdirs.rar: rebuild after entry 4 damage listed by 7-Zip identically 
+pass         rar5-subdirs.rar: header of entry 5 damaged -> other 9 entries recovered 
+pass         rar5-subdirs.rar: rebuild after entry 5 damage re-walks clean 
+pass         rar5-subdirs.rar: rebuild after entry 5 damage listed by 7-Zip identically 
+pass         rar5-subdirs.rar: header of entry 6 damaged -> other 9 entries recovered 
+pass         rar5-subdirs.rar: rebuild after entry 6 damage re-walks clean 
+pass         rar5-subdirs.rar: rebuild after entry 6 damage listed by 7-Zip identically 
+pass         rar5-subdirs.rar: header of entry 7 damaged -> other 9 entries recovered 
+pass         rar5-subdirs.rar: rebuild after entry 7 damage re-walks clean 
+pass         rar5-subdirs.rar: rebuild after entry 7 damage listed by 7-Zip identically 
+pass         rar5-subdirs.rar: header of entry 8 damaged -> other 9 entries recovered 
+pass         rar5-subdirs.rar: rebuild after entry 8 damage re-walks clean 
+pass         rar5-subdirs.rar: rebuild after entry 8 damage listed by 7-Zip identically 
+pass         rar5-subdirs.rar: header of entry 9 damaged -> other 9 entries recovered 
+pass         rar5-subdirs.rar: rebuild after entry 9 damage re-walks clean 
+pass         rar5-subdirs.rar: rebuild after entry 9 damage listed by 7-Zip identically 
+pass         rar5-subdirs.rar: stored data damage -> crc-mismatch on sub/dir2/file2.txt rc=5
+pass         rar5-subdirs.rar: --strict rebuild drops the bad entry only 
+pass         rar5-subdirs.rar: 7-Zip test of strict rebuild 
+pass         rar5-subdirs.rar: manifest has a row for every file entry 4 rows
+pass         rar5-subdirs.rar: 4 KiB junk prefix -> same entries 
+pass         seektest.rar: clean walk has no damage 2 entries
+pass         seektest.rar: header of entry 0 damaged -> other 1 entries recovered 
+pass         seektest.rar: rebuild after entry 0 damage re-walks clean 
+pass         seektest.rar: rebuild after entry 0 damage listed by 7-Zip identically 
+pass         seektest.rar: header of entry 1 damaged -> other 1 entries recovered 
+pass         seektest.rar: rebuild after entry 1 damage re-walks clean 
+pass         seektest.rar: rebuild after entry 1 damage listed by 7-Zip identically 
+pass         seektest.rar: stored data damage -> crc-mismatch on stest2.txt rc=5
+pass         seektest.rar: --strict rebuild drops the bad entry only 
+not checked  seektest.rar: 7-Zip test of strict rebuild has compressed entries: this 7-Zip build cannot decompress RAR
+pass         seektest.rar: manifest has a row for every file entry 2 rows
+pass         seektest.rar: truncated last entry -> 'truncated' 
+pass         seektest.rar: 4 KiB junk prefix -> same entries 
+pass         rar5-crc.rar: clean walk has no damage 2 entries
+pass         rar5-crc.rar: header of entry 0 damaged -> other 1 entries recovered 
+pass         rar5-crc.rar: rebuild after entry 0 damage re-walks clean 
+pass         rar5-crc.rar: rebuild after entry 0 damage listed by 7-Zip identically 
+pass         rar5-crc.rar: header of entry 1 damaged -> other 1 entries recovered 
+pass         rar5-crc.rar: rebuild after entry 1 damage re-walks clean 
+pass         rar5-crc.rar: rebuild after entry 1 damage listed by 7-Zip identically 
+pass         rar5-crc.rar: stored data damage -> crc-mismatch on stest2.txt rc=5
+pass         rar5-crc.rar: --strict rebuild drops the bad entry only 
+not checked  rar5-crc.rar: 7-Zip test of strict rebuild has compressed entries: this 7-Zip build cannot decompress RAR
+pass         rar5-crc.rar: manifest has a row for every file entry 2 rows
+pass         rar5-crc.rar: truncated last entry -> 'truncated' 
+pass         rar5-crc.rar: 4 KiB junk prefix -> same entries 
+pass         rar3-owner.rar: clean walk has no damage 2 entries
+pass         rar3-owner.rar: header of entry 0 damaged -> other 1 entries recovered 
+pass         rar3-owner.rar: rebuild after entry 0 damage re-walks clean 
+pass         rar3-owner.rar: rebuild after entry 0 damage listed by 7-Zip identically 
+pass         rar3-owner.rar: header of entry 1 damaged -> other 1 entries recovered 
+pass         rar3-owner.rar: rebuild after entry 1 damage re-walks clean 
+pass         rar3-owner.rar: rebuild after entry 1 damage listed by 7-Zip identically 
+pass         rar3-owner.rar: stored data damage -> crc-mismatch on owner1.txt rc=5
+pass         rar3-owner.rar: --strict rebuild drops the bad entry only 
+pass         rar3-owner.rar: 7-Zip test of strict rebuild 
+pass         rar3-owner.rar: manifest has a row for every file entry 2 rows
+pass         rar3-owner.rar: truncated last entry -> 'truncated' 
+pass         rar3-owner.rar: 4 KiB junk prefix -> same entries 
+pass         unicode2.rar: clean walk has no damage 2 entries
+pass         unicode2.rar: header of entry 0 damaged -> other 1 entries recovered 
+pass         unicode2.rar: rebuild after entry 0 damage re-walks clean 
+pass         unicode2.rar: rebuild after entry 0 damage listed by 7-Zip identically 
+pass         unicode2.rar: header of entry 1 damaged -> other 1 entries recovered 
+pass         unicode2.rar: rebuild after entry 1 damage re-walks clean 
+pass         unicode2.rar: rebuild after entry 1 damage listed by 7-Zip identically 
+pass         unicode2.rar: stored data damage -> crc-mismatch on 𝐀𝐁𝐁𝐂.txt rc=5
+pass         unicode2.rar: --strict rebuild drops the bad entry only 
+pass         unicode2.rar: 7-Zip test of strict rebuild 
+pass         unicode2.rar: manifest has a row for every file entry 2 rows
+pass         unicode2.rar: truncated last entry -> 'truncated' 
+pass         unicode2.rar: 4 KiB junk prefix -> same entries 
+pass         rar202-comment-nopsw.rar: clean walk has no damage 2 entries
+pass         rar202-comment-nopsw.rar: header of entry 0 damaged -> other 1 entries recovered 
+pass         rar202-comment-nopsw.rar: rebuild after entry 0 damage re-walks clean 
+pass         rar202-comment-nopsw.rar: rebuild after entry 0 damage listed by 7-Zip identically 
+pass         rar202-comment-nopsw.rar: header of entry 1 damaged -> other 1 entries recovered 
+pass         rar202-comment-nopsw.rar: rebuild after entry 1 damage re-walks clean 
+pass         rar202-comment-nopsw.rar: rebuild after entry 1 damage listed by 7-Zip identically 
+pass         rar202-comment-nopsw.rar: stored data damage -> crc-mismatch on FILE1.TXT rc=5
+pass         rar202-comment-nopsw.rar: --strict rebuild drops the bad entry only 
+pass         rar202-comment-nopsw.rar: 7-Zip test of strict rebuild 
+pass         rar202-comment-nopsw.rar: manifest has a row for every file entry 2 rows
+pass         rar202-comment-nopsw.rar: truncated last entry -> 'truncated' 
+pass         rar202-comment-nopsw.rar: 4 KiB junk prefix -> same entries 
+pass         rar5-hlink.rar: clean walk has no damage 3 entries
+pass         rar5-hlink.rar: header of entry 0 damaged -> other 2 entries recovered 
+pass         rar5-hlink.rar: rebuild after entry 0 damage re-walks clean 
+pass         rar5-hlink.rar: rebuild after entry 0 damage listed by 7-Zip identically 
+pass         rar5-hlink.rar: header of entry 1 damaged -> other 2 entries recovered 
+pass         rar5-hlink.rar: rebuild after entry 1 damage re-walks clean 
+pass         rar5-hlink.rar: rebuild after entry 1 damage listed by 7-Zip identically 
+pass         rar5-hlink.rar: header of entry 2 damaged -> other 2 entries recovered 
+pass         rar5-hlink.rar: rebuild after entry 2 damage re-walks clean 
+pass         rar5-hlink.rar: rebuild after entry 2 damage listed by 7-Zip identically 
+not checked  rar5-hlink.rar: stored data damage no stored entries
+pass         rar5-hlink.rar: 4 KiB junk prefix -> same entries 
+pass         zero-byte input rejected (exit 2, 'file size is zero') 
+pass         non-RAR input rejected (exit 2) 
+pass         encrypted headers reported, not mis-parsed (exit 3) 
+pass         existing output refused without --force (exit 4) 
+pass         writing onto the source refused (exit 4) 
+pass         path traversal names stay inside the extract folder 
+
+185 checks: 181 pass, 0 fail, 4 not checked
+
+### filehunter pytest
+18 passed, 15 warnings in 6.92s
+
+### recoverkit pytest
+2 passed in 0.14s

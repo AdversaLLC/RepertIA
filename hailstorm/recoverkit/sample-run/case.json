@@ -1,0 +1,13 @@
+{
+ "source": "/home/claude/recoverkit/td/test_drive.img",
+ "image": "/home/claude/recoverkit/run1/image.img",
+ "mapfile": "/home/claude/recoverkit/run1/image.mapfile",
+ "image_size": 122683392,
+ "image_sha256": "04467426977b667eefcafba524534e8f8dd4cd7ce52532b98ac11543f7c298d9",
+ "bad_bytes": 0,
+ "untried_bytes": 0,
+ "ddrescue_rc": [
+  0,
+  0
+ ]
+}

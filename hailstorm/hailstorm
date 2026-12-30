@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Hailstorm launcher (Linux x86_64). Never writes to SOURCE. Run from anywhere.
+set -euo pipefail
+H="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+RX="$H/recoverx/bin/recoverx-linux-x86_64"
+usage() { cat <<'U'
+Usage: hailstorm COMMAND ...
+
+  app [--cases DIR]         the same thing in a local window: start cases, examine, note, verify
+  collect FOLDER OUT --kinds K   gather files still on a mounted drive, by kind (md,pdf,models,... or a preset)
+  recover-sort SOURCE OUT   recover, sort by true type, dedupe, verify, manifest + summary (start here)
+  verify OUT                re-check a recover-sort folder against its manifest
+  pyexport OUT              a case's Python into two checked archives: source and compiled, never mixed
+  recover SOURCE OUT        undelete (NTFS/FAT) + carve free space, no duplicates
+  carve SOURCE OUT          signature + text carving only; --only gguf,pdf  --skip text  --max-size BYTES
+  identify PATH...          what each input really is (by content, not name), what is missing, which are identical copies
+  info SOURCE               partitions, file systems, deleted-file counts
+  image SOURCE OUT.img      copy a drive to an image, skipping bad sectors (resumable)
+  agent SOURCE --key-file K [--listen HOST:PORT --allow NET]   serve a drive read-only to another machine
+  pull HOST:PORT OUT.img --key-file K [--limit-mbps N]         copy a drive from an agent, resumable, checked
+  new-key FILE              make the shared key for agent and pull
+  rar FILE [options]        check / rebuild / salvage a damaged RAR archive
+  entropy SOURCE            map of zero / text / compressed / random-like regions
+  find FOLDER... [options]  filehunter: find by content, dedupe, report (e.g. --types ai,py,md,txt)
+  review DIR... [options]   filehunter review UI for recovered files
+  snapshot FOLDER FILE      record a folder's state;  compare FOLDER FILE  to diff later
+  pipeline SOURCE OUT       full verified pipeline (needs ddrescue, sleuthkit, hashdeep)
+  doctor                    show which optional tools are installed
+  x ...                     pass arguments straight to recoverx
+
+SOURCE is an image file or a device such as /dev/sdb (use sudo for devices).
+U
+}
+[ $# -ge 1 ] || { usage; exit 1; }
+c="$1"; shift
+case "$c" in
+  app)      exec python3 "$H/recsort/app.py" --recoverx "$RX" "$@" ;;
+  collect)  [ $# -ge 3 ] || { usage; exit 1; }; exec python3 "$H/recsort/collect.py" "$@" ;;
+  recover-sort) [ $# -ge 2 ] || { usage; exit 1; }; exec python3 "$H/recsort/recsort.py" "$1" "$2" --recoverx "$RX" "${@:3}" ;;
+  verify)   [ $# -eq 1 ] || { usage; exit 1; }; exec python3 "$H/recsort/recsort.py" --verify "$1" ;;
+  identify) exec python3 "$H/recsort/identify.py" "$@" ;;
+  agent|pull|new-key) exec python3 "$H/recsort/remote.py" "$c" "$@" ;;
+  pyexport) [ $# -eq 1 ] || { usage; exit 1; }; exec python3 "$H/recsort/pyexport.py" "$1" ;;
+  recover)  [ $# -ge 2 ] || { usage; exit 1; }; exec "$RX" recover "$1" -o "$2" "${@:3}" ;;
+  carve)    [ $# -ge 2 ] || { usage; exit 1; }; exec "$RX" carve "$1" -o "$2" "${@:3}" ;;
+  info|image|rar|entropy) exec "$RX" "$c" "$@" ;;
+  x)        exec "$RX" "$@" ;;
+  find)     exec python3 "$H/filehunter/hunt.py" "$@" ;;
+  review)   exec python3 "$H/filehunter/hunt.py" --review "$@" ;;
+  snapshot) [ $# -eq 2 ] || { usage; exit 1; }; exec python3 "$H/filehunter/hunt.py" "$1" --snapshot "$2" ;;
+  compare)  [ $# -ge 2 ] || { usage; exit 1; }; exec python3 "$H/filehunter/hunt.py" "$1" --compare-snapshot "$2" "${@:3}" ;;
+  pipeline) [ $# -ge 2 ] || { usage; exit 1; }; exec python3 "$H/recoverkit/recover_verify.py" "$1" "$2" --recoverx "$RX" "${@:3}" ;;
+  doctor)
+    echo "recoverx: $("$RX" --version)"; echo "python3:  $(python3 --version 2>&1)"
+    for t in ddrescue mmls fls tsk_recover hashdeep photorec foremost; do
+      if command -v "$t" >/dev/null; then echo "  ok       $t"; else echo "  missing  $t"; fi; done
+    echo "Install the optional tools:  sudo apt install gddrescue sleuthkit hashdeep testdisk foremost" ;;
+  -h|--help|help) usage ;;
+  *) echo "unknown command: $c"; usage; exit 1 ;;
+esac

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - chat e chiamate ricavate dagli artefatti di iLEAPP/ALEAPP (dalla 2.20).
+"""JustInTime - chat e chiamate ricavate dagli artefatti di iLEAPP/ALEAPP (dalla 2.20).
 
-Le app di chat che RepertIA non legge con i propri lettori (Telegram, Discord, Instagram, Burner, Wickr, ...) e i
+Le app di chat che JustInTime non legge con i propri lettori (Telegram, Discord, Instagram, Burner, Wickr, ...) e i
 registri delle chiamate (telefono, FaceTime, Duo, app VoIP) si vedono anche in «Messaggi delle chat» (una riga per
 conversazione, vista chat) e in «Chiamate» (una riga per chiamata). Le righe originali di iLEAPP/ALEAPP restano negli
 Artefatti: qui si riordinano soltanto, con il riferimento alla riga di partenza (artefatto e numero di riga del caso).
@@ -661,7 +661,7 @@ def calls_from_leapp(case, con, names=None):
             except ValueError:
                 pass
     # doppioni tra fonti diverse: stesso numero (o stessa app senza numero) entro pochi secondi
-    # a parità di orario prima le righe di iLEAPP/ALEAPP: le chiamate lette da RepertIA si aggiungono come fonte
+    # a parità di orario prima le righe di iLEAPP/ALEAPP: le chiamate lette da JustInTime si aggiungono come fonte
     raw.sort(key=lambda r: (r["ts"] or "9999", r["fonti"][0].get("strumento") == "RepertIA", r["fonti"][0]["artefatto"]))
     calls = []
 
@@ -757,7 +757,7 @@ def non_mappati(case, con):
 
 
 def run(case, con, say=print):
-    """Dopo l'importazione di iLEAPP/ALEAPP: rifà le conversazioni «leapp» (lasciando quelle dei lettori di RepertIA)
+    """Dopo l'importazione di iLEAPP/ALEAPP: rifà le conversazioni «leapp» (lasciando quelle dei lettori di JustInTime)
     e le chiamate, aggiorna riepilogo, timeline e artefatti."""
     import forense_mobile_chat as fmc
     remove_leapp_chats(con)

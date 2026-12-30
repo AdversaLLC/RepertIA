@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - hash dei dati acquisiti e confronto con quelli attesi.
+"""JustInTime - hash dei dati acquisiti e confronto con quelli attesi.
 
 (3.0.4) Codice spostato da forense_agent.py senza modifiche, per avere file più corti. Si carica tramite
 forense_agent, che ne riesporta i nomi: gli altri moduli continuano a usare «fa.<nome>». I nomi che possono
@@ -41,7 +41,7 @@ def _algo(lbl):
 
 def hash_attesi_da_file(img):
     """Hash di acquisizione scritti dai programmi di acquisizione accanto all'immagine (FTK Imager
-    `.txt`, Guymager `.info`, ewfacquire/dc3dd `.log`, file `.md5/.sha1/.sha256`, RepertIA
+    `.txt`, Guymager `.info`, ewfacquire/dc3dd `.log`, file `.md5/.sha1/.sha256`, JustInTime
     `.acquisizione.json`). Restituisce {algoritmo: set(valori)}, {algoritmo: [file]}."""
     img = Path(img)
     stems = {img.name, img.stem, Path(img.stem).stem}

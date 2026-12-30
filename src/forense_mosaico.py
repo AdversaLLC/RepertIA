@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - mosaico dei video.
+"""JustInTime - mosaico dei video.
 
 (3.0.7) Per ogni video un'immagine con 16 fotogrammi presi a intervalli regolari (al centro di sedici tratti uguali
 della durata), ciascuno con il suo istante scritto sotto: serve a capire che cosa c'è in un filmato senza riprodurlo.
-È un'elaborazione di RepertIA (ffmpeg per i fotogrammi, Pillow per comporli), non un dato del reperto: i fotogrammi
+È un'elaborazione di JustInTime (ffmpeg per i fotogrammi, Pillow per comporli), non un dato del reperto: i fotogrammi
 sono ridotti a 320 punti di larghezza e ricompressi in JPEG. Fra un fotogramma e l'altro può esserci di tutto: il
 mosaico non sostituisce la visione del video quando serve.
 
@@ -146,7 +146,7 @@ def run(case, con):
     import forense_estesa as fe
     ff = ffmpeg()
     if not ff:
-        print(tr("ffmpeg non trovato: mosaici non preparati (reinstalla RepertIA o 'Aggiorna strumenti')."), flush=True)
+        print(tr("ffmpeg non trovato: mosaici non preparati (reinstalla JustInTime o 'Aggiorna strumenti')."), flush=True)
         return None
     try:
         import PIL  # noqa: F401

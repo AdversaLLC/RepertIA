@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - interfaccia, anteprime, miniature, esadecimale.
+"""JustInTime - interfaccia, anteprime, miniature, esadecimale.
 
 (3.0.4) Codice spostato da forense_gui.py senza modifiche, per avere file più corti. Si carica tramite
 forense_gui, che ne riesporta i nomi: gli altri moduli continuano a usare «G.<nome>». I nomi che possono
@@ -332,7 +332,7 @@ def cache_set(case, b):
         moved = str(case.root / "cache")
     elif b.get("dir"):
         p, _free = check_dest(b["dir"])
-        new = p if p.name.lower().startswith("repertia_cache") else p / ("RepertIA_cache_" + case.root.name)
+        new = p if p.name.lower().startswith("repertia_cache") else p / ("JustInTime_cache_" + case.root.name)
         if str(new) != str(fa.cache_base(case)):
             old = fa.cache_base(case)
             new.mkdir(parents=True, exist_ok=True)
@@ -744,7 +744,7 @@ def fattura_view(case, b, it, base, f):
 
 
 def export_fattura(case, b):
-    """Salva in <caso>/export/fatture/<nome>/ il PDF della resa (ricostruzione di RepertIA), una copia dell'XML letto e
+    """Salva in <caso>/export/fatture/<nome>/ il PDF della resa (ricostruzione di JustInTime), una copia dell'XML letto e
     gli allegati decodificati, con un LEGGIMI che dice che cosa è originale; lo annota nel registro del caso."""
     import forense_fattura as ff
     r = fattura_file(case, b)
@@ -766,16 +766,16 @@ def export_fattura(case, b):
         return dest
     xml_nome = safe_key(base if base.lower().endswith(".xml") else base + ".xml")
     scrivi(xml_nome, data)
-    origine = tr("Resa di RepertIA del file «{n}» (SHA-256 dell'XML {h}).").format(n=it["path"], h=hashlib.sha256(data).hexdigest())
+    origine = tr("Resa di JustInTime del file «{n}» (SHA-256 dell'XML {h}).").format(n=it["path"], h=hashlib.sha256(data).hexdigest())
     scrivi(safe_key(Path(xml_nome).stem)[:100] + tr("_ricostruita") + ".pdf", ff.pdf(fatt, origine))
     n_all = 0
     for a in ff.allegati(fatt):
         if a["dati"] is not None:
             scrivi(Path("allegati") / safe_key(a["nome"]), a["dati"])
             n_all += 1
-    leggimi = [tr("Fattura elettronica esportata da RepertIA"), "", tr("File di origine: {p}").format(p=it["path"]), "",
+    leggimi = [tr("Fattura elettronica esportata da JustInTime"), "", tr("File di origine: {p}").format(p=it["path"]), "",
                tr("- {x}: il file XML letto, byte per byte (se la fattura era dentro un .p7m, è il documento contenuto).").format(x=xml_nome),
-               tr("- il file PDF: una RICOSTRUZIONE grafica fatta da RepertIA dai dati dell'XML; non è un documento originale."),
+               tr("- il file PDF: una RICOSTRUZIONE grafica fatta da JustInTime dai dati dell'XML; non è un documento originale."),
                tr("- allegati/: i file allegati alla fattura, decodificati dal base64 scritto nell'XML."), "",
                tr("Totali, dati e firme non sono verificati."), ""] + [f"{x['sha256']}  {x['file']}" for x in scritti]
     scrivi("LEGGIMI.txt", ("\r\n".join(leggimi) + "\r\n").encode("utf-8"))
@@ -1264,13 +1264,13 @@ def video_mp4(case, b):
 
 def video_mosaico(case, b):
     """(3.0.7) Mosaico di un video (JPEG): quello preparato dall'analisi aggiuntiva, o fatto ora per questo video.
-    È un'elaborazione di RepertIA (forense_mosaico), conservata nel caso in estratti/mosaici."""
+    È un'elaborazione di JustInTime (forense_mosaico), conservata nel caso in estratti/mosaici."""
     import forense_mosaico as fmo
     it = file_ident(case, b)
     out = fmo.percorso(case, it["key"])
     if not out.exists():
         if not tool("ffmpeg"):
-            raise ValueError(tr("Per il mosaico dei video serve ffmpeg: reinstalla RepertIA o esegui 'Aggiorna strumenti'."))
+            raise ValueError(tr("Per il mosaico dei video serve ffmpeg: reinstalla JustInTime o esegui 'Aggiorna strumenti'."))
         f = cached_file(case, it, limit=fmo.MAX_VIDEO)
         if not f:
             raise ValueError(tr("Video troppo grande per il mosaico."))

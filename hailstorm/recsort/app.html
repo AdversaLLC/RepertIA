@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hailstorm</title>
+<style>
+:root{--bg:#f4f2ee;--panel:#fffdf9;--ink:#1d2327;--mute:#5d676d;--line:#d9d4ca;--accent:#0f5e6e;--accent-ink:#fff;
+--ok:#1e6b3a;--bad:#a3241b;--warn:#7a5200;--okbg:#e2f1e6;--badbg:#f9e1de;--warnbg:#f6ead0;--sel:#e3eef0;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--panel:#1c2226;--ink:#e6e3dc;--mute:#9aa5ab;--line:#323b41;--accent:#6ec3d2;--accent-ink:#0d1b1f;
+--ok:#7fd49a;--bad:#ff9a8f;--warn:#e8c06a;--okbg:#17301f;--badbg:#3a1a17;--warnbg:#33290f;--sel:#22343a}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%}
+label{display:block;font-size:12px;color:var(--mute);margin:10px 0 3px}
+nav{border-right:1px solid var(--line);background:var(--panel);overflow:auto;padding:16px}
+nav h1{font-size:17px;margin:0 0 2px;letter-spacing:.02em}
+nav .sub{color:var(--mute);font-size:12px;margin-bottom:14px;overflow-wrap:anywhere}
+.case{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px}
+.case[aria-current=true]{background:var(--sel);border-color:var(--accent)}
+.case small{display:block;color:var(--mute)}
+main{overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr)}
+header{padding:14px 20px 10px;border-bottom:1px solid var(--line)}
+header h2{margin:0;font-size:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hash{font-family:var(--mono);font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:120px}
+.tile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.tile span{font-size:12px;color:var(--mute)}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.pass,.complete,.done{background:var(--okbg);color:var(--ok)}
+.fail,.damaged,.truncated,.failed,.refused{background:var(--badbg);color:var(--bad)}
+.notchecked,.header-size,.notcheckable,.running,.interrupted{background:var(--warnbg);color:var(--warn)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 420px;min-height:0}
+.list{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.scroll{overflow:auto}
+.bar{display:flex;gap:8px;padding:10px 20px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.bar input{width:240px}.bar select{width:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--bg);z-index:1}
+td.name{max-width:320px;overflow:hidden;text-overflow:ellipsis}
+td .sug{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--sel)}
+tbody tr[aria-selected=true]{background:var(--sel);box-shadow:inset 3px 0 var(--accent)}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:16px}
+aside h3{margin:0 0 8px;font-size:15px;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 10px;margin:0 0 12px;font-size:13px}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font:12px/1.5 var(--mono);overflow:auto;max-height:340px;margin:0;white-space:pre}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.pic{max-width:100%;max-height:340px;min-width:96px;min-height:96px;object-fit:contain;image-rendering:pixelated;border:1px solid var(--line);border-radius:6px;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/16px 16px}
+.tabs{display:flex;gap:6px;margin:10px 0 8px}
+.tabs button[aria-pressed=true]{background:var(--sel);border-color:var(--accent)}
+.empty{padding:40px 20px;color:var(--mute);max-width:560px}
+.msg{margin-top:8px;font-size:13px;min-height:1.4em}
+.msg.err{color:var(--bad)}
+.log{margin:16px 20px}
+.wiz{overflow:auto;padding:20px;max-width:980px}
+.wiz h3{margin:22px 0 8px;font-size:15px}.wiz h3 .n{color:var(--mute);font-weight:400;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{display:block;text-align:left;padding:12px 14px;border-radius:8px;width:100%}
+.card b{display:block;font-size:14px}.card small{display:block;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
+.card[aria-pressed=true]{background:var(--sel);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.kgroup{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.kgroup>span{color:var(--mute);font-size:13px}
+.kgroup div{display:flex;flex-wrap:wrap;gap:4px 16px}
+.kgroup label{margin:0;display:flex;gap:6px;align-items:center;color:var(--ink);font-size:13px;cursor:pointer}
+.kgroup input,.inline input[type=checkbox]{width:auto}
+.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.picker{border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px;background:var(--panel)}
+.picker ul{list-style:none;margin:6px 0;padding:0;max-height:200px;overflow:auto;columns:3 180px}
+.picker li button{border:0;background:none;padding:2px 0;text-align:left;text-decoration:underline;text-decoration-color:var(--line)}
+progress{width:100%;height:14px;accent-color:var(--accent)}
+@media (max-width:1100px){main{display:block;overflow:auto}.body{display:block}.list{display:block}.scroll{max-height:55vh}aside{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:760px){html,body{height:auto}body{display:block}nav{border-right:0;border-bottom:1px solid var(--line)}main{overflow:visible}.bar input{width:100%}}
+</style>
+</head>
+<body>
+<nav aria-label="Cases">
+  <h1>Hailstorm</h1>
+  <div class="sub" id="root"></div>
+  <div id="cases"></div>
+  <button class="primary" id="newbtn" style="width:100%;margin-top:12px">New case</button>
+</nav>
+<main>
+  <header id="head"><h2>Pick a case, or press New case</h2></header>
+  <div id="view" class="empty">A case reads a drive or image, never writes to it, and leaves the recovered files sorted by what they really are, each one checked against the source.</div>
+</main>
+<script>
+"use strict";
+const T = new URLSearchParams(location.search).get("t") || "";
+const $ = id => document.getElementById(id);
+const el = (tag, props, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props || {})) { if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
+const pill = v => el("span", {class: "pill " + String(v).replace(/ /g, ""), text: v});
+const fmt = n => Number(n).toLocaleString("en-US");
+async function api(path, body) {
+  const r = await fetch(path, {method: body ? "POST" : "GET", headers: Object.assign({"X-Token": T}, body ? {"Content-Type": "application/json"} : {}), body: body ? JSON.stringify(body) : undefined});
+  const j = await r.json().catch(() => ({error: "the app returned something unreadable"}));
+  if (!r.ok) throw new Error(j.error || "request failed");
+  return j;
+}
+let current = null, data = null, selected = null, poll = null, filt = {q: "", cat: "", chk: "", tag: "", dup: false};
+
+async function loadCases() {
+  const j = await api("/api/cases");
+  $("root").textContent = "Cases in " + j.root;
+  const box = $("cases"); box.replaceChildren();
+  if (!j.cases.length) box.append(el("div", {class: "sub", text: "No cases yet."}));
+  for (const c of j.cases) {
+    const line = c.state === "done" ? fmt(c.kept) + " files" + (c.failed ? ", " + c.failed + " checks failed" : "") : c.state;
+    box.append(el("button", {class: "case", "aria-current": String(c.name === current), onclick: () => openCase(c.name)}, c.name, el("small", {text: line})));
+  }
+}
+
+const gb = n => n == null ? "size unknown" : n >= 1e12 ? (n / 1e12).toFixed(1) + " TB" : n >= 1e9 ? (n / 1e9).toFixed(1) + " GB" : (n / 1e6).toFixed(0) + " MB";
+let wiz = null;
+$("newbtn").addEventListener("click", () => newCase().catch(e => { $("view").textContent = e.message; }));
+
+async function newCase() {
+  current = null; clearTimeout(poll); loadCases();
+  const [dr, opt] = await Promise.all([api("/api/drives"), api("/api/options")]);
+  wiz = {job: "recover", source: "", kinds: new Set(), dr, opt};
+  $("head").replaceChildren(el("h2", {text: "New case"}), el("div", {class: "sub", style: "margin:4px 0 0", text: "The drive you point at is only read. Everything is saved into the cases folder."}));
+  drawWizard();
+}
+
+function drawWizard() {
+  const v = $("view"); v.className = "wiz"; v.replaceChildren();
+  const step = (n, t) => el("h3", {}, el("span", {class: "n", text: n + "."}), t);
+  const card = (on, title, sub, click) => el("button", {type: "button", class: "card", "aria-pressed": String(on), onclick: click}, el("b", {text: title}), el("small", {text: sub}));
+  const setJob = j => { if (wiz.job !== j) { wiz.job = j; wiz.source = ""; } drawWizard(); };
+  v.append(step(1, "What do you want to do?"), el("div", {class: "cards"},
+    card(wiz.job === "recover", "Bring back deleted files", "Reads a drive or a disk image and recovers what was deleted or lost, sorted and checked.", () => setJob("recover")),
+    card(wiz.job === "collect", "Gather files that are still there", "Copies every file of the kinds you pick from a mounted drive or folder, with a manifest.", () => setJob("collect"))));
+
+  v.append(step(2, wiz.job === "recover" ? "Which drive or image?" : "Which drive or folder?"));
+  const cards = el("div", {class: "cards"});
+  const pickSrc = p => { wiz.source = p; drawWizard(); };
+  if (wiz.job === "recover") {
+    for (const d of wiz.dr.devices) {
+      const where = p => { const m = wiz.dr.volumes.filter(v => v.device === p).map(v => v.path); return m.length ? ", mounted at " + m.join(" and ") + (m.includes("/") ? " (this computer's own system drive)" : "") : ""; };
+      const model = /^(0x)?[0-9a-f]{4,}$/i.test(d.model) ? "" : d.model;
+      cards.append(card(wiz.source === d.path, d.path + "  ·  " + gb(d.size), (model || "Drive") + (d.removable ? ", removable" : "") + (d.parts.length ? ", " + d.parts.length + " partitions" : ", whole drive") + where(d.path), () => pickSrc(d.path)));
+      for (const q of d.parts) cards.append(card(wiz.source === q.path, q.path + "  ·  " + gb(q.size), "Partition of " + d.path + where(q.path), () => pickSrc(q.path)));
+    }
+    for (const m of wiz.dr.volumes) if (m.device && !wiz.dr.devices.some(d => d.path === m.device || d.parts.some(q => q.path === m.device)))
+      cards.append(card(wiz.source === m.device, m.device + "  ·  " + gb(m.size), m.fstype + ", mounted at " + m.path, () => pickSrc(m.device)));
+  } else {
+    for (const m of wiz.dr.volumes) cards.append(card(wiz.source === m.path, m.path + "  ·  " + gb(m.used) + " used", m.fstype + (m.device ? " on " + m.device : "") + ", mounted " + (m.state === "ro" ? "read-only" : "read-write"), () => pickSrc(m.path)));
+  }
+  if (!cards.children.length) cards.append(el("div", {class: "sub", text: "No drives were found. Type a path or browse."}));
+  const src = el("input", {id: "wsrc", "aria-label": "Path of the source", placeholder: wiz.job === "recover" ? "/dev/sdb or /path/to/image.img" : "/media/you/drive or any folder", value: wiz.source, oninput: e => { wiz.source = e.target.value; }});
+  const pick = el("div", {id: "wpick"});
+  v.append(cards, el("div", {class: "inline", style: "margin-top:10px"}, el("div", {style: "flex:1;min-width:240px"}, src), el("button", {type: "button", text: "Browse…", onclick: () => browseTo(wiz.source && !wiz.source.startsWith("/dev/") ? wiz.source : wiz.opt.home)})), pick);
+  if (wiz.job === "recover") v.append(el("label", {class: "inline", style: "color:var(--ink);font-size:13px"}, el("input", {type: "checkbox", id: "wimg"}), "If it is an image file, work on a fresh copy of it"));
+
+  if (wiz.job === "collect") {
+    v.append(step(3, "Which kinds of file?"));
+    const chips = el("div", {class: "chips"});
+    for (const [name, list] of Object.entries(wiz.opt.presets)) chips.append(el("button", {type: "button", text: name, onclick: () => { wiz.kinds = new Set(list); drawWizard(); }}));
+    chips.append(el("button", {type: "button", text: "Clear", onclick: () => { wiz.kinds = new Set(); drawWizard(); }}));
+    v.append(chips);
+    const groups = {};
+    for (const [key, [group, name, exts]] of Object.entries(wiz.opt.kinds)) {
+      if (!groups[group]) { groups[group] = el("div", {}); v.append(el("div", {class: "kgroup"}, el("span", {text: group}), groups[group])); }
+      const box = el("input", {type: "checkbox", onchange: e => { e.target.checked ? wiz.kinds.add(key) : wiz.kinds.delete(key); $("wcustom").hidden = !wiz.kinds.has("custom"); $("wcount").textContent = wiz.kinds.size + " kinds ticked"; }});
+      box.checked = wiz.kinds.has(key);
+      groups[group].append(el("label", {title: exts || "extensions you type"}, box, name));
+    }
+    const cust = el("input", {id: "wcustom", "aria-label": "Your own extensions", placeholder: "log, cfg, bak", style: "margin-top:8px;max-width:360px"}); cust.hidden = !wiz.kinds.has("custom");
+    v.append(cust, el("div", {class: "sub", id: "wcount", style: "margin-top:6px", text: wiz.kinds.size + " kinds ticked"}));
+  }
+
+  v.append(step(wiz.job === "collect" ? 4 : 3, "Name the case"));
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[-:]/g, "").replace("T", "-");
+  const name = el("input", {id: "wname", "aria-label": "Case name", value: (wiz.job === "recover" ? "recover-" : "gather-") + stamp, style: "max-width:360px", pattern: "[A-Za-z0-9][A-Za-z0-9._\\-]{0,63}"});
+  const msg = el("div", {class: "msg", role: "status"});
+  const go = el("button", {class: "primary", type: "button", text: wiz.job === "recover" ? "Start recovery" : "Start gathering", onclick: async () => {
+    go.disabled = true; msg.className = "msg"; msg.textContent = "Starting…";
+    try { const n = name.value.trim();
+      await api("/api/cases", {name: n, source: $("wsrc").value, mode: wiz.job, force_image: wiz.job === "recover" && $("wimg").checked, kinds: [...wiz.kinds], custom: wiz.job === "collect" ? $("wcustom").value : ""});
+      await loadCases(); openCase(n);
+    } catch (e) { msg.className = "msg err"; msg.textContent = e.message; go.disabled = false; } }});
+  v.append(name, el("div", {style: "margin-top:14px"}, go), msg);
+}
+
+async function browseTo(path) {
+  const box = $("wpick"), d = await api("/api/browse?path=" + encodeURIComponent(path || "/"));
+  const list = el("ul", {});
+  const item = (text, fn) => list.append(el("li", {}, el("button", {type: "button", text, onclick: fn})));
+  if (d.path !== "/") item("↑ up one folder", () => browseTo(d.parent));
+  for (const f of d.folders) item(f + "/", () => browseTo((d.path === "/" ? "" : d.path) + "/" + f));
+  if (wiz.job === "recover") for (const f of d.images) item(f + "  (image)", () => { wiz.source = (d.path === "/" ? "" : d.path) + "/" + f; drawWizard(); });
+  const kids = [el("div", {class: "hash", text: d.path + (d.error ? "  (cannot open: " + d.error + ")" : "")}), list];
+  if (wiz.job === "collect") kids.push(el("button", {type: "button", class: "primary", text: "Use this folder", onclick: () => { wiz.source = d.path; drawWizard(); }}));
+  else if (!d.images.length) kids.push(el("div", {class: "sub", text: "No image files here (.img .dd .raw .iso .bin .001)."}));
+  kids.push(el("button", {type: "button", text: "Close", style: "margin-left:8px", onclick: () => box.replaceChildren()}));
+  box.replaceChildren(el("div", {class: "picker"}, ...kids));
+}
+
+async function openCase(name) {
+  current = name; selected = null; clearTimeout(poll);
+  filt = {q: "", cat: "", chk: "", tag: "", dup: false};
+  await refresh(); loadCases();
+}
+
+async function refresh() {
+  let j;
+  try { j = await api("/api/case?name=" + encodeURIComponent(current)); }
+  catch (e) { $("head").replaceChildren(el("h2", {text: current})); $("view").className = "empty"; $("view").textContent = e.message; return; }
+  data = j;
+  const head = $("head"); head.replaceChildren(el("h2", {}, j.name, pill(j.state)));
+  if (j.state !== "done") {
+    const v = $("view"); v.className = ""; v.replaceChildren();
+    const why = {running: "Recovering. This page updates by itself.", refused: "The run was refused before it touched anything. The reason is in the log below.", failed: "The run stopped with an error. The log below has the detail.", interrupted: "This case folder exists but has no finished manifest. The app was probably closed while it ran.", missing: "No such case."}[j.state];
+    v.append(el("div", {class: "empty", text: why}));
+    if (j.state === "running" && j.progress) { const g = j.progress, part = g.total ? Math.min(1, g.done / g.total) : null;
+      const bar = el("progress", {max: "100", "aria-label": g.label}); if (part !== null) bar.value = Math.round(part * 100);
+      v.append(el("div", {style: "margin:0 20px;max-width:560px"}, el("div", {style: "font-weight:600;margin-bottom:6px", text: g.label + (g.steps > 1 ? "  (" + g.step + " of " + g.steps + " kinds)" : "")}), bar,
+        el("div", {class: "sub", style: "margin-top:4px", text: (part !== null ? Math.round(part * 100) + "%  " : "") + (g.note || "")}))); }
+    v.append(el("pre", {class: "log wrap", text: j.log.join("\n") || "(no log yet)"}));
+    if (j.state === "running") poll = setTimeout(async () => { await refresh(); loadCases(); }, 1500);
+    return;
+  }
+  renderCase();
+}
+
+function renderCase() {
+  const c = data.case, rows = data.rows, kept = rows.filter(r => r.status === "kept");
+  const head = $("head");
+  head.append(
+    el("div", {class: "hash", text: "Source " + c.source}),
+    c.mode === "collect" ? el("div", {class: "hash", text: "Gathered: " + c.kinds.map(k => (data.kindNames || {})[k] || k).join(", ")})
+      : el("div", {class: "hash", text: "Image SHA-256 " + c.image_sha256_before + (c.image_sha256_before === c.image_sha256_after ? " (unchanged by the run)" : " CHANGED DURING THE RUN: " + c.image_sha256_after)}));
+  const tiles = el("div", {class: "tiles"},
+    el("div", {class: "tile"}, el("b", {text: fmt(kept.length)}), el("span", {text: c.mode === "collect" ? "files gathered" : "distinct files kept"})),
+    c.mode === "collect" ? null : el("div", {class: "tile"}, el("b", {text: fmt(rows.filter(r => r.status === "duplicate").length)}), el("span", {text: "duplicates listed"})));
+  for (const [name, res, detail] of c.checks) tiles.append(el("div", {class: "tile", title: detail}, el("b", {}, pill(res)), el("span", {text: name})));
+  const vbtn = el("button", {onclick: runVerify, text: "Verify again"}), vmsg = el("span", {class: "msg", id: "vmsg", role: "status"});
+  head.append(tiles, el("div", {style: "margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"}, vbtn,
+    el("a", {href: "/report?name=" + encodeURIComponent(current) + "&t=" + encodeURIComponent(T), target: "_blank", rel: "noopener", style: "color:var(--accent)", text: "Case report (print or save as PDF)"}), vmsg));
+
+  const cats = [...new Set(kept.map(r => r.category))].sort();
+  const sel = (id, label, opts, key) => { const s = el("select", {id, "aria-label": label, onchange: e => { filt[key] = e.target.value; drawRows(); }}); s.append(el("option", {value: "", text: label})); for (const o of opts) s.append(el("option", {value: o[0], text: o[1]})); s.value = filt[key]; return s; };
+  const bar = el("div", {class: "bar"},
+    el("input", {type: "search", placeholder: "Search name, type or hash", "aria-label": "Search", value: filt.q, oninput: e => { filt.q = e.target.value.toLowerCase(); drawRows(); }}),
+    sel("fcat", "All categories", cats.map(x => [x, x]), "cat"),
+    sel("fchk", "Any check result", [["weak", "Not fully verified"], ["fail", "A check failed"], ["full", "Fully verified"]], "chk"),
+    sel("ftag", "Any tag", data.tags.filter(Boolean).map(x => [x, x]).concat([["noted", "Has a note"]]), "tag"),
+    el("label", {style: "display:flex;gap:6px;align-items:center;margin:0;color:var(--ink);font-size:13px"}, el("input", {type: "checkbox", style: "width:auto", onchange: e => { filt.dup = e.target.checked; drawRows(); }}), "Show duplicates"),
+    el("span", {id: "count", class: "sub", style: "margin:0"}));
+  const table = el("table", {}, el("thead", {}, el("tr", {}, ...["Name", "Type", "Size", "Found by", "Hash", "Source", "Structure", "Tag"].map(h => el("th", {scope: "col", text: h})))), el("tbody", {id: "tb"}));
+  const view = $("view"); view.className = "body";
+  view.replaceChildren(el("div", {class: "list"}, bar, el("div", {class: "scroll"}, table)), el("aside", {id: "side", "aria-label": "File detail"}, el("div", {class: "sub", text: "Select a file to see where it came from and what it holds."})));
+  drawRows();
+}
+
+function match(r) {
+  if (r.status === "not recovered") return false;
+  if (r.status === "duplicate" && !filt.dup) return false;
+  if (filt.cat && r.category !== filt.cat) return false;
+  const full = r.hash_check === "pass" && r.source_check === "pass" && r.structure === "complete";
+  const failed = r.hash_check === "fail" || r.source_check === "fail" || r.structure === "damaged" || r.structure === "truncated";
+  if (filt.chk === "weak" && full) return false;
+  if (filt.chk === "full" && !full) return false;
+  if (filt.chk === "fail" && !failed) return false;
+  const n = data.notes[r.sha256];
+  if (filt.tag === "noted" ? !(n && n.note) : filt.tag && !(n && n.tag === filt.tag)) return false;
+  if (filt.q && !(r.sorted_path + " " + r.original_path + " " + r.type + " " + r.sha256 + " " + r.duplicate_of + " " + (r.suggested_name || "")).toLowerCase().includes(filt.q)) return false;
+  return true;
+}
+
+function drawRows() {
+  const tb = $("tb"); tb.replaceChildren();
+  const hits = data.rows.map((r, i) => [r, i]).filter(([r]) => match(r));
+  $("count").textContent = hits.length > 500 ? "Showing the first 500 of " + fmt(hits.length) + ". Narrow the filter to see the rest." : fmt(hits.length) + " shown";
+  for (const [r, i] of hits.slice(0, 500)) {
+    const name = (r.sorted_path || r.duplicate_of).split("/").pop() + (r.status === "duplicate" ? "  (duplicate)" : "");
+    const n = data.notes[r.sha256];
+    const tr = el("tr", {tabindex: "0", "aria-selected": String(i === selected), onclick: () => pick(i), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } }},
+      el("td", {class: "name", title: r.sorted_path || r.duplicate_of}, name, r.suggested_name ? el("small", {class: "sug", text: "≈ " + r.suggested_name}) : null), el("td", {text: r.type}), el("td", {class: "num", text: fmt(r.size)}), el("td", {text: r.method}),
+      el("td", {}, pill(r.hash_check)), el("td", {}, pill(r.source_check)), el("td", {}, pill(r.structure)), el("td", {text: n ? n.tag + (n.note ? " ✎" : "") : ""}));
+    tb.append(tr);
+  }
+}
+
+async function pick(i) {
+  selected = i; drawRows();
+  const r = data.rows[i], side = $("side");
+  const dd = (k, v) => v ? [el("dt", {text: k}), el("dd", {text: v})] : [];
+  side.replaceChildren(el("h3", {text: (r.sorted_path || r.duplicate_of).split("/").pop()}),
+    el("dl", {}, ...dd("Kept at", r.sorted_path), ...dd("Duplicate of", r.duplicate_of), ...dd("Original name", r.original_path), ...dd("Suggested name", r.suggested_name), ...dd("Type", r.type + " (" + r.category + ")"), ...dd("Size", fmt(r.size) + " bytes"),
+      ...dd("Found by", r.method + (r.partition ? " in " + r.partition : "")), ...dd("On the image", r.method === "collect" || r.method === "decompile" ? "" : r.extents ? r.extents.split(";").map(x => "byte " + fmt(x.split("+")[0]) + ", " + fmt(x.split("+")[1]) + " long").join("; ") : "not recorded"),
+      ...dd("SHA-256", r.sha256), ...dd("Notes from recovery", r.notes)),
+    el("div", {style: "display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"}, el("span", {text: "hash "}), pill(r.hash_check), el("span", {text: " source "}), pill(r.source_check), el("span", {text: " structure "}), pill(r.structure)));
+  const pv = el("div", {}); side.append(pv);
+  try {
+    const p = await api("/api/preview?name=" + encodeURIComponent(current) + "&i=" + i);
+    if (selected !== i) return;
+    const show = kind => { const b = pv.querySelector(".pbody"); b.replaceChildren(); for (const t of pv.querySelectorAll(".tabs button")) t.setAttribute("aria-pressed", String(t.dataset.k === kind));
+      if (kind === "picture") b.append(el("img", {class: "pic", alt: "Preview of the recovered picture", src: "/file?show=1&name=" + encodeURIComponent(current) + "&i=" + i + "&t=" + encodeURIComponent(T)}));
+      else if (kind === "text") b.append(el("pre", {class: "wrap", text: p.text + (p.truncated ? "\n… (first 64 KiB shown)" : "")}));
+      else if (kind === "doc") { const pre = el("pre", {class: "wrap", text: "Reading the document…"}); b.append(pre);
+        api("/api/doctext?name=" + encodeURIComponent(current) + "&i=" + i).then(d => { pre.textContent = (d.text || "(the reader found no text)") + (d.truncated ? "\n… (first 200,000 characters shown)" : ""); }).catch(e => { pre.textContent = e.message; }); }
+      else b.append(el("pre", {text: p.hex.join("\n") + (p.size > 1024 ? "\n… (first 1,024 bytes shown)" : "")})); };
+    const kinds = [p.kind].concat(p.kind === "hex" ? [] : ["hex"]).concat(p.doc ? ["doc"] : []);
+    pv.append(el("div", {class: "tabs"}, ...kinds.map(k => el("button", {"data-k": k, "aria-pressed": "false", onclick: () => show(k), text: {picture: "Picture", text: "Text", hex: "Hex", doc: "Document text"}[k]})),
+      el("a", {href: "/file?name=" + encodeURIComponent(current) + "&i=" + i + "&t=" + encodeURIComponent(T), style: "margin-left:auto;align-self:center;color:var(--accent)", text: "Download a copy"})), el("div", {class: "pbody"}));
+    show(p.kind);
+  } catch (e) { pv.append(el("div", {class: "msg err", text: e.message})); }
+  const n = data.notes[r.sha256] || {tag: "", note: ""};
+  const tag = el("select", {id: "ntag", "aria-label": "Tag"}); for (const t of data.tags) tag.append(el("option", {value: t, text: t || "No tag"})); tag.value = n.tag;
+  const note = el("textarea", {id: "ntext", rows: "4", maxlength: "4000", "aria-label": "Examiner note"}); note.value = n.note;
+  const nm = el("div", {class: "msg", role: "status", text: n.time ? "Last saved " + n.time : ""});
+  side.append(el("label", {for: "ntag", text: "Tag"}), tag, el("label", {for: "ntext", text: "Examiner note (earlier notes are kept in case/notes.jsonl)"}), note,
+    el("button", {class: "primary", style: "margin-top:8px", text: "Save note", onclick: async ev => { ev.target.disabled = true; nm.className = "msg";
+      try { const rec = await api("/api/note", {name: current, i, tag: tag.value, note: note.value}); data.notes[r.sha256] = rec; nm.textContent = "Saved " + rec.time; drawRows(); }
+      catch (e) { nm.className = "msg err"; nm.textContent = e.message; } ev.target.disabled = false; }}), nm);
+}
+
+async function runVerify(ev) {
+  const m = $("vmsg"); ev.target.disabled = true; m.className = "msg"; m.textContent = "Re-hashing every kept file and the image…";
+  try { const r = await api("/api/verify", {name: current}); m.className = r.ok ? "msg" : "msg err"; m.textContent = r.lines.join("  |  "); }
+  catch (e) { m.className = "msg err"; m.textContent = e.message; }
+  ev.target.disabled = false;
+}
+
+if (!T) $("view").textContent = "Open the address printed in the terminal; it carries this session's key.";
+else loadCases().catch(e => { $("view").textContent = e.message; });
+</script>
+</body>
+</html>

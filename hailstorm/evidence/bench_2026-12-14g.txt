@@ -1,0 +1,81 @@
+### pdf_sizes
+pass   plain: byte-exact (2277 B, 1 %%EOF markers)
+pass   plain+note: byte-exact (126 B, 2 %%EOF markers)
+pass   incremental2: byte-exact (2836 B, 2 %%EOF markers)
+pass   incremental2+note: byte-exact (133 B, 2 %%EOF markers)
+pass   incremental3: byte-exact (3395 B, 3 %%EOF markers)
+pass   incremental3+note: byte-exact (133 B, 2 %%EOF markers)
+pass   linearized: byte-exact (6277 B, 2 %%EOF markers)
+pass   linearized+note: byte-exact (131 B, 2 %%EOF markers)
+pass   xref_stream: byte-exact (1339 B, 1 %%EOF markers)
+pass   xref_stream+note: byte-exact (132 B, 2 %%EOF markers)
+
+all pass: 0 failed
+### carve_text_models
+pass         tool.py: byte-exact at offset 32768
+pass         tool.py: extension .py (got .py)
+pass         lib.py: byte-exact at offset 45056
+pass         lib.py: extension .py (got .py)
+pass         cfg.json: byte-exact at offset 53248
+pass         cfg.json: extension .json (got .json)
+pass         run.sh: byte-exact at offset 61440
+pass         run.sh: extension .sh (got .sh)
+pass         exact.txt: byte-exact at offset 69632
+pass         exact.txt: extension .txt (got .txt)
+pass         model.gguf: byte-exact at offset 81920
+pass         model.gguf: extension .gguf (got .gguf)
+pass         model.safetensors: byte-exact at offset 90112
+pass         model.safetensors: extension .safetensors (got .safetensors)
+pass         old.h5: byte-exact at offset 98304
+pass         old.h5: extension .h5 (got .h5)
+pass         new.h5: byte-exact at offset 135168
+pass         new.h5: extension .h5 (got .h5)
+pass         decoy: string table followed by binary is not carved as text
+pass         decoy: 4-byte text is not carved
+pass         decoy: 16 MiB of 0xFF is not carved
+pass         16 MiB of 0xFF does not stall the text scan (0.1s; was 77 s for 24 MiB before the fix)
+pass         no extra carved files (extra at [])
+
+all pass: 0 failed
+### size_bench
+junk hits: {'text': 143, 'inner text': 6} | bytes: {'text': 2300595, 'inner text': 3195349} | inner text hits that are exact truth files: 110
+declared-size hits reported 'complete': 0
+   text missed real:/usr/local/go1.24.7/src/cmd/go/testdata/mod/golang.org_toolchain_v0.0.1-go1.22.1.linux-amd64.txt 185 None
+   text wrong size real:/opt/node22/include/node/openssl/archs/linux-ppc64le/asm_avx2/include/openssl/ess.h 8704 12649
+   text missed real:/opt/google-cloud-sdk/platform/gsutil/third_party/requests/.github/ISSUE_TEMPLATE.md 394 None
+   text missed real:/usr/local/go1.25.1/src/cmd/go/testdata/script/test_fuzz_limit_dup_entry.txt 725 None
+   text missed real:/opt/node24/include/node/openssl/archs/BSD-x86/asm/include/openssl/ess.h 8704 None
+   text missed real:/usr/local/go1.25.1/src/cmd/go/testdata/script/build_GOTMPDIR.txt 1479 None
+   text missed real:/usr/share/vim/vim91/doc/os_haiku.txt 8543 None
+   note: png malformed source :/usr/local/go1.25.1/src/image/png/testdata/invalid-zlib.png second parser rejects it: OSError carved 1289
+   note: jpeg exact* docx/templates/default-docx-template/docProps/thumbnail.jpeg 1 zero bytes after the file's end marker 
+   note: riff malformed source scipy/io/tests/data/test-44100Hz-le-1ch-4bytes-early-eof.wav RIFF header declares 17708 bytes, file has 1024 carved 17708
+   note: zip malformed source gen:zip-comment second parser rejects it: error carved 241
+   note: gif exact* s/node_modules/pdfjs-dist/legacy/web/images/loading-icon.gif 9 zero bytes after the file's end marker 
+   note: riff malformed source /tests/data/test-44100Hz-le-1ch-4bytes-early-eof-no-data.wav RIFF header declares 17708 bytes, file has 72 carved 17708
+   note: riff malformed source -packages/scipy/io/tests/data/test-44100Hz-le-1ch-4bytes.wav RIFF header declares 17708 bytes, file has 17720 carved 17708
+   note: gif exact* pm-tools/node_modules/pdfjs-dist/web/images/loading-icon.gif 9 zero bytes after the file's end marker 
+   note: zip malformed source ocal/go1.25.1/src/archive/zip/testdata/comment-truncated.zip end record + comment length does not reach the end of the file carved 217
+   note: png malformed source /usr/local/go1.25.1/src/image/png/testdata/invalid-crc32.png second parser rejects it: UnidentifiedImageError carved 1289
+
+text recall: zero 100.00%  stale 98.83%
+
+RESULT: FAIL
+   AC3: 6 truth files lost under another hit on the stale image
+   AC5: text recall on the stale image is more than 1 point below zero-slack
+### text_bench
+image 190 MiB, 9017 files, 6906 text-truth files, 2111 binary files
+  min lines         recall  junk hits  junk KiB precision    ext right   secs
+    8     0   6875/6906           81      5621     98.8%  3633/3781     1.1
+   16     0   6866/6906           81      5621     98.8%  3633/3781     1.1
+    1     0   6890/6906           81      5621     98.8%  3633/3781     1.2
+   64     0   6830/6906           81      5621     98.8%  3633/3763     1.1
+   64     2   5182/6906           80      5620     98.5%  3629/3757     1.1
+  256     2   5011/6906           80      5620     98.4%  3584/3671     1.1
+  256     4   5009/6906           80      5620     98.4%  3584/3671     1.1
+ 1024     4   4110/6906           77      5618     98.2%  3108/3158     1.1
+junk sources at the default rule (first 400): [(('.py', 'inside'), 48), (('.h', 'inside'), 15), (('(no ext)', 'inside'), 2), (('.inc', 'inside'), 2), (('.so', 'inside'), 2), (('.cuh', 'inside'), 2), (('.bfd', 'inside'), 2), (('.pm', 'inside'), 1)]
+### rar_oracle
+pass unicode2.rar (2 entries; ok)
+
+51 archives checked, 0 failed

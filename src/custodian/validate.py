@@ -325,6 +325,92 @@ def _riff(path, size, run):
     return _result(COMPLETE if size == ln else HEADER_SIZE, "python", f"RIFF size {ln}")
 
 
+# -- DOS-era formats -----------------------------------------------------------
+
+def _voc(path, size, run):
+    data = path.read_bytes()
+    if size < 26:
+        return _result(TRUNCATED, "python", "header is 26 bytes")
+    pos, ver, chk = struct.unpack("<HHH", data[20:26])
+    if (~ver + 0x1234) & 0xFFFF != chk:
+        return _result(DAMAGED, "python", "version checksum mismatch")
+    blocks = 0
+    while pos < size:
+        if data[pos] == 0:
+            extra = size - pos - 1
+            return _result(COMPLETE, "python", f"{blocks} blocks, terminator present" + (f", {extra} bytes after it" if extra else ""))
+        if data[pos] > 9:
+            return _result(DAMAGED, "python", f"unknown block type {data[pos]} at {pos}")
+        if pos + 4 > size:
+            break
+        pos += 4 + int.from_bytes(data[pos + 1:pos + 4], "little")
+        blocks += 1
+    # the terminator may be left out when the last block ends exactly at the end of the file
+    if pos == size and blocks:
+        return _result(HEADER_SIZE, "python", f"{blocks} blocks reach the end, no terminator")
+    return _result(TRUNCATED, "python", f"block {blocks} runs past end of file")
+
+
+def _lzh(path, size, run):
+    data, pos, members = path.read_bytes(), 0, 0
+    while pos < size and data[pos] != 0:
+        h = data[pos:pos + 21]
+        if len(h) < 21:
+            return _result(TRUNCATED, "python", f"member {members + 1}: header cut")
+        if h[2:5] != b"-lh" or h[6:7] != b"-":
+            return _result(DAMAGED, "python", f"no member header at {pos}")
+        if h[20] != 0:
+            return _result(HEADER_SIZE, "python", f"header level {h[20]}: not walked")
+        end = pos + 2 + h[0]
+        if end > size:
+            return _result(TRUNCATED, "python", f"member {members + 1}: header cut")
+        if sum(data[pos + 2:end]) & 0xFF != h[1]:
+            return _result(DAMAGED, "python", f"member {members + 1}: header checksum mismatch")
+        pos = end + struct.unpack("<I", h[7:11])[0]
+        if pos > size:
+            return _result(TRUNCATED, "python", f"member {members + 1} runs past end of file")
+        members += 1
+    if pos >= size:
+        return _result(HEADER_SIZE, "python", f"{members} members, no end mark")
+    return _result(COMPLETE, "python", f"{members} members, header checksums ok, end mark present; data not decompressed")
+
+
+def _dosmz(path, size, run):
+    with open(path, "rb") as fh:
+        h = fh.read(28)
+    if len(h) < 28:
+        return _result(TRUNCATED, "python", "MZ header cut")
+    last, pages, _rel, par = struct.unpack("<4H", h[2:10])
+    need = pages * 512 - ((512 - last) if last else 0)
+    if last > 511 or pages == 0 or par * 16 > need:
+        return _result(DAMAGED, "python", "implausible MZ header")
+    if size < need:
+        return _result(TRUNCATED, "python", f"MZ header says {need} bytes, file has {size}")
+    return _result(HEADER_SIZE, "python", f"MZ image {need} bytes" + (f", {size - need} bytes appended" if size > need else ""))
+
+
+def _pcxlib(path, size, run):
+    """Genus PCX library: 128-byte header, then 26-byte entries (flag, name[13], offset, size, DOS date and time).
+    Layout read from 131 sample files; the first entry's offset ends the directory."""
+    data = path.read_bytes()
+    if size < 154:
+        return _result(TRUNCATED, "python", "directory cut")
+    first = struct.unpack("<I", data[142:146])[0]
+    if first < 154 or (first - 128) % 26:
+        return _result(DAMAGED, "python", f"first member offset {first} does not fit the directory")
+    if first > size:
+        return _result(TRUNCATED, "python", "directory cut")
+    n, expected = (first - 128) // 26, first
+    for i in range(n):
+        off, ln = struct.unpack("<II", data[142 + 26 * i:150 + 26 * i])
+        if off != expected:
+            return _result(DAMAGED, "python", f"member {i + 1} starts at {off}, expected {expected}")
+        expected = off + ln
+        if expected > size:
+            return _result(TRUNCATED, "python", f"member {i + 1} of {n} runs past end of file")
+    return _result(COMPLETE if expected == size else HEADER_SIZE, "python", f"{n} members, contiguous to {expected}")
+
+
 # -- text --------------------------------------------------------------------
 
 def _text(path, size, run):
@@ -363,6 +449,7 @@ _CHECKS = {
     "gzip": _gzip, "7z": _sevenz, "rar": _rar, "tar": _tar,
     "sqlite": _sqlite, "gguf": _gguf, "safetensors": _safetensors, "hdf5": _hdf5, "pytorch": _pytorch,
     "mp4": _mp4, "heic": _mp4, "mp3": _mp3, "wav": _riff, "avi": _riff, "webp": _riff,
+    "voc": _voc, "lzh": _lzh, "dos-mz": _dosmz, "pcxlib": _pcxlib,
     "text": _text, "markdown": _text, "python": _text, "shell": _text, "csv": _text, "eml": _text, "html": _text,
     "json": _json, "xml": _xml,
 }

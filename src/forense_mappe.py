@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0): punti del caso sulla mappa. Solo dati locali: nessuna richiesta di rete da un caso aperto.
+"""JustInTime (3.0): punti del caso sulla mappa. Solo dati locali: nessuna richiesta di rete da un caso aperto.
 
 Fonti: coordinate dei metadati (foto e video), posizioni negli allegati delle chat, coppie di campi Latitude/Longitude
 degli artefatti iLEAPP/ALEAPP. Ogni punto rimanda alla sua fonte. Le date restano quelle della fonte, senza conversione di fuso.

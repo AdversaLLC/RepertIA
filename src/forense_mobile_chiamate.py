@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - chiamate lette direttamente dai database delle app (oltre a quelle ricavate da iLEAPP/ALEAPP).
+"""JustInTime - chiamate lette direttamente dai database delle app (oltre a quelle ricavate da iLEAPP/ALEAPP).
 
 Solo le fonti verificate sui dati di prova pubblici (immagini di Josh Hickman, attività documentate nei PDF):
 - WhatsApp Android, `msgstore.db` tabella `call_log` (Android 10: le 2 chiamate del 08/02/2020 15:59 e 16:01 EST,
@@ -235,7 +235,7 @@ def nella_chat(W, recs, tabella, names=None, solo_chiamate=True):
     """Chiamate WhatsApp come eventi della conversazione con lo stesso JID (contatto abbinato con certezza). W = Writer
     del database delle chiamate con le conversazioni del lettore della chat. (3.0.1) `solo_chiamate`: le chiamate con un
     contatto senza conversazione vanno in una conversazione «solo chiamate» (chat_threads.origin = 'chiamate'), ricostruita
-    da RepertIA e mostrata a parte; non per i backup decifrati (doppioni del database attuale)."""
+    da JustInTime e mostrata a parte; non per i backup decifrati (doppioni del database attuale)."""
     import forense_mobile_leapp_chat as fmlc
     import forense_mobile_chat as fmc
     import datetime as _dt

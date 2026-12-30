@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - estrazioni di smartphone (iOS e Android), dalla 2.20.
+"""JustInTime - estrazioni di smartphone (iOS e Android), dalla 2.20.
 
 Un caso «smartphone» nasce da un'ESTRAZIONE DEL FILE SYSTEM COMPLETO del telefono, come la producono gli
 strumenti di acquisizione: zip (Cellebrite FFS, GrayKey, altri), tar (Magnet ACQUIRE, estrazioni Android,
@@ -82,7 +82,7 @@ DATESRC = {"utc": N_("UTC (dal campo esteso dello zip o dal tar)"),
            "mft_res": N_("UTC, dal record MFT trovato in memoria (file piccolo: anche il contenuto viene dal record)"),
            "locale": N_("ora locale senza fuso (archivio RAR 4), convertita con il fuso indicato"),
            "ad1": N_("date registrate nell'AD1 dallo strumento di acquisizione (UTC)"),
-           "raccolta": N_("date del file system della sorgente, dal manifest della raccolta di RepertIA (UTC)"),
+           "raccolta": N_("date del file system della sorgente, dal manifest della raccolta di JustInTime (UTC)"),
            "disco": N_("UTC (dal file system del CD/DVD, ISO 9660 o UDF, che registra lo scostamento)"),
            "disco_locale": N_("ora locale senza fuso (CD/DVD UDF senza scostamento), convertita con il fuso indicato")}
 ZIP_METHODS = {0: "stored", 8: "deflate", 9: "deflate64", 12: "bzip2", 14: "lzma", 93: "zstd", 95: "xz"}
@@ -696,7 +696,7 @@ def estrai(case, f, tz, say=print):
     import forense_estesa as fx
     exe = fx.seven_zip()
     if not exe:
-        raise OSError(tr("Per leggere 7z e rar serve 7-Zip (incluso nei pacchetti di RepertIA)."))
+        raise OSError(tr("Per leggere 7z e rar serve 7-Zip (incluso nei pacchetti di JustInTime)."))
     f = Path(f)
     settori = None
     if (cd_dvd(f) or "").endswith("_2352"):           # CD a settori grezzi (BIN/CUE): prima i soli dati, poi 7-Zip
@@ -742,7 +742,7 @@ def estrai(case, f, tz, say=print):
 
 def udf_speciale(f):
     """(3.0.2) UDF con partizione virtuale (VAT, CD-R/DVD-R di Windows «come una chiavetta») o di metadati (UDF 2.50+):
-    si legge col lettore di RepertIA (forense_udf) invece che con 7-Zip."""
+    si legge col lettore di JustInTime (forense_udf) invece che con 7-Zip."""
     import forense_udf as fu
     try:
         u = fu.UDF(f)
@@ -791,7 +791,7 @@ def estrai_udf(case, f, tz, say=print, settori=None):
                              "ce ne sono {l:.1f} in {d}.").format(v=servono / 1e9, l=liberi / 1e9, d=dest))
         nome0 = Path(settori["origine"]).name if settori else f.name      # non la copia intermedia a 2048 byte
         out = dest / re.sub(r"[^\w.-]+", "_", nome0)[:120]
-        say(tr("Lettura del CD/DVD UDF con il lettore di RepertIA ({n} VAT trovate) e copia derivata dei file…").format(
+        say(tr("Lettura del CD/DVD UDF con il lettore di JustInTime ({n} VAT trovate) e copia derivata dei file…").format(
             n=len(u.vat_gen)))
         fa.avanz("decomp")
         voci_out, n_prec = [], 0
@@ -825,7 +825,7 @@ def estrai_udf(case, f, tz, say=print, settori=None):
                 "file": g["file"], "cartelle": g["cartelle"], "voci_elencate": len(vv)} for g, vv in gens if g]
         rif = {"origine": str(settori["origine"] if settori else f),
                "sha256_origine": settori["sha256_origine"] if settori else fa.sha256_file(f),
-               "operazione": tr("lettura UDF con forense_udf (RepertIA)"), "strumento": "forense_udf (RepertIA)",
+               "operazione": tr("lettura UDF con forense_udf (JustInTime)"), "strumento": "forense_udf (JustInTime)",
                "volume": u.nome, "mappe": [m["tipo"] for m in u.mappe], "vat": vat, "avvisi": u.avvisi,
                "voci": len(voci_out), "byte": tot, "cifrate": 0, "solo_vat_precedenti": n_prec, "cartella_vat": prec_lbl,
                "esito_7zip": None, "creata": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
@@ -1036,7 +1036,7 @@ def index(case, part, con, say=print):
         gen = (zip_entries(img) if kind == "zip" else tar_entries(img) if kind == "tar" else
                ad1_entries(img) if kind == "ad1" else
                dir_entries(img, confine=montato, salta=(str(case.root),) if montato else (), non_lette=non_lette))
-    man, racc = None, []                    # (3.0.7) raccolta di RepertIA: percorso, stato e date tornano dal manifest
+    man, racc = None, []                    # (3.0.7) raccolta di JustInTime: percorso, stato e date tornano dal manifest
     if kind == "zip":
         import forense_raccolta as frc
         man = frc.manifest_di(img)
@@ -1172,12 +1172,12 @@ def cartella_montata(case, part, path, limite=20000):
     except PermissionError:
         # (3.0.8) il rimedio è quello del sistema su cui si è (prima il testo citava sempre anche macOS)
         if sys.platform == "darwin":
-            rimedio = tr("Dai a RepertIA (o al Terminale da cui è avviato) «Accesso completo al disco» in Impostazioni di "
+            rimedio = tr("Dai a JustInTime (o al Terminale da cui è avviato) «Accesso completo al disco» in Impostazioni di "
                          "Sistema, Privacy e sicurezza.")
         elif os.name == "nt":
-            rimedio = tr("Per leggerla avvia RepertIA come amministratore.")
+            rimedio = tr("Per leggerla avvia JustInTime come amministratore.")
         else:
-            rimedio = tr("È riservata a un altro utente o all'amministratore: per leggerla RepertIA va avviato da "
+            rimedio = tr("È riservata a un altro utente o all'amministratore: per leggerla JustInTime va avviato da "
                          "quell'utente o come amministratore.")
         raise ValueError(tr("Il sistema non lascia leggere questa cartella: è protetta.") + " " + rimedio)
     except OSError as e:
@@ -1315,8 +1315,8 @@ def apri_senza_accesso(p):
 # un secondo), perché un'analisi su tutto il volume legge migliaia di file e una riga per file gonfierebbe il registro.
 ACC_EVENTO = "ultimo_accesso_sorgente"
 # (3.0.8) Dopo la lettura la data si rilegge: altri programmi del sistema (provato: Windows con la protezione in tempo reale
-# dell'antivirus, file scaricati da internet) riaprono per conto loro i file che RepertIA apre e ne spostano l'ultimo
-# accesso, anche quando l'apertura di RepertIA è protetta. I file per cui la data è cambiata vanno nel registro.
+# dell'antivirus, file scaricati da internet) riaprono per conto loro i file che JustInTime apre e ne spostano l'ultimo
+# accesso, anche quando l'apertura di JustInTime è protetta. I file per cui la data è cambiata vanno nel registro.
 ACC_CAMBIATO = "ultimo_accesso_cambiato"
 _ACC = {"visti": set(), "code": {}, "cambi": {}, "timer": None}
 _ACC_LOCK = threading.Lock()
@@ -1577,7 +1577,7 @@ def istat_text(case, part, inode):
             m0.close()
         if o:
             ro = (case.meta.get("raccolta_origine") or {})
-            L += [tr("Raccolta di RepertIA del {d}, sorgente: {s}").format(d=ro.get("data_utc", "?"), s=(ro.get("sorgente") or {}).get("descrizione", "?")),
+            L += [tr("Raccolta di JustInTime del {d}, sorgente: {s}").format(d=ro.get("data_utc", "?"), s=(ro.get("sorgente") or {}).get("descrizione", "?")),
                   tr("Nella sorgente: partizione all'offset {p}, inode {i}").format(p=o[0], i=o[1]),
                   tr("SHA-256 calcolato alla raccolta: {h}").format(h=o[2] or "-"),
                   tr("Voce dell'archivio: {v}").format(v=o[3])]
@@ -2033,14 +2033,14 @@ def _prepara_logica(case, args, con, part, p, n, nev, stats, kind0):
     fd["stato"] = "non_verificabile" if fd.get("auto") else "scelto_non_verificato"
     case.meta["timeline"] = {"tsk_events": nev, "plaso_events": 0}
     case.log("sorgente_logica_indicizzata", {"voci": n, "eventi": nev, "formato": kind0, "statistiche": stats})
-    if kind0 == "zip":                      # (3.0.7) è una raccolta fatta da RepertIA? Lo si dice e si conserva il suo riepilogo
+    if kind0 == "zip":                      # (3.0.7) è una raccolta fatta da JustInTime? Lo si dice e si conserva il suo riepilogo
         import forense_raccolta as frc
         man = frc.manifest_di(case.meta.get("evidence") or getattr(args, "image", ""))
         if man:
             r = man["raccolta"]
             case.meta["raccolta_origine"] = r
             case.log("raccolta_riconosciuta", r)
-            print(tr("Archivio riconosciuto come raccolta di RepertIA del {d}: {n} file da «{s}»{disp}. Percorso, stato "
+            print(tr("Archivio riconosciuto come raccolta di JustInTime del {d}: {n} file da «{s}»{disp}. Percorso, stato "
                      "(cancellato o no) e date di ogni file sono quelli della sorgente, presi dal manifest; inode e SHA-256 "
                      "della raccolta sono nella scheda Metadati di ogni file.").format(
                          d=r.get("data_utc", "?"), n=r.get("file", "?"), s=(r.get("sorgente") or {}).get("descrizione", "?"),
@@ -2132,7 +2132,7 @@ def riconosci_telefono(case, part):
 def main(argv=None):
     import argparse
     import forense_lingua as lg
-    ap = argparse.ArgumentParser(description=tr("RepertIA - estrazioni di smartphone (iOS, Android)"))
+    ap = argparse.ArgumentParser(description=tr("JustInTime - estrazioni di smartphone (iOS, Android)"))
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prepara", help=tr("nuovo caso da un'estrazione del file system di un telefono"))
     p.add_argument("--image", required=True, help=tr("zip, tar, tar.gz o cartella dell'estrazione"))

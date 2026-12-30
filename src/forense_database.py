@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0): gestore dei database SQLite trovati nella copia o nell'estrazione.
+"""JustInTime (3.0): gestore dei database SQLite trovati nella copia o nell'estrazione.
 
 Si lavora sempre su una copia di lavoro nella cartella del caso, con i file -wal, -shm e -journal accanto se ci sono;
 l'originale non è mai toccato. Le query passano da un autorizzatore che ammette solo letture (nessuna scrittura, ATTACH,

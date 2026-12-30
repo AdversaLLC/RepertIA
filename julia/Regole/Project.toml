@@ -1,0 +1,5 @@
+[deps]
+Just = "b0c6a8f2-6f0e-4d53-9a3e-2f6f0c2a7d11"
+
+[compat]
+julia = "1.10"

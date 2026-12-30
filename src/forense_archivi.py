@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - archivi (7-Zip) e contenitori.
+"""JustInTime - archivi (7-Zip) e contenitori.
 
 (3.0.4) Codice spostato da forense_estesa.py senza modifiche, per avere file più corti. Si carica tramite
 forense_estesa, che ne riesporta i nomi: gli altri moduli continuano a usare «fe.<nome>». I nomi che possono

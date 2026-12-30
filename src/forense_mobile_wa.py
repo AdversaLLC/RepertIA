@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - tipi dei messaggi di WhatsApp: valore del database → genere del messaggio ed etichetta.
+"""JustInTime - tipi dei messaggi di WhatsApp: valore del database → genere del messaggio ed etichetta.
 
 iOS: `ChatStorage.sqlite`, colonna `ZWAMESSAGE.ZMESSAGETYPE`. Android: `msgstore.db`, colonna `message.message_type`
 (schema dal 2022) o `messages.media_wa_type` (schema precedente). WhatsApp non documenta questi valori e li cambia tra

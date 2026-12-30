@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__TITLE__ · Report portatile RepertIA</title>
+<title>__TITLE__ · Report portatile JustInTime</title>
 <style>
 :root{
   --bg:#f3f1ec; --panel:#fffdf9; --panel2:#f7f4ee; --ink:#1c2228; --muted:#68707a;
@@ -257,11 +257,11 @@ mark{background:var(--warn-soft);color:inherit;border-radius:3px}
 </head>
 <body>
 <div class="loading" id="loading"><div class="box">
-  <div class="brand" style="justify-content:center"><span class="mark">⌕</span><span>RepertIA · Report portatile</span></div>
+  <div class="brand" style="justify-content:center"><span class="mark">⌕</span><span>JustInTime · Report portatile</span></div>
   <div class="prog"><i id="loadBar"></i></div><div class="hint" id="loadMsg">Carico i dati del caso…</div>
 </div></div>
 <header>
-  <div class="brand"><span class="mark">⌕</span><span class="t" id="hTitle">Report portatile</span><small>· RepertIA</small></div>
+  <div class="brand"><span class="mark">⌕</span><span class="t" id="hTitle">Report portatile</span><small>· JustInTime</small></div>
   <span class="grow"></span>
   <span class="pill" id="hRO">Sola consultazione</span>
   <select id="tzSel" title="Fuso orario con cui mostrare date e orari in tutte le sezioni (i dati restano in UTC). «Fuso del dispositivo» è quello rilevato dal sistema del disco o scelto per il caso" style="border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--panel);color:var(--ink);font-size:13px"><option value="utc">🕒 UTC</option><option value="rome">🕒 Ora italiana</option><option value="dev">🕒 Fuso del dispositivo</option></select>
@@ -414,7 +414,7 @@ document.documentElement.lang = LG.lingua || "it";
 const LOC = LG.lingua === "en" ? "en-GB" : "it-IT";
 trDom(document.body);
 "use strict";
-/* RepertIA - report portatile. I dati arrivano dai file dati/*.js tramite FD.push. Nessun
+/* JustInTime - report portatile. I dati arrivano dai file dati/*.js tramite FD.push. Nessun
    contenuto delle prove viene interpretato come HTML: tutto passa da esc() o textContent. */
 const FD = {case: null, files: [], docs: [], atts: [], texts: [], meta: [], traces: [], carved: [], ev: {}, evd: {}, lp: {}, det: {}, _wait: {},
   push(name, obj){
@@ -607,7 +607,7 @@ async function boot(){
   try{ await loadScript("dati/caso.js"); }
   catch(e){ $("loadMsg").textContent = T("Dati del report non trovati: apri index.html dalla cartella completa del report (con la cartella «dati»)."); return; }
   const c = FD.case;
-  const ttl = (c.info_caso || {}).nome || c.case; $("hTitle").textContent = ttl; document.title = ttl + T(" · Report portatile RepertIA");
+  const ttl = (c.info_caso || {}).nome || c.case; $("hTitle").textContent = ttl; document.title = ttl + T(" · Report portatile JustInTime");
   const list = [...c.file_chunks.map(f => "dati/" + f), ...(c.att_chunks || []).map(f => "dati/" + f), "dati/meta.js", "dati/documenti.js", "dati/carving.js", "dati/tracce.js", ...(c.ext ? ["dati/estese.js"] : [])];
   // tutti i blocchi richiesti insieme (eseguiti nell'ordine): prima uno alla volta, scaricamento e lettura in fila
   let nDone = 0;
@@ -1266,7 +1266,7 @@ function initExplore(){
 function showUnalloc(part){
   const ua = FD.case.non_allocato[String(part)], nfx = v => Number(v).toLocaleString(LOC);
   const rows = ua.runs.map(([s, l]) => `<tr><td>Unalloc_${part}_${Math.floor(s / 512)}_${Math.floor((s + l) / 512) - 1}</td><td class="r">${nfx(Math.floor(s / 512))}–${nfx(Math.floor((s + l) / 512) - 1)}</td><td class="r">${nfx(s)}</td><td class="r">${fsize(l)}</td></tr>`).join("");
-  modal(TF("$Unalloc · {0}", partLabel(part)), TF("<p>Spazio che il file system segna come libero (Sleuth Kit): {0} tratti, {1} byte in tutto. Qui ci sono solo le posizioni: il contenuto si esamina in RepertIA con la copia forense.</p>", ua.tratti, nfx(ua.byte)) +
+  modal(TF("$Unalloc · {0}", partLabel(part)), TF("<p>Spazio che il file system segna come libero (Sleuth Kit): {0} tratti, {1} byte in tutto. Qui ci sono solo le posizioni: il contenuto si esamina in JustInTime con la copia forense.</p>", ua.tratti, nfx(ua.byte)) +
     TF("<div style=\"max-height:55vh;overflow:auto\"><table class=\"dt\"><tr><th>Nome</th><th>Settori (512 byte)</th><th>Byte iniziale</th><th>Dimensione</th></tr>{0}</table></div>", rows) +
     (ua.tratti > ua.runs.length ? TF("<p class=\"hint\">Mostrati i primi {0} tratti.</p>", nfx(ua.runs.length)) : ""), []);
 }
@@ -2050,7 +2050,7 @@ async function pvTab(t){
     else if (a.kind === "pdf") body.innerHTML = nota(TF("Pagine non disponibili. <a href=\"{0}\" target=\"_blank\" rel=\"noopener noreferrer\">Apri il PDF originale</a> (nel visualizzatore PDF del browser).", esc(U(a.file))));
     else if (a.kind === "video"){ body.innerHTML = `<video controls style="width:100%;margin-top:12px" src="${esc(U(a.file))}"${a.prev ? ` poster="${esc(a.prev)}"` : ""}></video>`;
       const mo = new Image(), ms = "anteprime/" + String(a.id).padStart(6, "0") + "/mosaico.jpg";   // (3.0.7) c'è solo se era stato preparato
-      mo.onload = () => { if (PV !== cur) return; body.insertAdjacentHTML("beforeend", nota(T("Mosaico del video: 16 fotogrammi presi a intervalli regolari, ognuno con il suo istante. È un aiuto per la consultazione prodotto da RepertIA: il reperto è il video.")) + `<img class="full" src="${esc(ms)}" alt="">`); };
+      mo.onload = () => { if (PV !== cur) return; body.insertAdjacentHTML("beforeend", nota(T("Mosaico del video: 16 fotogrammi presi a intervalli regolari, ognuno con il suo istante. È un aiuto per la consultazione prodotto da JustInTime: il reperto è il video.")) + `<img class="full" src="${esc(ms)}" alt="">`); };
       mo.src = ms; }
     else if (a.kind === "audio") body.innerHTML = `<audio controls style="width:96%;margin:14px 2%" src="${esc(U(a.file))}"></audio>`;
     else if (a.kind === "text"){ const d = await detail(a); if (PV !== cur) return; body.innerHTML = `<pre>${esc(d ? d.text : "")}</pre>`; }
@@ -2298,7 +2298,7 @@ $("tzSel").onchange = () => {
 /* ---------- nuovo report: PDF (stampa del browser), Word, HTML ---------- */
 $("pdfBtn").onclick = () => {
   const cats = bmCats();
-  modal(T("📄 Nuovo report"), TF("<p class=\"hint\" style=\"margin-top:0\"><b>PDF</b>: si apre la finestra di stampa, scegli «Salva come PDF». <b>Word</b>: file .docx modificabile. <b>HTML</b>: pagina da aprire in qualsiasi browser.</p>\n    <p style=\"margin:6px 0 4px\">Titolo</p><input type=\"text\" id=\"pTitle\" value=\"Report di analisi – {0}\">\n    <p style=\"margin:10px 0 4px\">Redatto da</p><input type=\"text\" id=\"pAuth\" value=\"{1}\">\n    <p style=\"margin:12px 0 4px\"><b>Contenuto</b></p>\n    <label class=\"opt\"><input type=\"checkbox\" id=\"pCase\" checked> Dati del caso e della copia forense</label>\n    <label class=\"opt\"><input type=\"checkbox\" id=\"pFind\" checked> Reperti ({2})</label>\n    <label class=\"opt\"><input type=\"checkbox\" id=\"pNotes\" {3}> Note sui file ({4})</label>\n    <label class=\"opt\"><input type=\"checkbox\" id=\"pThumb\" checked> Miniature di foto e prime pagine dei documenti inclusi</label>\n    <label class=\"opt\"><input type=\"checkbox\" id=\"pMd\"> Report completo dell'analisi (testo generato da RepertIA)</label>\n    <p style=\"margin:12px 0 4px\"><b>Preferiti</b></p>\n    {5}", esc(FD.case.case), esc(store.get("repertia_autore", "")), (FD.case.findings || []).length, Object.keys(NOTES).length ? "checked" : "", Object.keys(NOTES).length, cats.length ? cats.map(c => TF("<label class=\"opt\"><input type=\"checkbox\" data-pc=\"{0}\" checked> ⭐ {1} <span class=\"hint\">({2} file)</span></label>", esc(c.name), esc(c.name), nf(c.n))).join("") : T("<p class=\"hint\">Nessuna categoria.</p>")),
+  modal(T("📄 Nuovo report"), TF("<p class=\"hint\" style=\"margin-top:0\"><b>PDF</b>: si apre la finestra di stampa, scegli «Salva come PDF». <b>Word</b>: file .docx modificabile. <b>HTML</b>: pagina da aprire in qualsiasi browser.</p>\n    <p style=\"margin:6px 0 4px\">Titolo</p><input type=\"text\" id=\"pTitle\" value=\"Report di analisi – {0}\">\n    <p style=\"margin:10px 0 4px\">Redatto da</p><input type=\"text\" id=\"pAuth\" value=\"{1}\">\n    <p style=\"margin:12px 0 4px\"><b>Contenuto</b></p>\n    <label class=\"opt\"><input type=\"checkbox\" id=\"pCase\" checked> Dati del caso e della copia forense</label>\n    <label class=\"opt\"><input type=\"checkbox\" id=\"pFind\" checked> Reperti ({2})</label>\n    <label class=\"opt\"><input type=\"checkbox\" id=\"pNotes\" {3}> Note sui file ({4})</label>\n    <label class=\"opt\"><input type=\"checkbox\" id=\"pThumb\" checked> Miniature di foto e prime pagine dei documenti inclusi</label>\n    <label class=\"opt\"><input type=\"checkbox\" id=\"pMd\"> Report completo dell'analisi (testo generato da JustInTime)</label>\n    <p style=\"margin:12px 0 4px\"><b>Preferiti</b></p>\n    {5}", esc(FD.case.case), esc(store.get("repertia_autore", "")), (FD.case.findings || []).length, Object.keys(NOTES).length ? "checked" : "", Object.keys(NOTES).length, cats.length ? cats.map(c => TF("<label class=\"opt\"><input type=\"checkbox\" data-pc=\"{0}\" checked> ⭐ {1} <span class=\"hint\">({2} file)</span></label>", esc(c.name), esc(c.name), nf(c.n))).join("") : T("<p class=\"hint\">Nessuna categoria.</p>")),
     [["📄 PDF", async m => { await prepChat(); buildPrint(m); }, true], ["📝 Word", async m => { await prepChat(); buildDocx(m); }], ["🌐 HTML", async m => { await prepChat(); buildHtmlFile(m); }]]);
 };
 const prepChat = () => window.PCHAT && PCHAT.prep ? PCHAT.prep().catch(() => {}) : Promise.resolve();

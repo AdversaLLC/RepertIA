@@ -64,7 +64,7 @@ def _setup_bundled_tools():
     if dirs:
         os.environ["PATH"] = os.pathsep.join(dirs + [os.environ.get("PATH", "")])
     # (3.0.8) Poppler incluso nei pacchetti Mac e Linux: il suo file dei tipi di carattere si passa al solo pdftoppm
-    # (ambiente_poppler), non a tutti i programmi avviati da RepertIA
+    # (ambiente_poppler), non a tutti i programmi avviati da JustInTime
     if IS_WIN:
         lo = [Path(os.environ.get(v, "")) / "LibreOffice" / "program"
               for v in ("ProgramFiles", "ProgramFiles(x86)")]
@@ -79,11 +79,11 @@ _setup_bundled_tools()
 def ambiente_poppler():
     """(3.0.8) Ambiente per il pdftoppm incluso nei pacchetti Mac e Linux, il solo programma di Poppler che disegna e
     quindi cerca i tipi di carattere: FONTCONFIG_FILE punta a strumenti/poppler/etc/fonts/fonts.conf e XDG_CACHE_HOME
-    alla cartella dei dati di RepertIA (accanto alle impostazioni; nell'avvio portatile sul disco esterno), dove
+    alla cartella dei dati di JustInTime (accanto alle impostazioni; nell'avvio portatile sul disco esterno), dove
     fontconfig tiene l'elenco dei caratteri: niente file nella cartella .cache dell'utente. Le due variabili valgono
-    solo per quel programma: messe nell'ambiente di RepertIA le ereditavano anche il browser, la finestra di scelta e
+    solo per quel programma: messe nell'ambiente di JustInTime le ereditavano anche il browser, la finestra di scelta e
     LibreOffice, che con quel file sceglievano caratteri diversi dal solito. None (ambiente invariato) su Windows, se
-    il Poppler incluso non c'è o se FONTCONFIG_FILE è già impostata da chi ha avviato RepertIA."""
+    il Poppler incluso non c'è o se FONTCONFIG_FILE è già impostata da chi ha avviato JustInTime."""
     if IS_WIN or os.environ.get("FONTCONFIG_FILE"):
         return None
     fc = Path(os.environ.get("REPERTIA_STRUMENTI", HERE.parent / "strumenti")) / "poppler" / "etc" / "fonts" / "fonts.conf"
@@ -130,14 +130,14 @@ def install_hint(mac_pkgs):
     Linux restano come alternativa (Linux, 3.0.2: nomi dei pacchetti apt; bulk_extractor non è in Debian né in Ubuntu:
     sulle architetture per cui il pacchetto non lo contiene va compilato)."""
     if IS_WIN:
-        return tr("componente non trovato: reinstalla RepertIA o esegui 'Aggiorna strumenti'")
+        return tr("componente non trovato: reinstalla JustInTime o esegui 'Aggiorna strumenti'")
     if IS_MAC:
-        return tr("scarica di nuovo RepertIA oppure, con Homebrew, in Terminale esegui {v1}").format(v1=f"brew install {mac_pkgs}")
+        return tr("scarica di nuovo JustInTime oppure, con Homebrew, in Terminale esegui {v1}").format(v1=f"brew install {mac_pkgs}")
     apt = [APT_NOMI.get(p, p) for p in mac_pkgs.split()]
     s = " ".join(p for p in apt if p)
-    s = tr("scarica di nuovo RepertIA oppure, con apt, in un terminale esegui {v1}").format(v1=f"sudo apt install {s}") if s else ""
+    s = tr("scarica di nuovo JustInTime oppure, con apt, in un terminale esegui {v1}").format(v1=f"sudo apt install {s}") if s else ""
     if None in apt:
-        s += ("; " if s else "") + tr("bulk_extractor è nel pacchetto per Intel/AMD: scarica di nuovo RepertIA "
+        s += ("; " if s else "") + tr("bulk_extractor è nel pacchetto per Intel/AMD: scarica di nuovo JustInTime "
                                       "(sulle altre architetture va compilato: vedi LEGGIMI.txt)")
     return s
 
@@ -160,8 +160,8 @@ try:
 except ImportError:
     OpenAI = None
 
-APP_NAME = "RepertIA"
-APP_BY = "By silvexe"
+APP_NAME = "JustInTime"
+APP_BY = "by Joshua Just, based on RepertIA by silvexe"
 APP_VERSION = "3.0.8"
 
 # ------------------------------------------------------------ configurazione
@@ -377,7 +377,7 @@ def _settings_path(nome):
     return nuova / "impostazioni.json"
 
 
-SETTINGS_PATH = Path(os.environ.get("FORENSE_IMPOSTAZIONI") or _settings_path("RepertIA")).expanduser()
+SETTINGS_PATH = Path(os.environ.get("FORENSE_IMPOSTAZIONI") or _settings_path("JustInTime")).expanduser()
 
 
 def load_settings():
@@ -500,13 +500,13 @@ def backend_info(kind, base, wanted):
     return wanted, 0
 
 
-CTX_MODELLO = 32768          # contesto chiesto al server quando è RepertIA a far caricare il modello (predefinito)
+CTX_MODELLO = 32768          # contesto chiesto al server quando è JustInTime a far caricare il modello (predefinito)
 CTX_SCELTE = (8192, 16384, 32768, 65536, 131072)     # valori proposti: l'analista può scriverne un altro
 CTX_MIN, CTX_MAX = 2048, 1 << 20
 
 
 def contesto_modello():
-    """(3.0.4) Contesto scelto dall'analista per i modelli che RepertIA fa caricare (impostazioni), altrimenti 32.768."""
+    """(3.0.4) Contesto scelto dall'analista per i modelli che JustInTime fa caricare (impostazioni), altrimenti 32.768."""
     try:
         n = int(load_settings().get("contesto") or CTX_MODELLO)
     except (TypeError, ValueError):
@@ -564,7 +564,7 @@ def carica_modello(kind, base, model, ctx=None):
         _r, err = post_json(base + "/api/v1/models/load", {"model": model, "context_length": chiesto})
         if err:
             note.append(tr("LM Studio non ha caricato '{model}' su richiesta ({e}): lo caricherà alla prima domanda con il "
-                           "contesto predefinito. Con una versione recente di LM Studio il caricamento da RepertIA funziona.").format(model=model, e=err))
+                           "contesto predefinito. Con una versione recente di LM Studio il caricamento da JustInTime funziona.").format(model=model, e=err))
     else:
         _r, err = post_json(base + "/api/generate", {"model": model, "keep_alive": "30m", "options": {"num_ctx": chiesto}})
         if err:
@@ -575,7 +575,7 @@ def carica_modello(kind, base, model, ctx=None):
 
 
 def programmi_llm(home=None):
-    """(3.0.4) Programmi installati di cui RepertIA sa avviare il server: {"ollama": percorso, "lmstudio": percorso}."""
+    """(3.0.4) Programmi installati di cui JustInTime sa avviare il server: {"ollama": percorso, "lmstudio": percorso}."""
     home = Path(home) if home else Path.home()
     exe = ".exe" if IS_WIN else ""
     dove = {"ollama": [shutil.which("ollama"), Path(os.environ.get("LOCALAPPDATA", home)) / "Programs" / "Ollama" / "ollama.exe",
@@ -592,7 +592,7 @@ def programmi_llm(home=None):
 
 def avvia_programma(nome, attesa=40):
     """(3.0.4) Avvia il server di Ollama o di LM Studio su questo computer e aspetta che la porta risponda. Il processo
-    resta acceso anche dopo la chiusura di RepertIA. Ollama parte con un contesto ampio (OLLAMA_CONTEXT_LENGTH)."""
+    resta acceso anche dopo la chiusura di JustInTime. Ollama parte con un contesto ampio (OLLAMA_CONTEXT_LENGTH)."""
     exe = programmi_llm().get(nome)
     if not exe:
         raise LLMError(tr("Programma non trovato su questo computer: {n}.").format(n=nome))
@@ -636,7 +636,7 @@ def _pymod_version(mod):
 
 
 def avvio_portatile():
-    """(3.0.8) {"avvio": "portatile"} se RepertIA è partito con l'avvio portatile da disco esterno (i file di avvio
+    """(3.0.8) {"avvio": "portatile"} se JustInTime è partito con l'avvio portatile da disco esterno (i file di avvio
     dei tre pacchetti mettono REPERTIA_PORTATILE=1), altrimenti {}: va nell'ambiente del caso, nel registro e nel
     report, perché in quel modo casi, impostazioni e file temporanei stanno sul disco esterno."""
     return {"avvio": "portatile"} if os.environ.get("REPERTIA_PORTATILE") else {}
@@ -1251,7 +1251,7 @@ def e01_media_bytes(img):
 def convert_e01(case, img, reason=None):
     """Ultima risorsa, solo se Sleuth Kit non riesce a leggere l'E01 da solo: crea nel caso un
     file raw SPARSO (i blocchi a zero non occupano spazio: gli offset restano identici).
-    In condizioni normali RepertIA NON usa questa funzione: l'E01 si legge direttamente."""
+    In condizioni normali JustInTime NON usa questa funzione: l'E01 si legge direttamente."""
     reason = reason or tr("TSK non legge l'E01 direttamente")
     use_imgcat = not shutil.which("ewfexport") and shutil.which("img_cat")
     if not (is_e01(img) and (shutil.which("ewfexport") or use_imgcat)):
@@ -1964,7 +1964,7 @@ def cmd_prepare(args):
     except Exception as e:
         print(tr("Versioni degli strumenti non rilevate: {e}").format(e=e))
     side = Path(str(img) + ".json")
-    if side.exists():              # copia derivata creata da RepertIA (es. volume decifrato)
+    if side.exists():              # copia derivata creata da JustInTime (es. volume decifrato)
         try:
             case.meta["derivata"] = json.loads(side.read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -2091,7 +2091,7 @@ def cmd_prepare(args):
                 case.save()
                 sys.exit(tr("VOLUME CIFRATO: ") + ", ".join(tr("{tipo} all'offset {offset}").format(tipo=v['tipo'], offset=v['offset']) for v in vols) +
                          tr(". Nessun file system leggibile finché non viene decifrato: usa «Decifra il volume» "
-                         "con la chiave di ripristino o la password; RepertIA crea una copia derivata "
+                         "con la chiave di ripristino o la password; JustInTime crea una copia derivata "
                          "decifrata da analizzare in un nuovo caso."))
         except ImportError:
             pass

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0.2): lettore UDF (ECMA-167, OSTA UDF 1.02-2.60) per immagini di CD/DVD a settori da 2048 byte.
+"""JustInTime (3.0.2): lettore UDF (ECMA-167, OSTA UDF 1.02-2.60) per immagini di CD/DVD a settori da 2048 byte.
 
 Serve dove Sleuth Kit (UDF non supportato) e 7-Zip (partizione virtuale non supportata) non arrivano: soprattutto i
 CD-R e DVD-R masterizzati da Windows «come una chiavetta» (Live File System, UDF 2.01 con VAT: NIST CFReDS Data Leakage,

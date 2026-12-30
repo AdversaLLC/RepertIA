@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - interfaccia dei casi smartphone (dalla 2.20): richieste /api/mobile/* del server di forense_gui.py
+"""JustInTime - interfaccia dei casi smartphone (dalla 2.20): richieste /api/mobile/* del server di forense_gui.py
 e dati aggiuntivi del riepilogo del caso. La pagina è forense_mobile.html, inserita dal server in forense_gui.html."""
 import json
 import re
@@ -830,7 +830,7 @@ def export_chat(G, case, b):
                      + "".join(f"\n{x['path']} · inode {x['inode']} · SHA-256 {x['sha256']}" for x in f["accanto"])))
     if not fonti:
         head.append((tr("Database di origine"), tsrc or ""))
-    head.append((tr("Esportata il"), f"{whenh(fa.now()[:19])} · RepertIA {fa.APP_VERSION}"))
+    head.append((tr("Esportata il"), f"{whenh(fa.now()[:19])} · JustInTime {fa.APP_VERSION}"))
     # HTML
     E = lambda x: H.escape(str(x or ""))
     body, lastday = [], ""

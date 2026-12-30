@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - preferiti nel tempo e report del caso (report.md).
+"""JustInTime - preferiti nel tempo e report del caso (report.md).
 
 (3.0.4) Codice spostato da forense_agent.py senza modifiche, per avere file più corti. Si carica tramite
 forense_agent, che ne riesporta i nomi: gli altri moduli continuano a usare «fa.<nome>». I nomi che possono
@@ -368,7 +368,7 @@ def montato_accesso(d, case=None):
     if d.get("senza_accesso") is True:          # (3.0.8) Linux, «noatime»
         return tr("Il sistema scriveva sul volume durante la lettura. Il volume risultava montato senza aggiornamento della data "
                   "di ultimo accesso (opzione «noatime»): la lettura di file e cartelle non l'ha cambiata.")
-    a = tr("Il sistema scriveva sul volume durante la lettura. RepertIA ha aperto i file chiedendo al sistema di non aggiornarne "
+    a = tr("Il sistema scriveva sul volume durante la lettura. JustInTime ha aperto i file chiedendo al sistema di non aggiornarne "
            "la data di ultimo accesso.") if d.get("protezione_accesso") else \
         tr("Il sistema scriveva sul volume durante la lettura. macOS non permette di aprire un file senza che il sistema possa "
            "aggiornarne la data di ultimo accesso: sui volumi APFS la aggiorna quando è precedente all'ultima modifica del file.")
@@ -376,11 +376,11 @@ def montato_accesso(d, case=None):
         import forense_mobile as fmo
         n, senza = fmo.accessi_annotati(case)
         if n:
-            a += " " + tr("File aperti da RepertIA durante l'esame: {n}. Prima di aprire ciascuno, la sua data di ultimo accesso è stata letta e annotata nel registro del caso (evento `ultimo_accesso_sorgente`).").format(n=n)
+            a += " " + tr("File aperti da JustInTime durante l'esame: {n}. Prima di aprire ciascuno, la sua data di ultimo accesso è stata letta e annotata nel registro del caso (evento `ultimo_accesso_sorgente`).").format(n=n)
             if senza:
                 a += " " + tr("Per {m} di questi file il sistema non ha consentito l'apertura protetta: la lettura può averne spostato la data.").format(m=senza)
             k = fmo.accessi_cambiati(case)          # (3.0.8) la data riletta dopo la lettura
-            a += " " + (tr("Ricontrollata dopo la lettura, la data è rimasta invariata per {i} file ed è cambiata per {k} (evento `ultimo_accesso_cambiato`, con la data di prima e quella di dopo): altri programmi del sistema, come un antivirus con protezione in tempo reale, possono riaprire i file aperti da RepertIA.").format(i=max(n - k, 0), k=k) if k else
+            a += " " + (tr("Ricontrollata dopo la lettura, la data è rimasta invariata per {i} file ed è cambiata per {k} (evento `ultimo_accesso_cambiato`, con la data di prima e quella di dopo): altri programmi del sistema, come un antivirus con protezione in tempo reale, possono riaprire i file aperti da JustInTime.").format(i=max(n - k, 0), k=k) if k else
                         tr("Ricontrollata dopo la lettura, la data è rimasta invariata per tutti."))
     return a
 
@@ -393,7 +393,7 @@ def montato_md(m, case=None):
     st = (next((p.get("mobile") for p in m.get("partitions", []) if p.get("mobile")), None) or {}).get("statistiche") or {}
     return [tr("  - **Volume montato letto attraverso il sistema di un computer acceso** (non è una copia forense): `{p}`{v}, rilevato il {t}. "
                "Si vedono solo i file presenti: niente file cancellati né spazio non allocato. Nessun write blocker è possibile. {a} "
-               "L'avvio di RepertIA ha lasciato tracce su quel sistema. I risultati valgono per quel momento e non sono ripetibili.").format(
+               "L'avvio di JustInTime ha lasciato tracce su quel sistema. I risultati valgono per quel momento e non sono ripetibili.").format(
                    p=d.get("percorso") or "?", t=d.get("rilevato") or "?", a=montato_accesso(d, case),
                    v=tr(" ({m}, {f}{c})").format(m=d.get("modello") or "?", f=d.get("fs") or "?",
                         c={"filevault": tr(", cifrato con FileVault e sbloccato dal sistema"), "sbloccato": tr(", cifrato e sbloccato"),
@@ -410,7 +410,7 @@ def dispositivo_md(m):
     pr = d.get("protezione") or {}
     live_md = ([tr("  - **Analisi su un computer acceso**: il dispositivo è un disco di quel computer, letto mentre il sistema era in uso"
                    "{v}. Nessun write blocker è possibile; il sistema scriveva sul disco durante la lettura, quindi l'elenco dei file può "
-                   "non essere coerente e i contenuti possono essere cambiati; l'avvio di RepertIA ha lasciato tracce su quel sistema. "
+                   "non essere coerente e i contenuti possono essere cambiati; l'avvio di JustInTime ha lasciato tracce su quel sistema. "
                    "I risultati valgono per quel momento e non sono ripetibili.").format(
                        v=tr(" (volume montato {m}, {f}{c})").format(m=d.get("montato") or "?", f=d.get("fs") or "?",
                             c={"sbloccato": tr(", cifrato e sbloccato"), "no": tr(", non cifrato")}.get(d.get("cifrato"), ""))
@@ -429,7 +429,7 @@ def dispositivo_md(m):
                 f=f" ({pr['fonte']})" if pr.get("fonte") else "")
             + (tr("; volumi montati in scrittura dal sistema: {v}").format(v=", ".join(pr["montati_in_scrittura"]))
                if pr.get("montati_in_scrittura") else ""),
-            tr("  - L'uso di un write blocker non è rilevabile da RepertIA con certezza: quello dichiarato dall'operatore è riportato "
+            tr("  - L'uso di un write blocker non è rilevabile da JustInTime con certezza: quello dichiarato dall'operatore è riportato "
                "per ogni raccolta in archivio nella sezione «File esportati». Il sistema operativo può scrivere su un disco appena "
                "viene collegato.")]
 
@@ -473,7 +473,7 @@ def write_report(case):
           tr("- Copia forense: `{v1}`")).format(v1=m.get('evidence', m['image'])),
          *dispositivo_md(m),
          *montato_md(m, case),
-         *([tr("- Copia derivata creata da RepertIA: volume {v1} all'offset {v2} decifrato con {v3} il "
+         *([tr("- Copia derivata creata da JustInTime: volume {v1} all'offset {v2} decifrato con {v3} il "
                "{v4} dalla copia `{v5}` (SHA-256 della copia derivata `{v6}`)").format(v1=m['derivata'].get('volume'), v2=m['derivata'].get('offset'), v3=m['derivata'].get('credenziale'), v4=m['derivata'].get('creata'), v5=m['derivata'].get('derivata_da'), v6=m['derivata'].get('sha256'))] if m.get("derivata") else []),
          *([tr("- Analizzata tramite conversione raw (ewfexport): `{image}`").format(image=m['image'])]
            if m.get("converted_from_e01") else []),
@@ -566,6 +566,11 @@ def write_report(case):
                      + ", ".join(f"{k} {v}" for k, v in list(pr["by_type"].items())[:12])
                      + tr("), in `{dir}`; elenco con offset e SHA-256 di ciascun file in `{dir}/file_recuperati.csv`").format(dir=c['dir']))
             L += [tr("  - Attenzione: {w}").format(w=w) for w in pr.get("warnings", [])]
+            es = c.get("esame")
+            if es:
+                L.append(tr("  - Esame dei file recuperati (tipo dal contenuto, struttura, duplicati): {n} file; ").format(n=es["file"])
+                         + ", ".join(f"{k} {v}" for k, v in es["conti"].items())
+                         + tr("; dettaglio in `{dir}/file_recuperati_esame.csv`").format(dir=c["dir"]))
         if be:
             L.append(tr("- Evidenze di interesse (bulk_extractor): ")
                      + (", ".join(f"{k} {v}" for k, v in be["kinds"].items()) or "nessuna"))
@@ -623,7 +628,7 @@ def write_report(case):
         pass
     est = m.get("estese") or {}
     L += [tr("## Note metodologiche"), "", fmc.metodo_md(case)] if mob else [tr("## Note metodologiche"), "",
-          (tr("L'analisi è stata condotta leggendo direttamente il dispositivo collegato, aperto da RepertIA in sola lettura, e non "
+          (tr("L'analisi è stata condotta leggendo direttamente il dispositivo collegato, aperto da JustInTime in sola lettura, e non "
               "una copia forense: i risultati valgono per il contenuto del dispositivo in quel momento e non si possono ripetere "
               "se il dispositivo cambia o non è più disponibile. Strumenti: The Sleuth Kit") if m.get("dispositivo") else
            tr("L'analisi è stata condotta su copia in sola lettura con The Sleuth Kit"))
@@ -653,8 +658,8 @@ def write_report(case):
           tr("- Ogni riga contiene lo SHA-256 della precedente: una riga modificata, tolta o inserita dopo "
           "questa data rompe la catena; l'hash qui sopra fissa il registro a questo report (la riga "
           "«report» successiva vi si aggancia)."),
-          tr("- Verifica successiva: «Verifica registro» in RepertIA, oppure da terminale `python3 forense_registro.py "
-             "<cartella del caso> --hash-finale {h} --voci {n}` (il file è tra i sorgenti di RepertIA e usa solo Python): "
+          tr("- Verifica successiva: «Verifica registro» in JustInTime, oppure da terminale `python3 forense_registro.py "
+             "<cartella del caso> --hash-finale {h} --voci {n}` (il file è tra i sorgenti di JustInTime e usa solo Python): "
              "dice se il registro di allora è ancora tutto lì, quali righe sono state alterate o tolte e se i file esportati "
              "sono ancora uguali.").format(h=av.get('ultimo_hash') or '-', n=av.get('righe', 0))]
     path = case.root / "report.md"

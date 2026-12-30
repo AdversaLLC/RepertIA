@@ -1,3 +1,5 @@
+> These are RepertIA's rules, kept for this project. Where they name silvexe as maintainer, read Joshua Just (AdversaLLC).
+
 # Contributing to RepertIA
 
 *Italiano più sotto.*

@@ -1,0 +1,9 @@
+name = "Esame"
+uuid = "6d1c1f52-6a3e-4f0e-9a55-0c5f2b7e9d31"
+version = "0.1.0"
+
+[deps]
+Zlib_jll = "83775a58-1f1d-513f-b197-d71354ab007a"
+
+[compat]
+julia = "1.10"

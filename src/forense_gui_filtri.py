@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - interfaccia, filtri per colonna.
+"""JustInTime - interfaccia, filtri per colonna.
 
 (3.0.4) Codice spostato da forense_gui.py senza modifiche, per avere file più corti. Si carica tramite
 forense_gui, che ne riesporta i nomi: gli altri moduli continuano a usare «G.<nome>». I nomi che possono
@@ -134,6 +134,13 @@ def cf_timeline():
             "detail": ("CASE WHEN origin='tsk' THEN path ELSE message END", "t")}
 CF_META = {"path": ("path", "t"), "device": ("(IFNULL(make,'') || ' ' || IFNULL(model,''))", "t"),
            "taken": ("replace(substr(taken, 1, 10), ':', '-')", "D"), "author": ("author", "t")}
+# esame dei file recuperati: campi mostrati e valori del filtro «esito» (condizioni fisse, nessun testo dell'utente)
+CAMPI_ESAME = ("tipo", "struttura", "dettaglio", "tipo_certo", "estensione_diversa", "falso_positivo", "modello_ia",
+               "data_interna", "fonte_data", "nome_proposto", "duplicato_di")
+ESITI_CARVED = {"intero": "e.struttura = 'complete'", "tronco": "e.struttura = 'truncated'",
+                "danneggiato": "e.struttura = 'damaged'", "da_verificare": "e.struttura IN ('header-size', 'not checkable')",
+                "ia": "e.modello_ia = 1", "duplicato": "e.duplicato_di IS NOT NULL",
+                "unico": "e.duplicato_di IS NULL", "estensione": "e.estensione_diversa = 1", "falso": "e.falso_positivo = 1"}
 CF_CARVED = {"name": ("name", "t"), "type": ("type", "t"), "size": ("size", "n"),
              "img_offset": ("img_offset", "n"), "sha256": ("sha256", "t")}
 CF_DOC = {"path": ("path", "t")}
@@ -369,11 +376,20 @@ def _results(case, q, ids=None, limit=PAGE, full=False):
                 w.append("name LIKE ? ESCAPE '\\'"); a.append(L(text))
             if q.get("type"):
                 w.append("type = ?"); a.append(q["type"].lower().lstrip("."))
+            ha_esame = fa.table_exists(con, "carved_esame")
+            if q.get("esito") in ESITI_CARVED:
+                w.append("EXISTS (SELECT 1 FROM carved_esame e WHERE e.part IS carved.part AND e.name = carved.name AND "
+                         + ESITI_CARVED[q["esito"]] + ")" if ha_esame else "0")
             cf_apply(q, CF_CARVED, w, a)
             total, rows = page("carved", "name, type, size, part, img_offset, sha256, relpath",
                                "img_offset")
             data = [dict(zip(("id", "name", "type", "size", "part", "img_offset", "sha256",
                               "relpath"), r)) for r in rows]
+            for d in data if ha_esame else ():     # esame dei file recuperati (forense_recuperati)
+                e = con.execute(f"SELECT {', '.join(CAMPI_ESAME)} FROM carved_esame WHERE part IS ? AND name = ?",
+                                (d["part"], d["name"])).fetchone()
+                if e:
+                    d.update(zip(CAMPI_ESAME, e))
         elif kind == "trace":
             if q.get("tkind"):
                 w.append("kind = ?"); a.append(q["tkind"])

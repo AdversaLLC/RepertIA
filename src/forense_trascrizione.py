@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (2.20) - trascrizione automatica degli audio con Whisper (whisper.cpp), sul computer, senza rete e senza LLM.
+"""JustInTime (2.20) - trascrizione automatica degli audio con Whisper (whisper.cpp), sul computer, senza rete e senza LLM.
 
 - Motore: whisper-cli di whisper.cpp (MIT), nella cartella strumenti del pacchetto (strumenti/whisper/bin).
 - Modelli: NON inclusi nei pacchetti. L'analista sceglie un modello dall'elenco MODELLI e accetta il download
@@ -167,7 +167,7 @@ def dichiarato(mid):
 
 def scarica(mid, accetto, progress, case=None):
     """Scarica il modello scelto SOLO con il consenso esplicito (accetto=True). (3.0.1) Prima legge da Hugging Face lo SHA-256
-    dichiarato per quel file, poi confronta il file scaricato con quello; se è diverso dall'elenco di RepertIA lo dice
+    dichiarato per quel file, poi confronta il file scaricato con quello; se è diverso dall'elenco di JustInTime lo dice
     nella scheda e nel registro. Senza la dichiarazione (API non raggiungibile) vale l'impronta dell'elenco."""
     if not accetto:
         raise ValueError(tr("Il download del modello richiede il consenso dell'analista."))
@@ -179,11 +179,11 @@ def scarica(mid, accetto, progress, case=None):
         d = dichiarato(mid)
     except Exception as e:
         d = None
-        avviso = tr("impronta dichiarata non letta ({e}): confronto con l'elenco di RepertIA").format(e=str(e)[:160])
+        avviso = tr("impronta dichiarata non letta ({e}): confronto con l'elenco di JustInTime").format(e=str(e)[:160])
     atteso, size, url = (d["sha256"], d["size"] or m["size"], d["url"]) if d else (m["sha256"], m["size"], HF_URL + m["file"])
     if d:
-        avviso = (tr("SHA-256 dichiarato da Hugging Face uguale a quello dell'elenco di RepertIA") if atteso == m["sha256"] else
-                  tr("SHA-256 dichiarato da Hugging Face ({h}) diverso da quello dell'elenco di RepertIA ({e}): il file è stato "
+        avviso = (tr("SHA-256 dichiarato da Hugging Face uguale a quello dell'elenco di JustInTime") if atteso == m["sha256"] else
+                  tr("SHA-256 dichiarato da Hugging Face ({h}) diverso da quello dell'elenco di JustInTime ({e}): il file è stato "
                      "verificato con quello dichiarato").format(h=atteso, e=m["sha256"]))
     dest = models_dir() / m["file"]
     part = dest.with_name(dest.name + ".parziale")
@@ -271,12 +271,12 @@ def importa(path, progress, case=None, mid=None, sha_atteso=None, sha_dich=None)
         m = BY_ID.get(mid) or m
         if not m:
             raise ValueError(tr("Scegli a quale modello corrisponde il file."))
-        verifica = tr("SHA-256 calcolato uguale a quello scritto dall'analista ({h}); diverso dall'elenco di RepertIA").format(h=s)
+        verifica = tr("SHA-256 calcolato uguale a quello scritto dall'analista ({h}); diverso dall'elenco di JustInTime").format(h=s)
     elif not sha_atteso and sha_dich and s == sha_dich:
         m = BY_ID.get(mid) or m
         if not m:
             raise ValueError(tr("Scegli a quale modello corrisponde il file."))
-        verifica = tr("SHA-256 calcolato uguale a quello dichiarato da Hugging Face ({h}); diverso dall'elenco di RepertIA").format(h=s)
+        verifica = tr("SHA-256 calcolato uguale a quello dichiarato da Hugging Face ({h}); diverso dall'elenco di JustInTime").format(h=s)
     else:
         raise ValueError((tr("SHA-256 calcolato {c}: diverso da quello scritto ({a}).") if sha_atteso else
                           tr("SHA-256 calcolato {c}: non è nell'elenco. Se la fonte indica questa impronta, scrivila e riprova.")).format(
@@ -353,7 +353,7 @@ def dettatura(dati, lingua):
     """(3.0) Dettatura di un prompt: l'audio resta in una cartella temporanea, cancellata subito, e non entra nel caso.
     Modello: il più adatto fra quelli già installati, senza scaricare nulla. Restituisce (testo, modello, durata in secondi)."""
     if not exe() or not ffmpeg():
-        raise ValueError(tr("Motore di trascrizione o ffmpeg non trovati: reinstalla RepertIA."))
+        raise ValueError(tr("Motore di trascrizione o ffmpeg non trovati: reinstalla JustInTime."))
     inst = installed()
     mid = next((x for x in ("small", "base", "turbo") if x in inst), None)
     if not mid:
@@ -405,10 +405,10 @@ def run(case, con):
     rifai = bool(opts.get("rifai"))
     max_min = float(opts.get("max_min") or 0)
     if not exe():
-        print(tr("Motore di trascrizione (whisper-cli) non trovato: reinstalla RepertIA."), flush=True)
+        print(tr("Motore di trascrizione (whisper-cli) non trovato: reinstalla JustInTime."), flush=True)
         return None
     if not ffmpeg():
-        print(tr("ffmpeg non trovato: serve per convertire gli audio. Reinstalla RepertIA."), flush=True)
+        print(tr("ffmpeg non trovato: serve per convertire gli audio. Reinstalla JustInTime."), flush=True)
         return None
     inst = installed()
     if mid not in inst:

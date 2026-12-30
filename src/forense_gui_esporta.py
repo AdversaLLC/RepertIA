@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - interfaccia, selezioni ed esportazioni.
+"""JustInTime - interfaccia, selezioni ed esportazioni.
 
 (3.0.4) Codice spostato da forense_gui.py senza modifiche, per avere file più corti. Si carica tramite
 forense_gui, che ne riesporta i nomi: gli altri moduli continuano a usare «G.<nome>». I nomi che possono
@@ -98,7 +98,10 @@ CSV_COLS = {
              ("source", "origine"), ("part", "partizione_offset"), ("inode", "inode"), ("size", "byte"), ("mtime", "modifica_utc"),
              ("crtime", "creazione_utc")],
     "carved": [("name", "file"), ("type", "tipo"), ("size", "byte"), ("img_offset", "offset_immagine"),
-               ("sha256", "sha256"), ("relpath", "percorso_nel_caso")],
+               ("sha256", "sha256"), ("relpath", "percorso_nel_caso"), ("tipo", "tipo_dal_contenuto"),
+               ("struttura", "struttura"), ("dettaglio", "dettaglio_struttura"), ("modello_ia", "modello_ia"),
+               ("data_interna", "data_interna"), ("fonte_data", "fonte_data"), ("nome_proposto", "nome_proposto"),
+               ("duplicato_di", "duplicato_di")],
     "trace": [("tkind", "tipo"), ("feature", "valore"), ("count", "occorrenze"),
               ("offset", "offset"), ("context", "contesto")],
 }
@@ -500,7 +503,7 @@ def scrivi_leggimi(case, out, man, posta):
         "estratti": tr("file estratti da archivi, allegati di posta e backup (x<n> è il numero dell'elemento nel caso)"),
         "chat": tr("chat esportate (HTML e CSV) con i loro allegati, e i messaggi singoli dei Preferiti"),
     }
-    righe = [f"RepertIA {fa.APP_VERSION} – " + tr("esportazione della selezione"),
+    righe = [f"JustInTime {fa.APP_VERSION} – " + tr("esportazione della selezione"),
              tr("Caso: {c}").format(c=case.root.name),
              tr("Creata: {d}").format(d=_dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")),
              tr("Elenco completo, con percorso originale, inode e SHA-256 di ogni file: manifest.csv"), "",

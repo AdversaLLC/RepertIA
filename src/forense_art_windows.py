@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - artefatti: funzioni comuni e Windows (registro, accessi, SAM, NTUSER, prefetch, Amcache, collegamenti, cestino).
+"""JustInTime - artefatti: funzioni comuni e Windows (registro, accessi, SAM, NTUSER, prefetch, Amcache, collegamenti, cestino).
 
 (3.0.4) Codice spostato da forense_estesa.py senza modifiche, per avere file più corti. Si carica tramite
 forense_estesa, che ne riesporta i nomi: gli altri moduli continuano a usare «fe.<nome>». I nomi che possono
@@ -49,7 +49,7 @@ _PRIMA_LOCALE = re.compile(r"(?:ora locale|local time)\W{0,3}$")
 
 
 def marca_utc(testo):
-    """(3.0.4) Aggiunge la sigla UTC agli orari scritti nei Dettagli di un artefatto, che RepertIA calcola in UTC: la
+    """(3.0.4) Aggiunge la sigla UTC agli orari scritti nei Dettagli di un artefatto, che JustInTime calcola in UTC: la
     colonna Data segue il fuso scelto e un orario senza sigla nel dettaglio si confondeva con quello. Non tocca gli
     orari che hanno già un fuso o uno scostamento, quelli dichiarati «ora locale» e quelli dentro nomi e percorsi."""
     testo = re.sub(r"(" + _TS_DETT.pattern + r") \(UTC\)", r"\1 UTC", str(testo or ""))

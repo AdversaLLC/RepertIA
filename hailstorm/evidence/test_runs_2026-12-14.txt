@@ -1,0 +1,36 @@
+### 2026-12-14T03:39:05Z app build; static recoverx 25a1df9fc4c6557d6a702b8f0fcc94afb0f5a43a715bb53aafe65c92d07b439d (unchanged since 2026-12-13e)
+### app + recover-sort acceptance tests
+recsort/tests/test_app.py::test_b1_local_only_token_and_host PASSED      [  4%]
+recsort/tests/test_app.py::test_b2_same_result_as_command_line PASSED    [  9%]
+recsort/tests/test_app.py::test_b3_case_view_is_complete PASSED          [ 13%]
+recsort/tests/test_app.py::test_b4_preview_is_data_never_content PASSED  [ 18%]
+recsort/tests/test_app.py::test_b5_files_only_by_case_and_row PASSED     [ 22%]
+recsort/tests/test_app.py::test_b7_notes_append_only PASSED              [ 27%]
+recsort/tests/test_app.py::test_b6_evidence_untouched_by_a_session PASSED [ 31%]
+recsort/tests/test_app.py::test_b9_bad_input_refused PASSED              [ 36%]
+recsort/tests/test_app.py::test_b8_verify_names_a_changed_file PASSED    [ 40%]
+recsort/tests/test_recsort.py::test_run_succeeds PASSED                  [ 45%]
+recsort/tests/test_recsort.py::test_ac1_source_untouched PASSED          [ 50%]
+recsort/tests/test_recsort.py::test_ac3_every_planted_file_recovered_byte_exact PASSED [ 54%]
+recsort/tests/test_recsort.py::test_ac4_sorted_by_content PASSED         [ 59%]
+recsort/tests/test_recsort.py::test_ac5_duplicates_kept_once_and_listed PASSED [ 63%]
+recsort/tests/test_recsort.py::test_ac6_manifest_is_complete_and_true PASSED [ 68%]
+recsort/tests/test_recsort.py::test_ac7_three_checks_per_row PASSED      [ 72%]
+recsort/tests/test_recsort.py::test_ac8_verify_detects_a_changed_file PASSED [ 77%]
+recsort/tests/test_recsort.py::test_ac9_audit_log PASSED                 [ 81%]
+recsort/tests/test_recsort.py::test_ac10_summary PASSED                  [ 86%]
+recsort/tests/test_recsort.py::test_ac11_only_the_bundled_binary_is_executed PASSED [ 90%]
+recsort/tests/test_recsort.py::test_ac12_refusals PASSED                 [ 95%]
+recsort/tests/test_recsort.py::test_ac2_imaging_path PASSED              [100%]
+============================== 22 passed in 2.79s ==============================
+### browser session (Chromium via Playwright): start a case, open a picture and a hex view, light/dark/narrow
+light 1440 console errors: []
+dark 1440 console errors: []
+light 700 console errors: []
+### cargo test
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+### filehunter
+17 passed, 1 skipped, 15 warnings in 8.22s
+### recoverkit
+2 passed in 0.41s
+### not re-run: size_bench, text_bench, pdf_sizes, carve_text_models, rar_oracle, rar_damage (binary and their code unchanged since test_runs_2026-12-13e.txt)

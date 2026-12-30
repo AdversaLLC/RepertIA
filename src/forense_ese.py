@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0.2): database ESE di Windows letti con pyesedb (libesedb, incluso con plaso).
+"""JustInTime (3.0.2): database ESE di Windows letti con pyesedb (libesedb, incluso con plaso).
 
 - Indice di Ricerca di Windows (Windows.edb, Windows Vista-10): una riga per ogni elemento indicizzato (file e cartelle,
   cronologia di Internet Explorer, posta di Outlook, Sticky Notes…), che resta anche dopo la cancellazione del file.

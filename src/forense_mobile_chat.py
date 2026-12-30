@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - chat degli smartphone (dalla 2.20): lettori propri, indipendenti da iLEAPP/ALEAPP.
+"""JustInTime - chat degli smartphone (dalla 2.20): lettori propri, indipendenti da iLEAPP/ALEAPP.
 
 App lette in questa versione
 - iOS: iMessage/SMS/RCS (`mobile/Library/SMS/sms.db`), WhatsApp (`ChatStorage.sqlite` nel gruppo di app condiviso).
@@ -154,7 +154,7 @@ def ensure_schema(con):
     have = {r[1] for r in con.execute("PRAGMA table_info(chat_threads)")}
     if "local" not in have:      # casi preparati con la 2.20 di prova
         con.execute("ALTER TABLE chat_threads ADD COLUMN local TEXT")
-    if "origin" not in have:     # NULL = lettori di RepertIA, «leapp» = ricavata dagli artefatti di iLEAPP/ALEAPP
+    if "origin" not in have:     # NULL = lettori di JustInTime, «leapp» = ricavata dagli artefatti di iLEAPP/ALEAPP
         con.execute("ALTER TABLE chat_threads ADD COLUMN origin TEXT")
     have = {r[1] for r in con.execute("PRAGMA table_info(chat_attachments)")}
     for c, t in (("sha256", "TEXT"), ("metodo", "TEXT"), ("verifica", "TEXT"), ("thumb", "BLOB")):
@@ -1324,7 +1324,7 @@ def run(case, con, chiamate=True):
     if case.meta.get("logica"):                  # (3.0.6) chat esportate da WhatsApp («Esporta chat»)
         if leggi_esportazioni(case, con, out):
             out["esportazioni_da_decidere"] = True   # all'apertura la pagina chiede se adeguare gli orari
-    # chat delle app che RepertIA non legge, dagli artefatti di iLEAPP/ALEAPP (se eseguiti)
+    # chat delle app che JustInTime non legge, dagli artefatti di iLEAPP/ALEAPP (se eseguiti)
     try:
         import forense_mobile_leapp_chat as fmlc
         lapps, _u, _a = fmlc.chat_from_leapp(case, con, names)
@@ -1861,9 +1861,9 @@ def report_md(case):
         if si:
             L.append(tr("- Sistema del telefono: ") + ", ".join(f"{k} {v}" for k, v in si.items() if v))
         ro = m.get("raccolta_origine") if tipo == "logica" else None
-        if ro:                               # (3.0.7) archivio di raccolta fatto con RepertIA
+        if ro:                               # (3.0.7) archivio di raccolta fatto con JustInTime
             rs = ro.get("sorgente") or {}
-            L.append(tr("- La sorgente è una raccolta fatta con RepertIA {v} il {d} (UTC): {n} file da «{s}»{o}. Percorso, stato "
+            L.append(tr("- La sorgente è una raccolta fatta con JustInTime {v} il {d} (UTC): {n} file da «{s}»{o}. Percorso, stato "
                         "(cancellato o no) e date dei file sono quelli della sorgente d'origine, presi dal manifest dentro "
                         "l'archivio; inode e SHA-256 della raccolta sono nella scheda Metadati di ogni file.").format(
                 v=ro.get("versione") or "", d=ro.get("data_utc") or "?", n=ro.get("file") or 0, s=rs.get("descrizione") or "?",
@@ -1905,7 +1905,7 @@ def report_md(case):
         return L + [""]                  # niente chat né iLEAPP/ALEAPP: le sezioni dei telefoni non servono
     L += ["", tr("## Chat e messaggi"), ""]
     if c.get("app"):
-        L.append(tr("Lettori propri di RepertIA (indipendenti da iLEAPP/ALEAPP); ogni database è letto da una copia di "
+        L.append(tr("Lettori propri di JustInTime (indipendenti da iLEAPP/ALEAPP); ogni database è letto da una copia di "
                     "lavoro con i suoi file -wal/-shm. Orari in UTC."))
         L += ["", tr("| App | Conversazioni | Messaggi | Allegati | Database |"), "|---|---|---|---|---|"]
         for app, a in c["app"].items():
@@ -1988,7 +1988,7 @@ def report_md(case):
           tr("- Si vede solo quello che c'è nell'estrazione: un'estrazione non completa (logica, backup) non contiene i "
              "database delle app."),
           tr("- Database cifrati (es. backup di WhatsApp .crypt14/.crypt15, Signal) non si leggono senza la chiave."),
-          tr("- I messaggi cancellati ancora presenti nei byte dei database sono recuperati da RepertIA solo per WhatsApp "
+          tr("- I messaggi cancellati ancora presenti nei byte dei database sono recuperati da JustInTime solo per WhatsApp "
              "Android (messaggi e chiamate, segnati «da verificare»); per le altre app no (iLEAPP/ALEAPP ne segnalano alcuni)."),
           tr("- iMessage/SMS di iOS: i messaggi cancellati dall'utente da meno di circa 30 giorni restano in «Eliminati di "
              "recente» e sono segnati «cancellato dall'utente», con la data della cancellazione."),
@@ -2024,13 +2024,13 @@ def strumenti_usati(case):
         out.append((tr("Decompressione del tar.gz"), tr("gzip della libreria standard di Python (copia derivata)")))
     c = m.get("chat") or {}
     if c.get("ts") or c.get("app"):
-        out.append((tr("Lettori di chat di RepertIA"), tr("WhatsApp, iMessage/SMS, SMS/MMS e rubriche (forense_mobile_chat.py, "
+        out.append((tr("Lettori di chat di JustInTime"), tr("WhatsApp, iMessage/SMS, SMS/MMS e rubriche (forense_mobile_chat.py, "
                                                           "versione del programma)")))
     lp = m.get("leapp") or {}
     if lp.get("esito") == "ok":
         out.append((lp.get("strumento"), tr("{v}, impronta {i}").format(v=lp.get("versione") or "?", i=lp.get("impronta") or "?")))
         if (m.get("leapp_chat") or {}).get("chat") is not None or (m.get("leapp_chat") or {}).get("chiamate") is not None:
-            out.append((tr("Chat e chiamate da {s}").format(s=lp.get("strumento")), tr("ricavate da RepertIA dalle righe di {s} "
+            out.append((tr("Chat e chiamate da {s}").format(s=lp.get("strumento")), tr("ricavate da JustInTime dalle righe di {s} "
                                                                                        "(forense_mobile_leapp_mappa.json)").format(s=lp.get("strumento"))))
     elif lp:
         out.append((lp.get("strumento") or "iLEAPP/ALEAPP", tr("non riuscito")))
@@ -2096,7 +2096,7 @@ def _strumenti_ram(case):
         return out
     if fonti["registro"]:
         out.append((tr("Registro di Windows in memoria"),
-                    tr("letto chiave per chiave dalla memoria da RepertIA (forense_ram.py); dove la memoria non basta, dal "
+                    tr("letto chiave per chiave dalla memoria da JustInTime (forense_ram.py); dove la memoria non basta, dal "
                        "file dell'hive con libregf (pyregf{v})").format(v=(" " + amb["pyregf"]) if amb.get("pyregf") else "")))
     for chiave, nome, modulo in (("evtx", tr("Registri eventi (.evtx)"), "pyevtx"), ("pf", tr("Prefetch"), "pyscca"),
                                  ("lnk", tr("Collegamenti (.lnk)"), "pylnk"), ("jump", tr("Jump list"), "pyolecf"),

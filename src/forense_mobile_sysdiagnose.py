@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (2.20) – sysdiagnose di iOS acquisiti a parte.
+"""JustInTime (2.20) – sysdiagnose di iOS acquisiti a parte.
 
 Un sysdiagnose (`sysdiagnose_<data>_<ora><fuso>_<sistema>_<dispositivo>_<build>.tar.gz`) è un archivio di registri e
 stati del sistema che l'iPhone produce su richiesta: elenco dei processi (ps.txt), spegnimenti, Wi-Fi, Bluetooth,
 batteria, impostazioni gestite, registri unificati… Di solito si acquisisce a parte rispetto all'estrazione del file
-system. RepertIA non lo copia nel caso (si usa dal suo percorso, come l'estrazione): ne calcola lo SHA-256, lo registra
+system. JustInTime non lo copia nel caso (si usa dal suo percorso, come l'estrazione): ne calcola lo SHA-256, lo registra
 nel registro a catena e fa un secondo giro di iLEAPP sull'archivio (`-t gz`: iLEAPP estrae nel suo rapporto solo i
 file che i suoi moduli leggono). Le righe ottenute diventano artefatti iLEAPP del gruppo «Sysdiagnose», marcate
 «da sysdiagnose <nome del file>». Data di creazione e dispositivo si ricavano dal nome della cartella dell'archivio
@@ -267,7 +267,7 @@ def report_md(case):
     if not lst:
         return ""
     h = ["## " + tr("Sysdiagnose"), "",
-         tr("Archivi di registri e stati del sistema prodotti dall'iPhone e acquisiti a parte. RepertIA non li copia nel caso: "
+         tr("Archivi di registri e stati del sistema prodotti dall'iPhone e acquisiti a parte. JustInTime non li copia nel caso: "
             "ne registra lo SHA-256 e li fa leggere a iLEAPP (righe nel gruppo «Sysdiagnose» degli artefatti, marcate "
             "«da sysdiagnose <nome del file>»)."), "",
          "| " + " | ".join([tr("File"), tr("Byte"), "SHA-256", tr("Creato (UTC)"), tr("Ora del telefono"), tr("Dispositivo"),

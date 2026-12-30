@@ -1,0 +1,97 @@
+### 2026-12-14T14:09:49Z spec 007; static recoverx 23267d6440d1ff157ccbe13d5b873d9bb78d0e4cde79570014926c6c0f5c5cb6
+### cargo test
+test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+### recsort
+recsort/tests/test_app.py::test_b1_local_only_token_and_host PASSED
+recsort/tests/test_app.py::test_b2_same_result_as_command_line PASSED
+recsort/tests/test_app.py::test_b3_case_view_is_complete PASSED
+recsort/tests/test_app.py::test_b4_preview_is_data_never_content PASSED
+recsort/tests/test_app.py::test_b5_files_only_by_case_and_row PASSED
+recsort/tests/test_app.py::test_b7_notes_append_only PASSED
+recsort/tests/test_app.py::test_b6_evidence_untouched_by_a_session PASSED
+recsort/tests/test_app.py::test_b9_bad_input_refused PASSED
+recsort/tests/test_app.py::test_b8_verify_names_a_changed_file PASSED
+recsort/tests/test_collect.py::test_c1_drive_list PASSED
+recsort/tests/test_collect.py::test_c2_each_kind_gets_only_its_own PASSED
+recsort/tests/test_collect.py::test_c3_source_untouched_by_every_kind PASSED
+recsort/tests/test_collect.py::test_c4_case_inside_source_is_refused PASSED
+PASSED
+recsort/tests/test_collect.py::test_c6_typed_by_content PASSED
+recsort/tests/test_collect.py::test_c7_verify_a_gathered_case PASSED
+PASSED
+recsort/tests/test_collect.py::test_c9_gather_through_the_app PASSED
+recsort/tests/test_collect.py::test_c10_mounted_drive_recovers_from_its_device PASSED
+recsort/tests/test_ledger.py::test_l1_chain_and_seal[rec] PASSED
+recsort/tests/test_ledger.py::test_l1_chain_and_seal[docs] PASSED
+recsort/tests/test_ledger.py::test_l2_edit_remove_reorder PASSED
+recsort/tests/test_ledger.py::test_l3_manifest_edit PASSED
+recsort/tests/test_ledger.py::test_l4_note_entry PASSED
+recsort/tests/test_ledger.py::test_l5_case_without_ledger PASSED
+recsort/tests/test_ledger.py::test_l6_report_shows_head PASSED
+recsort/tests/test_ledger.py::test_truncated_tail_is_the_stated_limit PASSED
+recsort/tests/test_naming.py::test_n1_titles[pdf-.pdf-%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n2 0 obj\n<< /Title (Quarterly Report 2026) /Producer (x) >>\nendobj\ntrailer\n<< /Root 1 0 R /Info 2 0 R >>\n%%EOF\n-Quarterly Report 2026.pdf] PASSED
+recsort/tests/test_naming.py::test_n1_titles[pdf-.pdf-%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n2 0 obj\n<< /Title (Costs \(draft\) v2) /Producer (x) >>\nendobj\ntrailer\n<< /Root 1 0 R /Info 2 0 R >>\n%%EOF\n-Costs (draft) v2.pdf] PASSED
+recsort/tests/test_naming.py::test_n1_titles[pdf-.pdf-%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n2 0 obj\n<< /Title <FEFF00480065006C006C006F> /Producer (x) >>\nendobj\ntrailer\n<< /Root 1 0 R /Info 2 0 R >>\n%%EOF\n-Hello.pdf] PASSED
+recsort/tests/test_naming.py::test_n1_titles[pdf-.pdf-%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n2 0 obj\n<< /Author (nobody) /Producer (x) >>\nendobj\ntrailer\n<< /Root 1 0 R /Info 2 0 R >>\n%%EOF\n-] PASSED
+recsort/tests/test_naming.py::test_n1_titles[markdown-.md-\n# Lab notebook: week 3\n\ntext\n-Lab notebook week 3.md] PASSED
+recsort/tests/test_naming.py::test_n1_titles[markdown-.md-Setext title\n============\n\nbody\n-Setext title.md] PASSED
+recsort/tests/test_naming.py::test_n1_titles[markdown-.md-no heading here\njust text\n-] PASSED
+recsort/tests/test_naming.py::test_n1_titles[html-.html-<html><head><TITLE>Evidence index</TITLE></head></html>-Evidence index.html] PASSED
+recsort/tests/test_naming.py::test_n1_titles[docx-.docx-PK\x03\x04\x14\x00\x00\x00\x00\x009A\x8e]\xc7\x1c\x17<\x08\x00\x00\x00\x08\x00\x00\x00\x13\x00\x00\x00[Content_Types].xml<Types/>PK\x03\x04\x14\x00\x00\x00\x00\x009A\x8e]\x824q\x98M\x00\x00\x00M\x00\x00\x00\x11\x00\x00\x00docProps/core.xml<cp:coreProperties><dc:title>Witness statement</dc:title></cp:coreProperties>PK\x01\x02\x14\x03\x14\x00\x00\x00\x00\x009A\x8e]\xc7\x1c\x17<\x08\x00\x00\x00\x08\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x01\x00\x00\x00\x00[Content_Types].xmlPK\x01\x02\x14\x03\x14\x00\x00\x00\x00\x009A\x8e]\x824q\x98M\x00\x00\x00M\x00\x00\x00\x11\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x019\x00\x00\x00docProps/core.xmlPK\x05\x06\x00\x00\x00\x00\x02\x00\x02\x00\x80\x00\x00\x00\xb5\x00\x00\x00\x00\x00-Witness statement.docx] PASSED
+recsort/tests/test_naming.py::test_n1_titles[odt-.odt-PK\x03\x04\x14\x00\x00\x00\x00\x009A\x8e]\xc7\x1c\x17<\x08\x00\x00\x00\x08\x00\x00\x00\x13\x00\x00\x00[Content_Types].xml<Types/>PK\x03\x04\x14\x00\x00\x00\x00\x009A\x8e]G\xc3\xea;G\x00\x00\x00G\x00\x00\x00\x08\x00\x00\x00meta.xml<cp:coreProperties><dc:title>Field notes</dc:title></cp:coreProperties>PK\x01\x02\x14\x03\x14\x00\x00\x00\x00\x009A\x8e]\xc7\x1c\x17<\x08\x00\x00\x00\x08\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x01\x00\x00\x00\x00[Content_Types].xmlPK\x01\x02\x14\x03\x14\x00\x00\x00\x00\x009A\x8e]G\xc3\xea;G\x00\x00\x00G\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x019\x00\x00\x00meta.xmlPK\x05\x06\x00\x00\x00\x00\x02\x00\x02\x00w\x00\x00\x00\xa6\x00\x00\x00\x00\x00-Field notes.odt] PASSED
+recsort/tests/test_naming.py::test_n1_titles[xlsx-.xlsx-PK\x03\x04\x14\x00\x00\x00\x00\x009A\x8e]\xc7\x1c\x17<\x08\x00\x00\x00\x08\x00\x00\x00\x13\x00\x00\x00[Content_Types].xml<Types/>PK\x03\x04\x14\x00\x00\x00\x00\x009A\x8e]\x88\x96\xf4eN\x00\x00\x00N\x00\x00\x00\x10\x00\x00\x00docProps/app.xml<cp:coreProperties><dc:title>not a title member</dc:title></cp:coreProperties>PK\x01\x02\x14\x03\x14\x00\x00\x00\x00\x009A\x8e]\xc7\x1c\x17<\x08\x00\x00\x00\x08\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x01\x00\x00\x00\x00[Content_Types].xmlPK\x01\x02\x14\x03\x14\x00\x00\x00\x00\x009A\x8e]\x88\x96\xf4eN\x00\x00\x00N\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x019\x00\x00\x00docProps/app.xmlPK\x05\x06\x00\x00\x00\x00\x02\x00\x02\x00\x7f\x00\x00\x00\xb5\x00\x00\x00\x00\x00-] PASSED
+recsort/tests/test_naming.py::test_n1_titles[gguf-.gguf-GGUF\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x00\x00\x00\x00\x00general.architecture\x08\x00\x00\x00\x05\x00\x00\x00\x00\x00\x00\x00llama\x10\x00\x00\x00\x00\x00\x00\x00tokenizer.tokens\t\x00\x00\x00\x08\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00a\x02\x00\x00\x00\x00\x00\x00\x00bb\x03\x00\x00\x00\x00\x00\x00\x00ccc\x11\x00\x00\x00\x00\x00\x00\x00general.file_type\x04\x00\x00\x00\x07\x00\x00\x00\x0c\x00\x00\x00\x00\x00\x00\x00general.name\x08\x00\x00\x00\x18\x00\x00\x00\x00\x00\x00\x00Mistral 7B Instruct v0.3-Mistral 7B Instruct v0.3.gguf] PASSED
+recsort/tests/test_naming.py::test_n1_titles[gguf-.gguf-GGUF\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x00\x00\x00\x00\x00general.architecture\x08\x00\x00\x00\x05\x00\x00\x00\x00\x00\x00\x00llama\x10\x00\x00\x00\x00\x00\x00\x00tokenizer.tokens\t\x00\x00\x00\x08\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00a\x02\x00\x00\x00\x00\x00\x00\x00bb\x03\x00\x00\x00\x00\x00\x00\x00ccc\x11\x00\x00\x00\x00\x00\x00\x00general.file_type\x04\x00\x00\x00\x07\x00\x00\x00-] PASSED
+recsort/tests/test_naming.py::test_n1_titles[safetensors-.safetensors-l\x00\x00\x00\x00\x00\x00\x00{"__metadata__": {"modelspec.title": "My LoRA"}, "w": {"dtype": "U8", "shape": [1], "data_offsets": [0, 1]}}\x00-My LoRA.safetensors] PASSED
+recsort/tests/test_naming.py::test_n1_titles[safetensors-.safetensors-^\x00\x00\x00\x00\x00\x00\x00{"__metadata__": {"format": "pt"}, "w": {"dtype": "U8", "shape": [1], "data_offsets": [0, 1]}}\x00-] PASSED
+recsort/tests/test_naming.py::test_n1_titles[python-.py-#!/usr/bin/env python3\n"""find_py.py - collect every Python file"""\nimport os\n-find_py.py - collect every Python file.py] PASSED
+recsort/tests/test_naming.py::test_n1_titles[python-.py-import os\nprint(1)\n-] PASSED
+recsort/tests/test_naming.py::test_n1_titles[txt-.txt-# looks like a heading but is plain text\n-] PASSED
+recsort/tests/test_naming.py::test_n2_hostile_titles_become_safe_names PASSED
+recsort/tests/test_naming.py::test_n3_bounded_and_quiet_on_damage PASSED
+recsort/tests/test_naming.py::test_n4_carved_file_gets_its_heading_and_nothing_is_renamed PASSED
+recsort/tests/test_naming.py::test_n5_app_serves_the_suggestion PASSED
+recsort/tests/test_naming.py::test_n6_document_text PASSED
+recsort/tests/test_naming.py::test_n7_works_without_the_reader PASSED
+recsort/tests/test_naming.py::test_r1_case_report PASSED
+recsort/tests/test_recsort.py::test_run_succeeds PASSED
+recsort/tests/test_recsort.py::test_ac1_source_untouched PASSED
+recsort/tests/test_recsort.py::test_ac3_every_planted_file_recovered_byte_exact PASSED
+recsort/tests/test_recsort.py::test_ac4_sorted_by_content PASSED
+recsort/tests/test_recsort.py::test_ac5_duplicates_kept_once_and_listed PASSED
+recsort/tests/test_recsort.py::test_ac6_manifest_is_complete_and_true PASSED
+recsort/tests/test_recsort.py::test_ac7_three_checks_per_row PASSED
+recsort/tests/test_recsort.py::test_ac8_verify_detects_a_changed_file PASSED
+recsort/tests/test_recsort.py::test_ac9_audit_log PASSED
+recsort/tests/test_recsort.py::test_ac10_summary PASSED
+recsort/tests/test_recsort.py::test_ac11_only_the_bundled_binary_is_executed PASSED
+recsort/tests/test_recsort.py::test_ac12_refusals PASSED
+recsort/tests/test_recsort.py::test_ac2_imaging_path PASSED
+PASSED
+PASSED
+recsort/tests/test_remote.py::test_a3_changed_dropped_replayed_frames PASSED
+PASSED
+PASSED
+PASSED
+recsort/tests/test_remote.py::test_a7_bad_range PASSED
+PASSED
+PASSED
+recsort/tests/test_remote.py::test_a11_keys_and_hint PASSED
+recsort/tests/test_slice005.py::test_f1_f2_filter_changes_what_is_written_not_what_is_found PASSED
+PASSED
+recsort/tests/test_slice005.py::test_b1_b2_gather PASSED
+recsort/tests/test_slice005.py::test_g1_gap_register PASSED
+recsort/tests/test_slice005.py::test_g2_report_shows_gaps PASSED
+recsort/tests/test_slice005.py::test_p_python_exports PASSED
+recsort/tests/test_slice005.py::test_p_member_cap PASSED
+recsort/tests/test_slice007.py::test_i_field_scenario_44_swf_that_are_ntfs_fragments PASSED
+recsort/tests/test_slice007.py::test_i_types_by_content PASSED
+recsort/tests/test_slice007.py::test_k_known_file_filter PASSED
+recsort/tests/test_slice007.py::test_y_syntax_notebooks_and_real_bytecode real bytecode checked for: ['3.11', '3.12', '3.13']
+PASSED
+============================= 86 passed in 26.97s ==============================
+### filehunter
+17 passed, 1 skipped, 15 warnings in 8.03s
+### recoverkit
+2 passed in 0.43s
+### benchmarks: bench_2026-12-14g.txt; damaged images: fs_fuzz_2026-12-14g.txt

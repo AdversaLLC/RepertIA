@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (2.21): log tecnico per capire i malfunzionamenti, separato dal registro del caso (audit_log.jsonl).
+"""JustInTime (2.21): log tecnico per capire i malfunzionamenti, separato dal registro del caso (audit_log.jsonl).
 Non è una prova del lavoro svolto e non deve contenere dati del caso: si scrivono solo eventi tecnici (versioni,
 sistema, API che ha dato errore, tipo di eccezione, file e riga del programma) e ogni testo passa da `pulisci`.
 Solo libreria standard; l'errore del log non deve mai fermare il programma."""
@@ -110,7 +110,7 @@ def leggi():
 
 def testo(versione, strumenti=None):
     """Testo da consegnare: intestazione tecnica più il log, ripassato da `pulisci` per sicurezza (`pila` e tipi restano)."""
-    out = ["RepertIA - log diagnostico", f"Versione: {versione}", f"Creato (UTC): {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}",
+    out = ["JustInTime - log diagnostico", f"Versione: {versione}", f"Creato (UTC): {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S}",
            f"Sistema: {platform.system()} {platform.release()} {platform.machine()}", f"Python: {platform.python_version()}"]
     for k, v in (strumenti or {}).items():
         out.append(f"Strumento {pulisci(k)}: {str(v)[:80]}")                     # solo la versione: i numeri servono

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - collaudo con immagini di riferimento (By silvexe).
+"""JustInTime - collaudo con immagini di riferimento (By silvexe).
 
 Prepara un caso per ogni immagine della cartella di collaudo e confronta i risultati con i valori
 attesi scritti in `atteso.json`, ricavati con strumenti indipendenti (hash dei file originali messi
 nelle immagini, ewfinfo, icat di Sleuth Kit per APFS). Scrive `collaudo_<data>.md` con l'esito di
 ogni controllo e l'ambiente (versione, impronta del programma e versioni degli strumenti): è la
-documentazione da allegare per dimostrare che RepertIA, su quel computer, dà i risultati attesi.
+documentazione da allegare per dimostrare che JustInTime, su quel computer, dà i risultati attesi.
 
 Uso:  python3 forense_collaudo.py <cartella di collaudo> [cartella dei risultati] [--lingua it|en]
 Con --lingua i casi di prova si preparano in quella lingua (predefinita: quella delle impostazioni).
@@ -1861,7 +1861,7 @@ def controlli_posta_intestazioni(check):
 
 
 def controlli_avviso_chat_esportate(check):
-    """(3.0.6) Copie di dischi e di telefoni: all'apertura del caso RepertIA dice quante chat esportate da WhatsApp ci
+    """(3.0.6) Copie di dischi e di telefoni: all'apertura del caso JustInTime dice quante chat esportate da WhatsApp ci
     sono nell'elenco dei file (non le legge da sola). Casi finti con nomi inventati: la ricerca si fa una volta sola e
     finisce nel caso e nel registro; l'avviso smette solo con «Non chiedere più»; non si cerca nelle sorgenti
     logiche, nei dump della RAM, a preparazione non finita o a chat già lette."""
@@ -2851,7 +2851,7 @@ def controlli_triage_evt_paging(check):
         hib = next((de for _c, _t, _ti, de, d in A.v if d.get("file") == "hiberfil.sys"), "")
         check(tr("file di paging e di ibernazione: dichiarati tra gli artefatti di sistema quelli nella radice, con dimensione, primi byte di hiberfil.sys e limiti"),
               got == [("pagefile.sys", 805306368), ("hiberfil.sys", 2147483648)] and "hibr" in hib
-              and all(c == "sistema" and tr("RepertIA non interpreta questo file") in de for c, _t, _ti, de, _d in A.v), f"{got}"[:160], interno=True)
+              and all(c == "sistema" and tr("JustInTime non interpreta questo file") in de for c, _t, _ti, de, _d in A.v), f"{got}"[:160], interno=True)
     except Exception as e:
         import traceback
         check(tr("registri .evt e file di paging: preparazione delle prove"), False, f"{type(e).__name__}: {e} {traceback.format_exc()[-200:]}"[:300], interno=True)
@@ -3061,7 +3061,7 @@ def controlli_raccolta(check):
 
 def controlli_chiudi(check):
     """(3.0.6) Pulsante «Chiudi»: con lavori in corso (agente, operazioni in background) li elenca e chiude solo con la
-    conferma; un RepertIA avviato davvero si ferma dalla pagina e esce con codice 0, quello che chiude la sua finestra
+    conferma; un JustInTime avviato davvero si ferma dalla pagina e esce con codice 0, quello che chiude la sua finestra
     (il .bat su Windows, il terminale su Linux, avvia.command sul Mac)."""
     import queue
     import urllib.request
@@ -3086,7 +3086,7 @@ def controlli_chiudi(check):
                  "la conferma"), got == att, str(got), interno=True)
     finally:
         G._spegni, G.SES.busy, G.SES.tasks = vero_spegni, vero_busy, veri_task
-    # RepertIA vero, senza browser: «Chiudi» dalla pagina e uscita con codice 0
+    # JustInTime vero, senza browser: «Chiudi» dalla pagina e uscita con codice 0
     env = dict(os.environ, FORENSE_NO_BROWSER="1", PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
     proc = subprocess.Popen([sys.executable, "-u", str(HERE / "forense_gui.py")], stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env)
@@ -3104,7 +3104,7 @@ def controlli_chiudi(check):
             m = re.search(r"http://127\.0\.0\.1:\d+/", x)
             url = m.group(0) if m else None
         if not url:
-            raise RuntimeError(tr("RepertIA non è partito"))
+            raise RuntimeError(tr("JustInTime non è partito"))
         pagina = urllib.request.urlopen(url, timeout=20).read().decode("utf-8", "replace")
         token = re.search(r'const TOKEN = "([^"]+)"', pagina).group(1)
         rq = urllib.request.Request(url + "api/chiudi", data=b"{}", method="POST",
@@ -3124,7 +3124,7 @@ def controlli_chiudi(check):
         if proc.poll() is None:
             proc.kill()
             proc.wait(timeout=10)
-    check(tr("pulsante «Chiudi»: RepertIA avviato si ferma dalla pagina ed esce con codice 0 (si chiude la sua finestra)"),
+    check(tr("pulsante «Chiudi»: JustInTime avviato si ferma dalla pagina ed esce con codice 0 (si chiude la sua finestra)"),
           ok, dettaglio, interno=True)
 
 
@@ -3313,7 +3313,7 @@ def _ram_motore(files, cartelle, processi, aperture, hive=()):
 
 def controlli_ram(check):
     """(3.0.4) Dump della memoria RAM: il caso si prepara con un motore finto che risponde come MemProcFS (stessi file di
-    testo, nello stesso formato). Si controlla ciò che fa RepertIA: avvio senza server dei simboli, copia dei file
+    testo, nello stesso formato). Si controlla ciò che fa JustInTime: avvio senza server dei simboli, copia dei file
     ancora in memoria, record MFT, artefatti, timeline, fuso, report, strumenti dell'agente, dump non riconosciuto."""
     import contextlib
     import io
@@ -3558,13 +3558,13 @@ def controlli_ram(check):
             fr.cartella_motore, fr._motore_scrivibile = prima_ram
             (tmp / "symsrv.dll").unlink()
         check(tr("RAM: se la cartella del motore non è scrivibile lo scarico dei simboli non è offerto e ne dice il motivo (su Mac: app eseguita da una posizione temporanea, da spostare)"),
-              mot[0] == tr("macOS sta eseguendo RepertIA da una posizione temporanea di sola lettura, quindi i simboli non si possono "
-                           "salvare. Chiudi RepertIA, sposta RepertIA.app con il Finder in Applicazioni o in un'altra cartella e riaprila.")
-              and mot[1] == tr("RepertIA non può scrivere nella cartella in cui salva i simboli ({c}). Sposta RepertIA in una cartella in "
+              mot[0] == tr("macOS sta eseguendo JustInTime da una posizione temporanea di sola lettura, quindi i simboli non si possono "
+                           "salvare. Chiudi JustInTime, sposta RepertIA.app con il Finder in Applicazioni o in un'altra cartella e riaprila.")
+              and mot[1] == tr("JustInTime non può scrivere nella cartella in cui salva i simboli ({c}). Sposta JustInTime in una cartella in "
                                "cui il tuo utente può scrivere e riaprila.").format(c=protetta)
               and mot[2:] == ["", ""] and (st_no["disponibile"], bool(st_no["motivo"]), st_no["scrivibile"]) == (False, True, False)
               and (st_si["disponibile"], st_si["motivo"], st_si["scrivibile"]) == (True, "", True), f"{mot} {st_no.get('motivo')}"[:200], interno=True)
-        # (3.0.4) stato dei servizi letto da RepertIA nella memoria di services.exe (Mac e Linux): memoria finta
+        # (3.0.4) stato dei servizi letto da JustInTime nella memoria di services.exe (Mac e Linux): memoria finta
         import forense_ram_servizi as frs
 
         class _MemFinta(frs._Memoria):
@@ -3627,7 +3627,7 @@ def controlli_ram(check):
               and fr.leggi_servizi_memoria(None, {"versione": "10.0.26100", "architettura": "X64"}) == [], str(sm)[:300], interno=True)
         fd = m.get("fuso_dispositivo") or {}
         check(tr("RAM: fuso orario rilevato dalla memoria; servizi senza dati dichiarati nell'esito"),
-              fd.get("tz") == "Europe/Budapest" and fd.get("stato") == "rilevato" and any(x.startswith(tr("Servizi: {n} letti dalla configurazione nel registro in memoria (la data è l'ultima scrittura della chiave). Lo stato di esecuzione al momento dell'acquisizione non è disponibile: servirebbero i simboli di debug di Windows, che RepertIA non scarica.").format(n=1)[:40]) for x in r.get("avvisi") or [])
+              fd.get("tz") == "Europe/Budapest" and fd.get("stato") == "rilevato" and any(x.startswith(tr("Servizi: {n} letti dalla configurazione nel registro in memoria (la data è l'ultima scrittura della chiave). Lo stato di esecuzione al momento dell'acquisizione non è disponibile: servirebbero i simboli di debug di Windows, che JustInTime non scarica.").format(n=1)[:40]) for x in r.get("avvisi") or [])
               and (r.get("sistema") or {}).get("computer") == "PC-PROVA", f"{fd} {r.get('avvisi')}"[:160], interno=True)
         txt = "\n".join(fx.report_md(case))
         tools = fa.make_tools(case)
@@ -3826,7 +3826,7 @@ def controlli_agente_308(check):
             del case.meta[k]
         r2 = json.loads(fa.make_tools(case)["case_overview"]())
         c = sorted(r2) == ["disk_type", "image", "partitions", "sha256", "timeline"]
-        check(tr("agente: il riepilogo del caso riporta la verifica degli hash dei dati acquisiti (attesi, calcolati, esito, dati dell'acquisizione) e le versioni di RepertIA e degli strumenti; nulla se il caso non li ha"),
+        check(tr("agente: il riepilogo del caso riporta la verifica degli hash dei dati acquisiti (attesi, calcolati, esito, dati dell'acquisizione) e le versioni di JustInTime e degli strumenti; nulla se il caso non li ha"),
               a and b and c, f"{a} {b} {c} {sorted(r)}"[:160], interno=True)
 
         # 2. libewf presente: ewfexport, oppure img_cat di uno Sleuth Kit che legge gli E01
@@ -4010,8 +4010,8 @@ def controlli_agente_dati_306(check):
         s_ccn, s_ind = tools["search_emails"]("carla@esempio.it"), tools["search_emails"]("Dati richiesti")
         attese = ["Ccn: Carla <carla@esempio.it>" in e1, tr("INTESTAZIONI ORIGINALI (come nel file):") in e1,
                   "Message-ID: <prova306@esempio.it>" in e1,
-                  tr("Se esportata, questa mail diventa un .eml RICOSTRUITO da RepertIA (il formato {f} non contiene la mail "
-                     "come file): in cima riporta queste intestazioni, il resto lo ricompone RepertIA; la loro copia esatta va "
+                  tr("Se esportata, questa mail diventa un .eml RICOSTRUITO da JustInTime (il formato {f} non contiene la mail "
+                     "come file): in cima riporta queste intestazioni, il resto lo ricompone JustInTime; la loro copia esatta va "
                      "nel file _{intest}.txt accanto.").format(
                       f="PST/OST", intest=tr("intestazioni_ORIGINALI")) in e1,
                   tr("Intestazioni di trasporto originali: assenti nel file (Received, Message-ID e indirizzi IP non "
@@ -4237,7 +4237,7 @@ def controlli_sistema_operativo(check):
         fa.lookup, fa.icat_read = salva
         con.close()
     # avvio portatile dichiarato nell'ambiente del caso e nel report
-    nome = tr("avvio portatile: dichiarato nell'ambiente del caso e nel report solo quando RepertIA è partito così")
+    nome = tr("avvio portatile: dichiarato nell'ambiente del caso e nel report solo quando JustInTime è partito così")
     prima = os.environ.pop("REPERTIA_PORTATILE", None)
     try:
         import forense_agent_report as far
@@ -4288,7 +4288,7 @@ def controlli_orari(check):
         faw.Art(types.SimpleNamespace(con=con)).add("utenti", "2024-01-02T10:00:00", "Mario", "ultimo accesso 2024-01-02 10:00:00 (SAM)")
         salvato = con.execute("SELECT detail FROM artifacts").fetchone()[0]
         con.close()
-        check(tr("orari: nei Dettagli degli artefatti ogni orario calcolato da RepertIA porta la sigla UTC; ora locale, fusi propri, nomi e percorsi non toccati"),
+        check(tr("orari: nei Dettagli degli artefatti ogni orario calcolato da JustInTime porta la sigla UTC; ora locale, fusi propri, nomi e percorsi non toccati"),
               esiti == [b for _, b in casi] and salvato == "ultimo accesso 2024-01-02 10:00:00 UTC (SAM)",
               str([x for x, (_, b) in zip(esiti, casi) if x != b] or salvato)[:200], interno=True)
         testo = "ultimo accesso 2024-07-02 10:00:00 UTC (SAM); ora locale 2024-01-02 10:00:00; 2024-01-02 23:30:00 UTC"
@@ -4489,7 +4489,7 @@ class _EseDb:
 
 
 def controlli_nist_validazione(check):
-    """(3.0.2) Difetti trovati confrontando RepertIA con le risposte NIST del caso «Data Leakage» (domande 23 e 55):
+    """(3.0.2) Difetti trovati confrontando JustInTime con le risposte NIST del caso «Data Leakage» (domande 23 e 55):
     nel journal NTFS un file rinominato più volte prendeva per tutte le rinomine il nome vecchio dell'ultima; i documenti
     rinominati .amr o .svg non erano segnalati come estensione falsa. Record USN v2 costruiti come quelli del PC NIST."""
     import sqlite3
@@ -6817,7 +6817,7 @@ def main():
         res, cp = run_test(t, img, out)
         L += [f"## {t['nome']}", "", t.get("descrizione", ""), ""]
         if t.get("fonte"):
-            L += [tr("Valori attesi: {fonte}").format(fonte=t['fonte']) + (tr(" — **pubblicati da terzi, indipendenti da RepertIA**") if t.get("indipendente") else ""), ""]
+            L += [tr("Valori attesi: {fonte}").format(fonte=t['fonte']) + (tr(" — **pubblicati da terzi, indipendenti da JustInTime**") if t.get("indipendente") else ""), ""]
         L += [tr("Immagine: `{name}`").format(name=img.name) + (tr(" (MD5 `{md5_immagine}`, uguale a quello pubblicato)").format(md5_immagine=t['md5_immagine']) if t.get("md5_immagine") else ""), "",
               tr("| Controllo | Esito | Dettaglio |"), "|---|---|---|"]
         for r in res:

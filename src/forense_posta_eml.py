@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - una mail esportata come file .eml (3.0.6).
+"""JustInTime - una mail esportata come file .eml (3.0.6).
 
 - EML, EMLX e mbox: i byte originali del messaggio (per EMLX senza la lunghezza iniziale e il plist di Apple Mail; per
   mbox il messaggio ritrovato nella casella dalle sue intestazioni, senza la riga «From » di separazione).
-- PST/OST e MSG: il file non esiste come tale, quindi si RICOSTRUISCE dai dati letti da RepertIA: intestazioni di
+- PST/OST e MSG: il file non esiste come tale, quindi si RICOSTRUISCE dai dati letti da JustInTime: intestazioni di
   trasporto originali se ci sono (riga per riga, senza le Content-* e MIME-Version), altrimenti Da/A/Cc/Oggetto/Data
   letti; testo semplice e HTML; allegati estratti con i loro byte (le mail allegate restano file .eml identici). La
   ricostruzione lo dichiara nell'intestazione «X-RepertIA-Ricostruzione» e nelle avvertenze; per MSG si esporta anche
@@ -250,7 +250,7 @@ def _ricostruisci(case, con, m, hdr, rif=None):
     if m["n_att"] and m["n_att"] > len(allegati):
         note.append(tr("{n} allegati registrati nel messaggio non sono tra quelli letti").format(n=m["n_att"] - len(allegati)))
     fonte = f"{m['src_path']} › {m['folder']}" if m["folder"] else m["src_path"]
-    dich = tr("ricostruito da RepertIA {v} dai dati letti nel file {fmt} (non è il file originale); fonte: {f}").format(
+    dich = tr("ricostruito da JustInTime {v} dai dati letti nel file {fmt} (non è il file originale); fonte: {f}").format(
         v=fa.APP_VERSION, fmt=m["fmt"], f=fonte)
     if rif:
         dich += "; " + tr("intestazioni originali nel file {f}").format(f=rif)

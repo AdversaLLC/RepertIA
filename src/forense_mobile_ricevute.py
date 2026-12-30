@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - stati di consegna e lettura dei messaggi WhatsApp INVIATI da questo telefono.
+"""JustInTime - stati di consegna e lettura dei messaggi WhatsApp INVIATI da questo telefono.
 
 Tabella `chat_receipts` del caso (una riga per stato e, dove la fonte lo dice, per destinatario): stato (inviato,
 consegnato, letto, riprodotto, orario nella ricevuta), destinatario, data e ora (UTC) se il database le ha, fonte

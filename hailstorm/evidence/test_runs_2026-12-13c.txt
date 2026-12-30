@@ -1,0 +1,38 @@
+### 2026-12-13T17:55:32Z after RSI round 1; static build 522148cd2defd791dc8469c75079048916ed5dcdf5510f5bc5b5126851bdf8f5
+### cargo test
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+### text_bench (real files)
+image 190 MiB, 9017 files, 6906 text-truth files, 2111 binary files
+  min lines         recall  junk hits  junk KiB precision    ext right   secs
+    8     0   6874/6906            9        24     99.9%  3632/3780     0.9
+   16     0   6865/6906            9        24     99.9%  3632/3780     0.9
+    1     0   6889/6906            9        24     99.9%  3632/3780     0.8
+   64     0   6829/6906            9        24     99.9%  3632/3762     0.8
+   64     2   5181/6906            8        23     99.8%  3628/3756     0.8
+  256     2   5010/6906            8        23     99.8%  3583/3670     0.9
+  256     4   5008/6906            8        23     99.8%  3583/3670     0.8
+ 1024     4   4109/6906            5        21     99.9%  3107/3157     0.8
+junk sources at the default rule (first 400): [(('.so', 'inside'), 2), (('.bfd', 'inside'), 2), (('(no ext)', 'inside'), 1), (('.0', 'inside'), 1), (('.txt', 'inside'), 1), (('.pyc', 'inside'), 1), (('.bc', 'inside'), 1)]
+### pdf_sizes
+pass   plain: byte-exact (2277 B, 1 %%EOF markers)
+pass   plain+note: byte-exact (126 B, 2 %%EOF markers)
+pass   incremental2: byte-exact (2836 B, 2 %%EOF markers)
+pass   incremental2+note: byte-exact (133 B, 2 %%EOF markers)
+pass   incremental3: byte-exact (3395 B, 3 %%EOF markers)
+pass   incremental3+note: byte-exact (133 B, 2 %%EOF markers)
+pass   linearized: byte-exact (6277 B, 2 %%EOF markers)
+pass   linearized+note: byte-exact (131 B, 2 %%EOF markers)
+pass   xref_stream: byte-exact (1339 B, 1 %%EOF markers)
+pass   xref_stream+note: byte-exact (132 B, 2 %%EOF markers)
+
+all pass: 0 failed
+### carve_text_models
+all pass: 0 failed
+### rar_oracle
+51 archives checked, 0 failed
+### rar_damage
+186 checks: 182 pass, 0 fail, 4 not checked
+### filehunter
+17 passed, 1 skipped, 15 warnings in 5.55s
+### recoverkit
+2 passed in 0.10s

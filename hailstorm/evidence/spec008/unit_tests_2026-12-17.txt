@@ -1,0 +1,9 @@
+mkfs.fat 4.2 (2021-01-31)
+┌ Warning: output folder is next to the image; keep cases on a different drive for real evidence
+└ @ Hailstorm /home/claude/src/hs/hailstorm/core/src/cli.jl:47
+┌ Warning: output folder is next to the image; keep cases on a different drive for real evidence
+└ @ Hailstorm /home/claude/src/hs/hailstorm/core/src/cli.jl:47
+┌ Warning: output folder is next to the image; keep cases on a different drive for real evidence
+└ @ Hailstorm /home/claude/src/hs/hailstorm/core/src/cli.jl:47
+Test Summary: | Pass  Total   Time
+spec 008      |   28     28  18.9s

@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - iLEAPP (iOS) e ALEAPP (Android) per i casi smartphone (dalla 2.20).
+"""JustInTime - iLEAPP (iOS) e ALEAPP (Android) per i casi smartphone (dalla 2.20).
 
 iLEAPP e ALEAPP (Alexis Brignoni e collaboratori, licenza MIT) leggono centinaia di artefatti delle app dei
-telefoni. RepertIA li usa come usa plaso per i dischi: programmi esterni, alla versione inclusa nel pacchetto,
+telefoni. JustInTime li usa come usa plaso per i dischi: programmi esterni, alla versione inclusa nel pacchetto,
 eseguiti con il Python incluso e con le loro librerie in una cartella separata (non si mescolano con quelle di
-RepertIA e di plaso).
+JustInTime e di plaso).
 
 - Ricevono l'estrazione originale (zip, tar o cartella) in sola lettura; scrivono nella cartella del caso
   `leapp/<strumento>_<data>/` il loro rapporto HTML e le tabelle (TSV, database LAVA). Copiano lì i file che
@@ -269,7 +269,7 @@ def _righe_tsv(f):
 
 
 def righe_vuote(con):
-    """Righe di iLEAPP/ALEAPP senza alcun campo (la riga «Origine» dei sysdiagnose la aggiunge RepertIA)."""
+    """Righe di iLEAPP/ALEAPP senza alcun campo (la riga «Origine» dei sysdiagnose la aggiunge JustInTime)."""
     return con.execute("SELECT COUNT(*) FROM artifacts WHERE cat='leapp' AND json_valid(data) AND "
                        "(SELECT COUNT(*) FROM json_each(data, '$.campi')) <= (json_extract(data, '$.sysdiagnose') IS NOT NULL)"
                        ).fetchone()[0]
@@ -277,7 +277,7 @@ def righe_vuote(con):
 
 def _tabelle_mappa():
     """Nomi delle tabelle di iLEAPP/ALEAPP usate da chat, chiamate, nomi e account (forense_mobile_leapp_mappa.json),
-    comprese quelle escluse dalle chat perché lette da RepertIA (servono al riscontro)."""
+    comprese quelle escluse dalle chat perché lette da JustInTime (servono al riscontro)."""
     try:
         import forense_mobile_leapp_chat as fmlc
         m = fmlc.carica()
@@ -402,7 +402,7 @@ def _importa(case, con, rep, info, say):
     if cut:
         say(tr("ATTENZIONE: importate solo le prime {m} righe; il rapporto di {name} le contiene tutte.").format(
             m=MAX_ROWS, name=info["strumento"]))
-    # chat delle app non lette da RepertIA e chiamate, ricavate dalle righe appena importate
+    # chat delle app non lette da JustInTime e chiamate, ricavate dalle righe appena importate
     try:
         import forense_mobile_leapp_chat as fmlc
         fmlc.run(case, con, say)
@@ -412,7 +412,7 @@ def _importa(case, con, rep, info, say):
 
 def reimporta(case, con, say=print):
     """Rilegge le tabelle dell'ultimo rapporto di iLEAPP/ALEAPP del caso senza rieseguire lo strumento (es. dopo un
-    aggiornamento di RepertIA che cambia l'importazione). True se riuscito."""
+    aggiornamento di JustInTime che cambia l'importazione). True se riuscito."""
     lp = case.meta.get("leapp") or {}
     rep = case.root / lp["rapporto"] if lp.get("rapporto") else None
     if lp.get("esito") != "ok" or not rep or not rep.is_dir():

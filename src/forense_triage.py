@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - triage: partizioni, file system, sistema operativo, elenco dei file, timeline.
+"""JustInTime - triage: partizioni, file system, sistema operativo, elenco dei file, timeline.
 
 (3.0.4) Codice spostato da forense_agent.py senza modifiche, per avere file più corti. Si carica tramite
 forense_agent, che ne riesporta i nomi: gli altri moduli continuano a usare «fa.<nome>». I nomi che possono
@@ -512,7 +512,7 @@ def nomi_residui_exfat(case, offset, con):
 
 # ---------------------------------------------------------------- FAT/exFAT: elenco senza scorrere tutto il volume (3.0.7)
 # Su FAT ed exFAT «fls -r» costruisce la cartella virtuale $OrphanFiles (file cancellati di cui non resta la cartella)
-# leggendo tutto lo spazio non assegnato del volume: minuti su una pendrive quasi vuota, e RepertIA lo faceva due volte
+# leggendo tutto lo spazio non assegnato del volume: minuti su una pendrive quasi vuota, e JustInTime lo faceva due volte
 # (elenco e timeline). Qui l'albero si elenca cartella per cartella, senza entrare in $OrphanFiles, e gli orfani si
 # cercano con una sola scansione che serve sia all'elenco sia alla timeline. Per un dispositivo collegato (triage) la
 # scansione è rinviata: si avvia dal caso con l'analisi aggiuntiva «orfani».
@@ -884,8 +884,8 @@ def _eventi_corpo(case, offset, con, righe):
 
 
 def _bundled_pythons():
-    """Python inclusi nei pacchetti di RepertIA (app per Mac, installazione Windows), per
-    usare il loro plaso anche quando RepertIA è avviato con un altro Python (es. dai sorgenti
+    """Python inclusi nei pacchetti di JustInTime (app per Mac, installazione Windows), per
+    usare il loro plaso anche quando JustInTime è avviato con un altro Python (es. dai sorgenti
     con «Avvia RepertIA.command»)."""
     here = Path(__file__).resolve().parent
     home = Path.home()
@@ -926,8 +926,8 @@ def _python_has_plaso(py):
 
 def plaso_native():
     """Comandi (liste) di log2timeline e psort senza Docker, oppure None.
-    Prima plaso installato nel Python che esegue RepertIA (pacchetti Mac e Windows), poi il
-    Python incluso nell'app/installazione di RepertIA, poi i comandi nel PATH."""
+    Prima plaso installato nel Python che esegue JustInTime (pacchetti Mac e Windows), poi il
+    Python incluso nell'app/installazione di JustInTime, poi i comandi nel PATH."""
     import importlib.util
     try:
         if importlib.util.find_spec("plaso") and importlib.util.find_spec("plaso.scripts.log2timeline"):
@@ -948,7 +948,7 @@ def plaso_status():
     if plaso_native():
         return True, "native", tr("plaso installato")
     if not shutil.which("docker"):
-        return False, "missing", (tr("Plaso non trovato: avvia RepertIA da RepertIA.app (Mac) o dall'installazione (Windows), "
+        return False, "missing", (tr("Plaso non trovato: avvia JustInTime da RepertIA.app (Mac) o dall'installazione (Windows), "
                                      "che lo includono; in alternativa installa Docker Desktop e, con internet, esegui: docker "
                                      "pull {PLASO_IMAGE}").format(PLASO_IMAGE=PLASO_IMAGE))
     try:

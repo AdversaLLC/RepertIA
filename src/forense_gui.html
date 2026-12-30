@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RepertIA · By silvexe</title>
+<title>Just-in-Time File Recovery · by Joshua Just</title>
 <style>
 :root{
   --bg:#f3f1ec; --panel:#fffdf9; --panel2:#f7f4ee; --ink:#1c2228; --muted:#68707a;
@@ -709,14 +709,14 @@ th.srt .sa{margin-left:5px;color:var(--accent);font-size:11px}
 </head>
 <body>
 <header>
-  <div class="brand" title="RepertIA · By silvexe · analisi forense con IA locale, offline"><div class="mark">⌕</div>RepertIA <small><span class="by">By silvexe</span> · analisi forense con IA locale, offline</small></div>
+  <div class="brand" title="Just-in-Time File Recovery · by Joshua Just · analisi forense con IA locale, offline"><div class="mark">⌕</div>Just-in-Time File Recovery <small><span class="by">by Joshua Just</span> · analisi forense con IA locale, offline</small></div>
   <div class="chips" id="chips"></div>
   <div class="hdrr">
     <div class="hdrtop">
       <select class="langsel" id="langSel" title="Lingua dell'interfaccia / Interface language" aria-label="Lingua / Language"></select>
       <button class="themebtn" id="btnLic" title="Licenza e informazioni legali" aria-label="Licenza e informazioni legali">ⓘ</button>
       <button class="themebtn" id="btnTheme" title="Tema chiaro / scuro">☾</button>
-      <button class="themebtn chiudibtn" id="btnChiudi" title="Chiude RepertIA: ferma il programma e chiude la sua finestra (prompt o Terminale)">⏻ Chiudi</button>
+      <button class="themebtn chiudibtn" id="btnChiudi" title="Chiude JustInTime: ferma il programma e chiude la sua finestra (prompt o Terminale)">⏻ Chiudi</button>
     </div>
     <div class="srchdock hidden" id="srchDock"><span id="srchTags" style="display:contents"></span><button class="sbtn" id="btnSrch" title="Apre il pannello di ricerca: parole chiave, frasi, espressioni regolari, hash">🔎 Ricerca</button></div>
   </div>
@@ -736,7 +736,7 @@ th.srt .sa{margin-left:5px;color:var(--accent);font-size:11px}
   <div class="mm"><button class="mbtn" aria-haspopup="true">Report<span class="car">▾</span></button>
     <div class="mdd" role="menu">
       <button class="mi" id="btnReport" role="menuitem">Report</button>
-      <button class="mi" id="btnPortable" role="menuitem" title="Report portatile: cartella con index.html da consegnare, si consulta in un browser senza RepertIA e senza la copia forense">Report portatile</button>
+      <button class="mi" id="btnPortable" role="menuitem" title="Report portatile: cartella con index.html da consegnare, si consulta in un browser senza JustInTime e senza la copia forense">Report portatile</button>
     </div></div>
   <div class="mm"><button class="mbtn" aria-haspopup="true">Verifiche<span class="car">▾</span></button>
     <div class="mdd" role="menu">
@@ -768,7 +768,7 @@ th.srt .sa{margin-left:5px;color:var(--accent);font-size:11px}
   <section id="vHome" class="home">
     <div class="card" id="homeKind">
       <div id="updBox" class="hidden"></div>
-      <h1>Nuova analisi con RepertIA</h1>
+      <h1>Nuova analisi con JustInTime</h1>
       <p class="lead">Che cosa analizzi?</p>
       <!-- (3.0.7) triage dei dischi collegati: ingresso a sé, riconoscibile -->
       <button class="kindbtn kindtriage" id="kindTriage" title="Lettura diretta di un disco o di una pendrive collegati, senza copia forense: serve un write blocker"><span class="ico"><svg class="ramico triico" viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="6" width="7" height="8" rx="1" fill="#b9c0c7" stroke="#6b7480"/><rect x="2.8" y="8" width="1.6" height="1.6" fill="#20262b"/><rect x="2.8" y="10.6" width="1.6" height="1.6" fill="#20262b"/><rect x="8" y="3.5" width="14" height="13" rx="2" fill="#2f6fb5" stroke="#1d4a7d"/><circle cx="23" cy="9" r="6" fill="#eaf4ff" fill-opacity=".92" stroke="#20262b" stroke-width="1.8"/><line x1="27.4" y1="13.4" x2="32" y2="18" stroke="#20262b" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="kt"><b>Triage dei dischi</b><small>Primo esame di un disco o di una pendrive collegati, senza copia forense: subito l'elenco dei file, poi solo le analisi che scegli</small></span></button>
@@ -778,11 +778,11 @@ th.srt .sa{margin-left:5px;color:var(--accent);font-size:11px}
         <button class="kindbtn" id="kindDrone"><span class="ico">🚁</span><b>Droni</b><small>Registri di volo (DJI, Autel, PX4, ArduPilot), sottotitoli e foto da una cartella, uno zip o un tar: voli sulla mappa</small></button>
         <button class="kindbtn" id="kindLogica"><span class="ico">🗂️ <span title="Chat esportate da WhatsApp">💬</span></span><b>Sorgente logica</b><small>File già raccolti: archivi zip, tar, tar.gz, 7z, rar, immagini logiche AD1 di FTK, immagini di CD/DVD o una cartella; anche chat esportate da WhatsApp («Esporta chat»), con gli allegati</small></button>
       </div>
-      <div class="hometools"><button class="btn small" id="homeGuida" title="Guida illustrata in italiano e in inglese, in un unico file">📖 Guida</button><button class="btn small" id="homeAgg" title="Controlla se è uscita una versione nuova di RepertIA: solo lettura da GitHub, nessun dato dei casi, senza un caso aperto">🔄 Aggiornamenti</button><button class="btn small" id="homeMappe" title="Si scarica solo da qui, senza un caso aperto">🗺 Scarica mappe</button><button class="btn small" id="homeModelli" title="Si scarica solo da qui o all'avvio dell'analisi, senza un caso aperto">🎙 Modelli di trascrizione</button><button class="btn small" id="homeSimboli" title="Simboli di debug di Windows per i dump della memoria RAM: si scaricano solo da qui, senza un caso aperto">🧩 Simboli per la RAM</button><button class="btn small" id="homeDiag" title="Prepara un file con gli errori tecnici del programma, senza dati dei casi">📋 Esporta log diagnostici</button></div>
+      <div class="hometools"><button class="btn small" id="homeGuida" title="Guida illustrata in italiano e in inglese, in un unico file">📖 Guida</button><button class="btn small" id="homeAgg" title="Controlla se è uscita una versione nuova di JustInTime: solo lettura da GitHub, nessun dato dei casi, senza un caso aperto">🔄 Aggiornamenti</button><button class="btn small" id="homeMappe" title="Si scarica solo da qui, senza un caso aperto">🗺 Scarica mappe</button><button class="btn small" id="homeModelli" title="Si scarica solo da qui o all'avvio dell'analisi, senza un caso aperto">🎙 Modelli di trascrizione</button><button class="btn small" id="homeSimboli" title="Simboli di debug di Windows per i dump della memoria RAM: si scaricano solo da qui, senza un caso aperto">🧩 Simboli per la RAM</button><button class="btn small" id="homeDiag" title="Prepara un file con gli errori tecnici del programma, senza dati dei casi">📋 Esporta log diagnostici</button></div>
     </div>
     <div class="card hidden" id="homeDisk">
       <button class="btn small homeback" id="homeDiskBack">← Indietro</button>
-      <h1>Nuova analisi con RepertIA</h1>
+      <h1>Nuova analisi con JustInTime</h1>
       <p class="lead">Scegli la copia forense: al resto (hash, partizioni, elenco file, timeline) ci pensa il programma.</p>
       <div class="pick">
         <button class="btn primary big" id="btnChoose">Scegli la copia forense…</button>
@@ -983,7 +983,7 @@ const MOSTRA_FM = T("Mostra nel file manager");
 document.addEventListener("DOMContentLoaded", () => {
   const h = document.getElementById("pathHint");
   const pr = document.getElementById("plasoReq");
-  if (pr && IS_WIN) pr.textContent = T("Consigliata per dischi Windows/macOS: registro, prefetch, log, browser. Inclusa in RepertIA; può durare ore.");
+  if (pr && IS_WIN) pr.textContent = T("Consigliata per dischi Windows/macOS: registro, prefetch, log, browser. Inclusa in JustInTime; può durare ore.");
   if (h && IS_WIN) h.textContent = T("Formati: raw, dd, img, E01 (scegli il primo segmento). In Esplora file: Maiusc + tasto destro sul file → “Copia come percorso”.");
   if (h && !IS_WIN && !IS_MAC) h.textContent = T("Formati: raw, dd, img, E01 (scegli il primo segmento).");
 });
@@ -1002,7 +1002,7 @@ function memoPut(k, r){ RESMEMO.delete(k); RESMEMO.set(k, r); while (RESMEMO.siz
 let caseInfo = null, CASO_BLOCCATO = false, TL_FULL = false, APP_CHIUSA = false;
 async function api(path, body){
   if (CASO_BLOCCATO) throw new Error(T("Questa scheda è rimasta su un altro caso."));
-  if (APP_CHIUSA) throw new Error(T("RepertIA è chiuso."));
+  if (APP_CHIUSA) throw new Error(T("JustInTime è chiuso."));
   const inviato = caseInfo && caseInfo.root && path !== "/api/open" ? caseInfo.root : null;
   const opt = {headers:{"X-Token":TOKEN, ...(inviato ? {"X-Caso": encodeURIComponent(inviato)} : {})}};
   if (body !== undefined){ RESMEMO.clear(); opt.method="POST"; opt.headers["Content-Type"]="application/json"; opt.body=JSON.stringify(body); }
@@ -1018,7 +1018,7 @@ function casoBloccato(mio, aperto){
   CASO_BLOCCATO = true;
   const d = document.createElement("div"); d.id = "casoBloccato";
   d.style.cssText = "position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6)";
-  d.innerHTML = `<div class="card" style="max-width:560px"><h3 style="margin-top:0">⚠️ ${esc(T("Questa scheda è ferma"))}</h3><p>${TF("Questa scheda è rimasta sul caso <b>{0}</b>, ma in un'altra scheda è stato aperto il caso <b>{1}</b>. RepertIA lavora su un caso alla volta: per non mostrare o scrivere dati nel caso sbagliato, qui non si può più lavorare.", esc(mio), esc(aperto))}</p><button class="btn primary" id="casoRicarica">${esc(T("Ricarica la pagina"))}</button></div>`;
+  d.innerHTML = `<div class="card" style="max-width:560px"><h3 style="margin-top:0">⚠️ ${esc(T("Questa scheda è ferma"))}</h3><p>${TF("Questa scheda è rimasta sul caso <b>{0}</b>, ma in un'altra scheda è stato aperto il caso <b>{1}</b>. JustInTime lavora su un caso alla volta: per non mostrare o scrivere dati nel caso sbagliato, qui non si può più lavorare.", esc(mio), esc(aperto))}</p><button class="btn primary" id="casoRicarica">${esc(T("Ricarica la pagina"))}</button></div>`;
   document.body.appendChild(d);
   $("casoRicarica").onclick = () => location.reload();
 }
@@ -1125,7 +1125,7 @@ function updPlasoHint(){
    che al clic apre l'elenco; «?» accanto spiega cosa sono */
 const STR_GRUPPI = () => ({copie: T("Copie e file system"), contenuti: T("Documenti e contenuti"), analisi: T("Recupero e timeline"), artefatti: T("Artefatti e posta"), smartphone: T("Smartphone"), altri: T("Mappa, IA e altro")});
 const STR_SCOPO = () => ({sleuthkit: T("legge i file system delle copie: elenco dei file, cancellati, contenuto."), ewf: T("apre le copie in formato E01."),
-  pytsk3: T("Sleuth Kit dentro RepertIA, per leggere i file delle copie."), pyewf: T("legge le copie E01 dentro RepertIA."), pyfsapfs: T("legge i volumi APFS, anche cifrati."),
+  pytsk3: T("Sleuth Kit dentro JustInTime, per leggere i file delle copie."), pyewf: T("legge le copie E01 dentro JustInTime."), pyfsapfs: T("legge i volumi APFS, anche cifrati."),
   pybde: T("sblocca i volumi BitLocker."), pyfvde: T("sblocca i volumi FileVault."), pyluksde: T("sblocca i volumi LUKS."), pyvshadow: T("legge le copie shadow di Windows."),
   exiftool: T("legge i metadati di foto, video e documenti."), pdftotext: T("estrae il testo dai PDF e ne crea le anteprime."), tesseract: T("legge il testo nelle immagini (OCR)."),
   "7zip": T("apre gli archivi compressi."), ffmpeg: T("crea le anteprime dei video e prepara l'audio per la trascrizione."), whisper: T("trascrive l'audio; i modelli si scaricano a parte."),
@@ -1135,7 +1135,7 @@ const STR_SCOPO = () => ({sleuthkit: T("legge i file system delle copie: elenco 
   pypff: T("legge gli archivi di posta PST e OST."), pyregf: T("legge il registro di Windows."), pyscca: T("legge i file Prefetch."), pylnk: T("legge i collegamenti .lnk."),
   pyolecf: T("legge i documenti Office vecchi e i Jump List."), pyevtx: T("legge i registri eventi di Windows."), pyesedb: T("legge i database ESE di Windows."),
   ileapp: T("analizza le estrazioni di iPhone."), aleapp: T("analizza le estrazioni Android."), maplibre: T("disegna la mappa, senza rete."),
-  openai: T("è la libreria con cui RepertIA parla con il server LLM che scegli. Nonostante il nome, si collega solo a quel server."),
+  openai: T("è la libreria con cui JustInTime parla con il server LLM che scegli. Nonostante il nome, si collega solo a quel server."),
   soffice: T("facoltativo: crea le anteprime dei documenti Office.")});
 function strPerGruppo(list, voce){
   const G = STR_GRUPPI();
@@ -1143,7 +1143,7 @@ function strPerGruppo(list, voce){
 }
 function chipsAiuto(list){
   const S = STR_SCOPO();
-  return `<p><b>${T("Strumenti usati da RepertIA")}</b></p><p>${T("Programmi e librerie di terze parti usati per le analisi. ✓ indica che è stato trovato e, per le librerie, caricato; ! che manca, e le funzioni che ne dipendono non saranno disponibili.")}</p>` +
+  return `<p><b>${T("Strumenti usati da JustInTime")}</b></p><p>${T("Programmi e librerie di terze parti usati per le analisi. ✓ indica che è stato trovato e, per le librerie, caricato; ! che manca, e le funzioni che ne dipendono non saranno disponibili.")}</p>` +
     strPerGruppo(list, x => `<p><b>${esc(x.nome)}</b>: ${S[x.id] || ""}</p>`);
 }
 function chipsRender(list){
@@ -1201,7 +1201,7 @@ $("homeDiskBack").onclick = () => homeKind();
 $("kindDrone").onclick = () => { if (window.RM){ homeKind("phone"); RM.droneMode(true); RM.home(); } };
 $("kindLogica").onclick = () => { if (window.RM){ homeKind("phone"); RM.logicaMode(true); RM.home(); } };
 $("kindPhone").onclick = () => window.RM ? (homeKind("phone"), RM.droneMode(false), RM.home()) :
-  toast(T("La parte per gli smartphone non è inclusa in questa versione di RepertIA: usa il pacchetto «RepertIA Mobile» (vedi la pagina del progetto su GitHub)."), "bad");
+  toast(T("La parte per gli smartphone non è inclusa in questa versione di JustInTime: usa il pacchetto «RepertIA Mobile» (vedi la pagina del progetto su GitHub)."), "bad");
 $("btnAddHome").onclick = async () => {
   try{
     const c = await api("/api/choose_folder", {prompt: T("Scegli la cartella che contiene i casi")});
@@ -1226,7 +1226,7 @@ async function checkPath(p){
         `<div class="pvnote" style="margin:8px 0;border-radius:8px">⚠️ ${esc(i.avvertenza)}</div>` +
         (i.avvisi || []).map(a => `<div class="imginfo err" style="margin:6px 0">⚠️ ${esc(a)}</div>`).join("") +
         (i.leggibile ? `<span class="hint">${i.case_exists ? T("Esiste già un caso per questo dispositivo: verrà riaperto.") : T("Il caso verrà creato in ") + esc(i.case_root)}</span>`
-          : `<div class="imginfo err" style="margin-top:6px">${esc(i.permesso)}</div><button class="btn small" id="btnDispPerm" style="margin-top:8px">${i.sistema_operativo === "win" ? T("Riavvia RepertIA come amministratore") : T("Dai il permesso di sola lettura")}</button>`);
+          : `<div class="imginfo err" style="margin-top:6px">${esc(i.permesso)}</div><button class="btn small" id="btnDispPerm" style="margin-top:8px">${i.sistema_operativo === "win" ? T("Riavvia JustInTime come amministratore") : T("Dai il permesso di sola lettura")}</button>`);
       if ($("optImgHash")) $("optImgHash").checked = false;     // l'hash dell'intero dispositivo è facoltativo
       const bp = $("btnDispPerm");
       if (bp){
@@ -1269,7 +1269,7 @@ async function triageUsa(percorso, montato){      // montato: volume letto attra
   if (!i.leggibile){
     const win = i.sistema_operativo === "win";
     return openModal(T("Triage dei dischi"), testa + avvisi + `<div class="imginfo err">${esc(i.permesso)}</div>`,
-      win && !i.riavvio_possibile ? [] : [[win ? T("Riavvia RepertIA come amministratore") : T("Dai il permesso di sola lettura"), async () => {
+      win && !i.riavvio_possibile ? [] : [[win ? T("Riavvia JustInTime come amministratore") : T("Dai il permesso di sola lettura"), async () => {
         const r = await api("/api/dispositivo_permesso", {path: i.path}); toast(r.message, "good");
         if (!r.riavviato) await triageUsa(i.path);
       }]]);
@@ -1291,7 +1291,7 @@ function triageAttesa(testo, sotto){
 }
 const triageVivo = giro => giro === TRIAGE_GIRO && !$("modal").classList.contains("hidden");   // false se la finestra è stata chiusa intanto
 async function triageScegli(){
-  const giro = triageAttesa(T("Cerco i dischi collegati e quelli di questo computer…"), T("Può richiedere qualche secondo: RepertIA chiede al sistema l'elenco dei dischi, senza scrivere nulla."));
+  const giro = triageAttesa(T("Cerco i dischi collegati e quelli di questo computer…"), T("Può richiedere qualche secondo: JustInTime chiede al sistema l'elenco dei dischi, senza scrivere nulla."));
   try{
     const r = await api("/api/dispositivi", {});
     if (!triageVivo(giro)) return;
@@ -1578,15 +1578,15 @@ function preAsk(ask, root){
 }
 function preAskDialog(ask){
   const vols = ask.volumi || [], dv = vols.filter(v => v.decifrabile);
-  const list = vols.map(v => `<li><b>${esc(v.tipo)}</b>${v.nome ? " · «" + esc(v.nome) + "»" : ""}${v.byte ? " · " + fsize(v.byte) : ""}${v.decifrabile ? "" : T(" · non decifrabile da RepertIA")}</li>`).join("");
+  const list = vols.map(v => `<li><b>${esc(v.tipo)}</b>${v.nome ? " · «" + esc(v.nome) + "»" : ""}${v.byte ? " · " + fsize(v.byte) : ""}${v.decifrabile ? "" : T(" · non decifrabile da JustInTime")}</li>`).join("");
   const ok = (ask.leggibili || []).length ? TF("<p class=\"hint\">Volumi leggibili senza chiave: {0}.</p>", (ask.leggibili || []).map(x => "«" + esc(x) + "»").join(", ")) : T("<p class=\"hint\">Nessun altro volume è leggibile senza chiave: se prosegui senza sbloccare, il caso risulterà vuoto.</p>");
   const hintFor = v => !v ? "" : v.apfs
     ? T("Il volume APFS si legge direttamente con la chiave: nessuna copia, la copia forense non viene modificata. La credenziale resta solo in memoria. Sui Mac con chip T2 o Apple Silicon la password può non bastare.")
-    : TF("Per {0} RepertIA crea una <b>copia derivata decifrata</b> (la copia originale non viene modificata), ne calcola lo SHA-256 e <b>analizza quella copia come nuovo caso</b>; il report indica da quale copia deriva. Servono circa <b>{1}</b> liberi nella cartella dei casi (disponibili: {2}) e un po' di tempo di scrittura.{3}", esc(v.tipo), fsize(ask.richiesto), fsize(ask.libero), ask.richiesto && ask.libero && ask.libero < ask.richiesto + 1073741824 ? T(' <b style="color:var(--bad)">Spazio insufficiente.</b>') : "");
+    : TF("Per {0} JustInTime crea una <b>copia derivata decifrata</b> (la copia originale non viene modificata), ne calcola lo SHA-256 e <b>analizza quella copia come nuovo caso</b>; il report indica da quale copia deriva. Servono circa <b>{1}</b> liberi nella cartella dei casi (disponibili: {2}) e un po' di tempo di scrittura.{3}", esc(v.tipo), fsize(ask.richiesto), fsize(ask.libero), ask.richiesto && ask.libero && ask.libero < ask.richiesto + 1073741824 ? T(' <b style="color:var(--bad)">Spazio insufficiente.</b>') : "");
   const unlock = dv.length ? TF("<fieldset style=\"border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px\"><legend>Usa la chiave</legend>\n      {0}\n      <div style=\"display:flex;gap:14px;margin:6px 0\"><label><input type=\"radio\" name=\"paK\" value=\"password\" checked> Password</label><label><input type=\"radio\" name=\"paK\" value=\"recovery\"> Chiave di ripristino</label></div>\n      <input class=\"pathin\" id=\"paSec\" type=\"password\" autocomplete=\"off\" placeholder=\"Password o chiave di ripristino\" style=\"margin-top:0\">\n      <div class=\"hint\" style=\"margin-top:6px\" id=\"paHint\"></div></fieldset>", dv.length > 1 ? `<select id="paVol" class="pathin" style="margin-top:0">${dv.map(v => `<option value="${v.offset}">${esc(v.tipo)}${v.nome ? " · " + esc(v.nome) : ""} · ${fsize(v.byte)}</option>`).join("")}</select>` : `<input type="hidden" id="paVol" value="${dv[0].offset}">`) : "";
-  const nodec = vols.some(v => !v.decifrabile) ? T("<p class=\"hint\">I volumi non decifrabili da RepertIA restano esclusi dall'analisi.</p>") : "";
+  const nodec = vols.some(v => !v.decifrabile) ? T("<p class=\"hint\">I volumi non decifrabili da JustInTime restano esclusi dall'analisi.</p>") : "";
   openModal(T("🔒 Volume cifrato rilevato"),
-    TF("<p>Prima di analizzare la copia, RepertIA ha trovato <b>volumi cifrati</b>: il loro contenuto non è leggibile senza la chiave e <b>non verrebbe analizzato</b>.</p><ul>{0}</ul>{1}\n     {2}{3}{4}<div class=\"hint\" id=\"paMsg\" style=\"margin-top:6px\"></div>", list, ok, ask.errore ? `<div class="imginfo err">${esc(ask.errore)}</div>` : "", unlock, nodec),
+    TF("<p>Prima di analizzare la copia, JustInTime ha trovato <b>volumi cifrati</b>: il loro contenuto non è leggibile senza la chiave e <b>non verrebbe analizzato</b>.</p><ul>{0}</ul>{1}\n     {2}{3}{4}<div class=\"hint\" id=\"paMsg\" style=\"margin-top:6px\"></div>", list, ok, ask.errore ? `<div class="imginfo err">${esc(ask.errore)}</div>` : "", unlock, nodec),
     [...(dv.length ? [[T("🔓 Usa la chiave e continua"), async () => {
         const secret = $("paSec").value, v = dv.find(x => +x.offset === +$("paVol").value);
         if (!secret.trim()) return toast(T("Scrivi la password o la chiave di ripristino"), "bad");
@@ -1921,11 +1921,11 @@ function renderCase(s){
   const ver = c.verifiche.length ? c.verifiche[c.verifiche.length-1] : null;
   $("caseKv").innerHTML = TF("\n    <b>Copia</b><span class=\"mono\" title=\"{0}\">{1}</span>\n    <b>Tipo</b><span>{2}</span>\n    <b>SHA-256</b><span class=\"mono\" style=\"font-size:11px\" title=\"{3}\">{4}</span>\n    <b>Verifica</b><span>{5}</span>\n    <b>Acquisizione</b><span title=\"{6}\">{7}</span>\n    <b>Timeline</b><span>{8}</span>", esc(c.evidence), esc(base(c.evidence)), esc(c.disk_type_vis || "-"), c.sha256_ts ? T("calcolato il ") + esc(c.sha256_ts) + (c.sha256_differito ? T(" (dopo l'avvio dell'analisi)") : "") : "", hashes.length ? esc(hashes[0][1].slice(0,16)) + "…" + (hashes.length > 1 ? TF(" (+{0} segm.)", hashes.length - 1) : "") + (c.sha256_differito ? T(' <span class="hint">(calcolato dopo)</span>') : "") : T('<span style="color:var(--warn)">non calcolato (analisi speditiva)</span>'), !hashes.length ? "-" : ver ? (ver.ok ? T('<span style="color:var(--ok)">✓ integra</span>') : T('<span style="color:var(--bad)">✗ diversa</span>')) + " · " + when(ver.ts) : T("mai eseguita"), esc(c.hash_dati_testo || ""), !c.hash_dati ? T('<span class="hint">hash dei dati non calcolato</span>') : c.hash_dati.esito === "corrisponde" ? T('<span style="color:var(--ok)">✓ dati = hash di acquisizione</span>') : c.hash_dati.esito === "diverso" ? T('<span style="color:var(--bad)">✗ dati diversi dall\'acquisizione</span>') : c.hash_dati.esito === "nessun_hash_di_acquisizione" ? T('<span class="hint">nessun hash di acquisizione con cui confrontare</span>') : T('<span style="color:var(--warn)">non verificabile</span>'), c.timeline ? TF("{0} eventi file system", c.timeline.tsk_events) + (c.timeline.plaso_events ? `, ${c.timeline.plaso_events} plaso` : "") : "-");
   if (c.volume_montato)   // (3.0.7) triage di un volume montato: lo si dice sempre nel pannello del caso
-    $("caseKv").insertAdjacentHTML("beforeend", `<div class="pvnote" style="grid-column:1/-1;border-radius:8px;margin-top:6px">⚠️ <b>${T("Volume montato letto attraverso il sistema di un computer acceso")}</b>: ${esc(c.volume_montato.percorso || "")}${c.volume_montato.modello ? " · " + esc(c.volume_montato.modello) : ""}. ${!("protezione_accesso" in c.volume_montato) ? T("Solo i file presenti: niente file cancellati né spazio non allocato; la lettura può aggiornare la data di ultimo accesso dei file.") : c.volume_montato.sola_lettura === true ? T("Solo i file presenti: niente file cancellati né spazio non allocato; il volume è montato in sola lettura.") : c.volume_montato.protezione_accesso ? T("Solo i file presenti: niente file cancellati né spazio non allocato; RepertIA apre i file chiedendo al sistema di non aggiornarne la data di ultimo accesso, che viene annotata nel registro del caso; se dopo la lettura risulta cambiata (per esempio per un antivirus), viene annotato anche questo.") : T("Solo i file presenti: niente file cancellati né spazio non allocato; la lettura può aggiornare la data di ultimo accesso dei file, che viene annotata prima nel registro del caso.")}</div>`);
+    $("caseKv").insertAdjacentHTML("beforeend", `<div class="pvnote" style="grid-column:1/-1;border-radius:8px;margin-top:6px">⚠️ <b>${T("Volume montato letto attraverso il sistema di un computer acceso")}</b>: ${esc(c.volume_montato.percorso || "")}${c.volume_montato.modello ? " · " + esc(c.volume_montato.modello) : ""}. ${!("protezione_accesso" in c.volume_montato) ? T("Solo i file presenti: niente file cancellati né spazio non allocato; la lettura può aggiornare la data di ultimo accesso dei file.") : c.volume_montato.sola_lettura === true ? T("Solo i file presenti: niente file cancellati né spazio non allocato; il volume è montato in sola lettura.") : c.volume_montato.protezione_accesso ? T("Solo i file presenti: niente file cancellati né spazio non allocato; JustInTime apre i file chiedendo al sistema di non aggiornarne la data di ultimo accesso, che viene annotata nel registro del caso; se dopo la lettura risulta cambiata (per esempio per un antivirus), viene annotato anche questo.") : T("Solo i file presenti: niente file cancellati né spazio non allocato; la lettura può aggiornare la data di ultimo accesso dei file, che viene annotata prima nel registro del caso.")}</div>`);
   if (c.dispositivo)      // (3.0.7) lettura diretta di un dispositivo collegato: lo si dice sempre nel pannello del caso
     $("caseKv").insertAdjacentHTML("beforeend", `<div class="pvnote" style="grid-column:1/-1;border-radius:8px;margin-top:6px">⚠️ <b>${T("Lettura diretta di un dispositivo collegato")}</b>: ${esc([c.dispositivo.bus, c.dispositivo.modello].filter(Boolean).join(" · "))}${c.dispositivo.seriale ? ` · ${T("n. di serie")} ${esc(c.dispositivo.seriale)}` : ""} · ${gb(c.dispositivo.size)} · ${(p_ => (p_ && p_.sola_lettura != null ? p_.sola_lettura : c.dispositivo.sola_lettura) ? T("il sistema lo vede in sola lettura") : T("il sistema NON lo vede in sola lettura"))((c.dispositivo_stato || {}).protezione)}${((c.dispositivo_stato || {}).protezione || {}).fonte ? ` <span class="hint">(${esc(c.dispositivo_stato.protezione.fonte)})</span>` : ""}. ${T("Non è una copia forense: serve un write blocker, e i risultati non si possono ripetere se il dispositivo cambia o non è più disponibile.")}</div>` +
       ((c.dispositivo_stato || {}).avvisi || []).map(a => `<div class="imginfo err" style="grid-column:1/-1;margin-top:6px">⚠️ ${esc(a)}</div>`).join("") +
-      (c.dispositivo_stato && !c.dispositivo_stato.leggibile ? `<div class="imginfo err" style="grid-column:1/-1;margin-top:6px">${esc(c.dispositivo_stato.messaggio)}${c.dispositivo_stato.pulsante ? `<br><button class="btn small" id="btnCasoDispPerm" style="margin-top:8px">${c.dispositivo_stato.sistema_operativo === "win" ? T("Riavvia RepertIA come amministratore") : T("Dai il permesso di sola lettura")}</button>` : ""}</div>` : ""));
+      (c.dispositivo_stato && !c.dispositivo_stato.leggibile ? `<div class="imginfo err" style="grid-column:1/-1;margin-top:6px">${esc(c.dispositivo_stato.messaggio)}${c.dispositivo_stato.pulsante ? `<br><button class="btn small" id="btnCasoDispPerm" style="margin-top:8px">${c.dispositivo_stato.sistema_operativo === "win" ? T("Riavvia JustInTime come amministratore") : T("Dai il permesso di sola lettura")}</button>` : ""}</div>` : ""));
   if ($("btnCasoDispPerm")) $("btnCasoDispPerm").onclick = async () => { try{ const r = await api("/api/dispositivo_permesso", {path: c.evidence}); toast(r.message, "good"); if (!r.riavviato){ const s1 = await api("/api/case"); if (s1 && s1.case) openCase(s1.case.root, null); } }catch(e){ toast(e.message, "bad"); } };
   renderAddons(c);
   if (window.RM) RM.caseRendered(c);          // casi smartphone (2.20)
@@ -1938,7 +1938,7 @@ function renderCase(s){
     `<div>${p.readable ? "●" : "○"} <b>${esc(p.fs || T("non leggibile"))}</b> · ${p.apfs ? T("volume «") + esc(p.apfs.name) + "»" + (p.apfs.encrypted ? " 🔒" : "") : "offset " + p.offset}` +
     (p.files !== undefined ? TF(" · {0} file ({1} cancellati)", p.files, p.deleted) : "") + (p.os ? ` · ${esc(p.os)}` : "") + "</div>" + osBox(p.os_info)).join("") +
     (c.evidence_ok ? "" : `<div class="note">⚠ ${T("La copia forense non è raggiungibile: collega il disco che la contiene.")} <button class="btn small" id="noteCopyLink">${T("Collega copia forense")}</button></div>`) +
-    (c.derivata ? TF("<div class=\"hint\" style=\"margin-top:6px\">Copia derivata da RepertIA: volume {0} decifrato da <span class=\"mono\">{1}</span></div>", esc(c.derivata.volume), esc(base(c.derivata.derivata_da || ""))) : "") +
+    (c.derivata ? TF("<div class=\"hint\" style=\"margin-top:6px\">Copia derivata da JustInTime: volume {0} decifrato da <span class=\"mono\">{1}</span></div>", esc(c.derivata.volume), esc(base(c.derivata.derivata_da || ""))) : "") +
     ((c.volumi_cifrati || []).length ? `<div class="volbox">🔒 <b>${T("Volumi cifrati")}</b>${c.volumi_cifrati.some(v => !v.apfs) ? T("<div class=\"note\" style=\"margin:6px 0\">⚠ <b>Attenzione:</b> un volume cifrato <b>non viene analizzato</b> finché non è decifrato (nessun file elencato per esso). Gli eventuali file mostrati per un volume cifrato in casi preparati con versioni precedenti <b>non sono il suo contenuto reale</b>. Per analizzarlo usa «Decifra…».</div>") : ""}${c.volumi_cifrati.map(v => `<div class="vol" data-vol="${v.offset}" title="${T("Clic: mostra il volume nell'albero del file system")}">${esc(v.tipo)} · offset ${v.offset} · ${fsize(v.byte)}${v.decifrabile ? "" : T(' <span class="hint">(decifratura non disponibile)</span>')} <span class="hint">→ albero</span></div>`).join("")}
       ${c.volumi_cifrati.some(v => v.decifrabile) ? T("<button class=\"btn small\" id=\"btnDecrypt\">🔓 Decifra…</button>") : ""}
       ${(c.decifrate || []).map(d => TF("<div class=\"hint\" style=\"margin-top:4px\">Copia decifrata: <span class=\"mono\">{0}</span> <button class=\"lnk2\" data-newcase=\"{1}\">Analizza in un nuovo caso</button></div>", esc(base(d.file)), esc(d.file))).join("")}</div>` : "");
@@ -1959,14 +1959,14 @@ function renderCase(s){
   // (3.0.4) elenco dei modelli del server: si sceglie qui e «Ricollega» lo fa caricare a Ollama o LM Studio
   if (L && (L.elenco || []).length){
     const fisso = !["lmstudio", "ollama"].includes(L.tipo), scelto = L.elenco.some(m => m.id === LC.modello) ? LC.modello : "";
-    $("btnLlmGo").insertAdjacentHTML("beforebegin", `<div class="srow" style="margin-top:10px;align-items:center;gap:8px"><label for="llmModel">${T("Modello")}</label><select id="llmModel" style="flex:1;min-width:0" ${fisso ? "disabled" : ""}>${fisso ? "" : `<option value="">${esc(T("quello caricato nel server"))}</option>`}${L.elenco.map(m => `<option value="${esc(m.id)}" ${m.id === (fisso ? L.model : scelto) ? "selected" : ""}>${esc(m.id.split(/[\\/]/).pop())}${m.caricato && !fisso ? " · " + esc(T("caricato")) : ""}</option>`).join("")}</select></div>${fisso ? "" : `<div class="srow" style="margin-top:6px;align-items:center;gap:8px"><label for="llmCtx" style="flex:1">${T("Contesto da caricare")}</label><input id="llmCtx" type="number" min="2048" max="1048576" step="1024" style="width:104px" value="${+LC.contesto || 32768}" title="${esc(T("Scrivi il numero di token o scegli un valore dall'elenco accanto"))}"><span class="hint">token</span><select id="llmCtxPre" style="width:118px" title="${esc(T("Valori consigliati"))}"><option value="">${esc(T("valori…"))}</option>${[8192, 16384, 32768, 65536, 131072].map(n => `<option value="${n}">${nf(n)}</option>`).join("")}</select></div>`}<div class="hint" style="margin-top:4px">${fisso ? T("Questo server usa solo il modello con cui è stato avviato: per cambiarlo va riavviato con un altro modello.") : T("Scegli un modello e premi Ricollega: RepertIA chiede al programma di caricarlo, senza aprirlo a mano. Il caricamento può richiedere qualche minuto e molta memoria; i modelli non installati non vengono scaricati.") + " " + T("Più contesto vuol dire analisi più lunghe senza perdere il filo, ma più memoria: se il computer rallenta scegli un valore più basso (RepertIA ne consiglia almeno 16.384). Se il modello ne consente meno, si usa il suo massimo.") + " " + T("Il numero di token si può scegliere dall'elenco o scrivere a mano.")}</div>`);
+    $("btnLlmGo").insertAdjacentHTML("beforebegin", `<div class="srow" style="margin-top:10px;align-items:center;gap:8px"><label for="llmModel">${T("Modello")}</label><select id="llmModel" style="flex:1;min-width:0" ${fisso ? "disabled" : ""}>${fisso ? "" : `<option value="">${esc(T("quello caricato nel server"))}</option>`}${L.elenco.map(m => `<option value="${esc(m.id)}" ${m.id === (fisso ? L.model : scelto) ? "selected" : ""}>${esc(m.id.split(/[\\/]/).pop())}${m.caricato && !fisso ? " · " + esc(T("caricato")) : ""}</option>`).join("")}</select></div>${fisso ? "" : `<div class="srow" style="margin-top:6px;align-items:center;gap:8px"><label for="llmCtx" style="flex:1">${T("Contesto da caricare")}</label><input id="llmCtx" type="number" min="2048" max="1048576" step="1024" style="width:104px" value="${+LC.contesto || 32768}" title="${esc(T("Scrivi il numero di token o scegli un valore dall'elenco accanto"))}"><span class="hint">token</span><select id="llmCtxPre" style="width:118px" title="${esc(T("Valori consigliati"))}"><option value="">${esc(T("valori…"))}</option>${[8192, 16384, 32768, 65536, 131072].map(n => `<option value="${n}">${nf(n)}</option>`).join("")}</select></div>`}<div class="hint" style="margin-top:4px">${fisso ? T("Questo server usa solo il modello con cui è stato avviato: per cambiarlo va riavviato con un altro modello.") : T("Scegli un modello e premi Ricollega: JustInTime chiede al programma di caricarlo, senza aprirlo a mano. Il caricamento può richiedere qualche minuto e molta memoria; i modelli non installati non vengono scaricati.") + " " + T("Più contesto vuol dire analisi più lunghe senza perdere il filo, ma più memoria: se il computer rallenta scegli un valore più basso (JustInTime ne consiglia almeno 16.384). Se il modello ne consente meno, si usa il suo massimo.") + " " + T("Il numero di token si può scegliere dall'elenco o scrivere a mano.")}</div>`);
   }
   // l'elenco dei valori è un menu a parte: quello nativo del campo compariva in un punto qualunque e mostrava un valore solo
   if ($("llmCtxPre")) $("llmCtxPre").onchange = () => { if ($("llmCtxPre").value){ $("llmCtx").value = $("llmCtxPre").value; $("llmCtxPre").value = ""; } };
   // (3.0.4) nessun server acceso: avvio di Ollama o LM Studio da qui, se sono installati
   if (!L && !remote && (LC.programmi || []).length){
     const nomi = {ollama: "Ollama", lmstudio: "LM Studio"};
-    $("llmBox").insertAdjacentHTML("beforeend", `<div class="srow" style="margin-top:8px;gap:6px;flex-wrap:wrap">${LC.programmi.map(p => `<button class="btn small" data-avvia="${esc(p)}">${esc(TF("Avvia {0}", nomi[p] || p))}</button>`).join("")}</div><div class="hint" style="margin-top:4px">${T("Avvia il server del programma su questo computer e si collega. Il programma resta acceso anche dopo la chiusura di RepertIA; l'avvio resta nel registro del caso.")}</div>`);
+    $("llmBox").insertAdjacentHTML("beforeend", `<div class="srow" style="margin-top:8px;gap:6px;flex-wrap:wrap">${LC.programmi.map(p => `<button class="btn small" data-avvia="${esc(p)}">${esc(TF("Avvia {0}", nomi[p] || p))}</button>`).join("")}</div><div class="hint" style="margin-top:4px">${T("Avvia il server del programma su questo computer e si collega. Il programma resta acceso anche dopo la chiusura di JustInTime; l'avvio resta nel registro del caso.")}</div>`);
     $("llmBox").querySelectorAll("[data-avvia]").forEach(bt => bt.onclick = async () => {
       bt.disabled = true; bt.textContent = T("Avvio…");
       try{ const s2 = await api("/api/llm_avvia", {programma: bt.dataset.avvia}); renderCase(s2); toast(s2.llm ? TF("Server LLM collegato: {0}", s2.llm.url) : T("Server LLM non raggiungibile"), s2.llm ? "good" : "bad"); }
@@ -2200,7 +2200,7 @@ const ADDON_ASK = {
   artefatti: T("Ricava dal registro di Windows, dal prefetch, da Amcache, dai collegamenti, dalle jump list e dal cestino: sistema, account, dispositivi USB, programmi, file recenti, reti; dalla 2.18 anche cartelle aperte (ShellBags), ShimCache, BAM, SRUM, Cronologia attività, journal NTFS, registri eventi e miniature, per ogni installazione di Windows (anche Windows.old); dai Mac: account, reti, download in quarantena, avvio automatico, permessi TCC, iMessage, documenti recenti, uso delle app, Bluetooth e volumi, Time Machine; più la cronologia dei browser. Avviare?"),
   vss: T("Cerca le copie shadow di Windows (punti di ripristino) nelle partizioni NTFS e gli snapshot dei volumi APFS dei Mac, e recupera i file cancellati o in versione precedente. Avviare?"),
   ocr: T("Tesseract legge il testo di immagini, scansioni e PDF senza testo: può richiedere molto tempo se le immagini sono tante. Avviare?"),
-  mosaico: T("Prepara per ogni video (file della copia, file estratti, carving) un'immagine con 16 fotogrammi presi a intervalli regolari, con l'istante sotto ciascuno: si vede dall'anteprima del video con «Mosaico», senza riprodurlo. È un'elaborazione di RepertIA conservata nel caso; con molti video o video grandi può richiedere tempo. Senza questa analisi il mosaico si prepara al momento, un video alla volta. Avviare?"),
+  mosaico: T("Prepara per ogni video (file della copia, file estratti, carving) un'immagine con 16 fotogrammi presi a intervalli regolari, con l'istante sotto ciascuno: si vede dall'anteprima del video con «Mosaico», senza riprodurlo. È un'elaborazione di JustInTime conservata nel caso; con molti video o video grandi può richiedere tempo. Senza questa analisi il mosaico si prepara al momento, un video alla volta. Avviare?"),
   orfani: T("Cerca i file cancellati di cui non resta la cartella ($OrphanFiles) nelle partizioni FAT ed exFAT: Sleuth Kit legge tutto il volume, quindi su un dispositivo grande o lento può richiedere parecchi minuti. I file trovati si aggiungono all'elenco e alla timeline. Avviare?"),
   phash: T("Calcola l'hash percettivo di ogni immagine (file della copia, file estratti, miniature, carving): serve a trovare immagini uguali anche se ridimensionate o ricompresse e a confrontarle con cartelle di immagini di riferimento (Liste di hash). Può richiedere tempo se le immagini sono tante. Avviare?"),
 };
@@ -2260,7 +2260,7 @@ async function trascrDialog(uno){
   if (!st.modelli.some(m => m.id === TR_PICK)) TR_PICK = null;
   TR_PICK = TR_PICK || (inst.find(m => m.consigliato) || inst[0] || st.modelli.find(m => m.consigliato)).id;
   const mb = n => nf(Math.round(n / 1e6)) + " MB";
-  const html = (!st.motore || !st.ffmpeg ? `<p class="note">${T("Motore di trascrizione o ffmpeg non trovati in questa installazione: reinstalla RepertIA.")}</p>` : "") +
+  const html = (!st.motore || !st.ffmpeg ? `<p class="note">${T("Motore di trascrizione o ffmpeg non trovati in questa installazione: reinstalla JustInTime.")}</p>` : "") +
     `<p style="margin-top:0">${T("Trascrive il parlato degli audio con Whisper, su questo computer: gli audio non vengono inviati a nessuno e non si usa l'LLM. Il testo entra nella ricerca nel testo e nell'anteprima di ogni audio.")}</p>` +
     `<p style="margin:10px 0 4px"><b>${T("Modello")}</b></p><div class="trmods">` + st.modelli.map(m => `<label class="trmod"><input type="radio" name="trM" value="${m.id}" ${m.id === TR_PICK ? "checked" : ""}>
       <span><b>${esc(m.nome)}</b> · ${mb(m.size)}${m.consigliato ? ` · <span style="color:var(--ok)">${T("consigliato")}</span>` : ""} <span class="hint">— ${esc(m.nota)}</span>
@@ -2353,8 +2353,8 @@ function trascrDichWire(m){
       $("trAtt").innerHTML = TF("SHA-256 atteso, letto ora da Hugging Face: {0} ({1} byte) — ricontrollato dopo il download; un file diverso viene eliminato.", `<code>${esc(d.sha256)}</code>`, nf(d.size));
       if (d.url && d.url !== m.url) $("trProv").innerHTML = TF("Provenienza: {0} (repository ufficiale di whisper.cpp, ultima versione: quella fissata non c'è più). Licenza MIT. Il modello resta su questo computer e vale per tutti i casi.", `<code>${esc(d.url)}</code>`);
       $("trDich").innerHTML = d.uguale
-        ? `✅ ${T("Uguale all'impronta dell'elenco di RepertIA.")}`
-        : `⚠ ${TF("Diversa dall'impronta dell'elenco di RepertIA ({0}): il file scaricato sarà confrontato con quella letta online e la differenza resterà nel registro.", `<code>${esc(m.sha256)}</code>`)}`;
+        ? `✅ ${T("Uguale all'impronta dell'elenco di JustInTime.")}`
+        : `⚠ ${TF("Diversa dall'impronta dell'elenco di JustInTime ({0}): il file scaricato sarà confrontato con quella letta online e la differenza resterà nel registro.", `<code>${esc(m.sha256)}</code>`)}`;
     }catch(e){ $("trDich").textContent = e.message; }
   };
   b.onclick();
@@ -2368,7 +2368,7 @@ async function trascrConsenso(mid){
   let st; try{ st = await api("/api/trascr/stato"); }catch(e){ toast(e.message, "bad"); return false; }
   const m = st.modelli.find(x => x.id === mid);
   if (!m) return false;
-  if (!st.motore || !st.ffmpeg){ toast(T("Motore di trascrizione o ffmpeg non trovati in questa installazione: reinstalla RepertIA."), "bad"); return false; }
+  if (!st.motore || !st.ffmpeg){ toast(T("Motore di trascrizione o ffmpeg non trovati in questa installazione: reinstalla JustInTime."), "bad"); return false; }
   if (m.installato) return true;
   return new Promise(res => {
     openModal(T("Modello per la trascrizione degli audio"), `<p style="margin-top:0">${T("Hai scelto di trascrivere gli audio. Il modello di riconoscimento vocale non è ancora su questo computer: senza il tuo consenso non viene scaricato, e annullando il caso si prepara senza trascrizione.")}</p><div id="trCons">${trascrConsHtml(m)}</div>
@@ -2380,14 +2380,14 @@ async function trascrConsenso(mid){
     $("trFile").onclick = () => trascrImporta(m, done, m.id); trascrDichWire(m);
   });
 }
-/* (3.0) dettatura del prompt: il browser registra, RepertIA trascrive in locale con whisper.cpp; il testo si controlla e si invia a mano */
+/* (3.0) dettatura del prompt: il browser registra, JustInTime trascrive in locale con whisper.cpp; il testo si controlla e si invia a mano */
 const MIC_MAX_S = 120;
 let MIC = null;
 function micBtn(txt, cls, dis){ const b = $("btnMic"); b.textContent = txt; b.classList.toggle("danger", cls === "rec"); b.disabled = !!dis; }
 function micInformativa(){
   return new Promise(res => {
     openModal(T("🎤 Dettatura con il microfono"), `<p style="margin-top:0"><b>${T("La tua voce resta su questo computer.")}</b></p><ul style="padding-left:18px;margin:8px 0">
-      <li>${T("Il browser registra soltanto l'audio e lo passa a RepertIA su questo computer (127.0.0.1): non viene usato il riconoscimento vocale del browser né alcun servizio esterno, e nulla va in rete.")}</li>
+      <li>${T("Il browser registra soltanto l'audio e lo passa a JustInTime su questo computer (127.0.0.1): non viene usato il riconoscimento vocale del browser né alcun servizio esterno, e nulla va in rete.")}</li>
       <li>${T("La trascrizione la fa whisper.cpp in locale. La registrazione viene cancellata subito e non entra nel caso.")}</li>
       <li>${T("Il browser ti chiederà il permesso di usare il microfono: è una sua richiesta standard, che puoi revocare dalle sue impostazioni.")}</li>
       <li>${T("Il testo compare nella casella e non parte da solo: controllalo prima di inviarlo, soprattutto nomi e numeri.")}</li></ul>`,
@@ -2396,7 +2396,7 @@ function micInformativa(){
 }
 async function micAvvia(){
   let st; try{ st = await api("/api/trascr/stato"); }catch(e){ return toast(e.message, "bad"); }
-  if (!st.motore || !st.ffmpeg) return toast(T("Motore di trascrizione o ffmpeg non trovati in questa installazione: reinstalla RepertIA."), "bad");
+  if (!st.motore || !st.ffmpeg) return toast(T("Motore di trascrizione o ffmpeg non trovati in questa installazione: reinstalla JustInTime."), "bad");
   if (!st.modelli.some(m => m.installato)){
     return openModal(T("🎤 Dettatura con il microfono"), `<p style="margin-top:0">${T("Per dettare serve un modello di trascrizione su questo computer. Si installa una volta sola, con il tuo consenso, ed è lo stesso usato per gli audio dei casi.")}</p>
       <div class="lcbad">${T("Lo scaricamento avviene solo a caso chiuso, dalla pagina iniziale, per non andare online con i dati di un caso aperto. Poi il caso si può riaprire.")}</div>`,
@@ -2667,7 +2667,7 @@ async function reportTesto(){
 }
 $("btnPortable").onclick = async () => {
   const c = caseInfo || {}, tl = c.timeline || {};
-  openModal(T("Report portatile"), TF("<p>Crea una cartella con <code>index.html</code> da consegnare a chi non ha la copia forense: si apre con un doppio clic in qualsiasi browser, offline, senza RepertIA e senza IA. Contiene sempre il catalogo completo del supporto (file anche cancellati, date, hash, metadati, testi, timeline, reperti).</p>\n    <p style=\"margin:10px 0 4px\"><b>Contenuto dei file</b></p>\n    <div style=\"display:flex;flex-direction:column;gap:6px\">\n      <label><input type=\"radio\" name=\"ppMode\" value=\"scelti\" checked> Solo i file dei reperti e delle selezioni esportate <span class=\"hint\" id=\"ppEstS\">(leggero)</span></label>\n      <label><input type=\"radio\" name=\"ppMode\" value=\"piccoli\"> Anche tutti i documenti e le immagini fino a <input type=\"number\" id=\"ppMb\" value=\"5\" min=\"1\" max=\"2000\" style=\"width:70px\"> MB <span class=\"hint\" id=\"ppEstP\"></span></label>\n      <label><input type=\"radio\" name=\"ppMode\" value=\"tutti\"> <b>Tutti i file del supporto</b>: chi riceve il report consulta tutto come se avesse la copia forense <span class=\"hint\" id=\"ppEstT\"></span></label>\n      <label style=\"margin-left:24px\"><input type=\"checkbox\" id=\"ppDel\" checked> compresi i file cancellati (contenuto recuperabile dal file system)</label>\n      <div class=\"hint\" id=\"ppSpace\" style=\"margin-left:24px\"></div>\n    </div>\n    <p style=\"margin:12px 0 4px\"><b>Altro</b></p>\n    <div style=\"display:flex;flex-direction:column;gap:6px;margin-bottom:10px\">\n      <label><input type=\"checkbox\" id=\"ppTxt\" checked> Testi estratti dei documenti (per la ricerca nel testo)</label>\n      {0}\n      {1}\n      <label><input type=\"checkbox\" id=\"ppZip\"> Crea anche un file .zip</label>\n    </div>\n    <div class=\"hint\" id=\"ppProg\"></div>", tl.plaso_events ? TF("<label><input type=\"checkbox\" id=\"ppPlaso\" checked> Eventi plaso nella timeline ({0})</label>", nf(tl.plaso_events)) : "", (c.carving || {}).bulk_extractor ? T("<label><input type=\"checkbox\" id=\"ppTrc\" checked> Evidenze di interesse (bulk_extractor)</label>") : ""), [[T("Crea il report"), startPortable]]);
+  openModal(T("Report portatile"), TF("<p>Crea una cartella con <code>index.html</code> da consegnare a chi non ha la copia forense: si apre con un doppio clic in qualsiasi browser, offline, senza JustInTime e senza IA. Contiene sempre il catalogo completo del supporto (file anche cancellati, date, hash, metadati, testi, timeline, reperti).</p>\n    <p style=\"margin:10px 0 4px\"><b>Contenuto dei file</b></p>\n    <div style=\"display:flex;flex-direction:column;gap:6px\">\n      <label><input type=\"radio\" name=\"ppMode\" value=\"scelti\" checked> Solo i file dei reperti e delle selezioni esportate <span class=\"hint\" id=\"ppEstS\">(leggero)</span></label>\n      <label><input type=\"radio\" name=\"ppMode\" value=\"piccoli\"> Anche tutti i documenti e le immagini fino a <input type=\"number\" id=\"ppMb\" value=\"5\" min=\"1\" max=\"2000\" style=\"width:70px\"> MB <span class=\"hint\" id=\"ppEstP\"></span></label>\n      <label><input type=\"radio\" name=\"ppMode\" value=\"tutti\"> <b>Tutti i file del supporto</b>: chi riceve il report consulta tutto come se avesse la copia forense <span class=\"hint\" id=\"ppEstT\"></span></label>\n      <label style=\"margin-left:24px\"><input type=\"checkbox\" id=\"ppDel\" checked> compresi i file cancellati (contenuto recuperabile dal file system)</label>\n      <div class=\"hint\" id=\"ppSpace\" style=\"margin-left:24px\"></div>\n    </div>\n    <p style=\"margin:12px 0 4px\"><b>Altro</b></p>\n    <div style=\"display:flex;flex-direction:column;gap:6px;margin-bottom:10px\">\n      <label><input type=\"checkbox\" id=\"ppTxt\" checked> Testi estratti dei documenti (per la ricerca nel testo)</label>\n      {0}\n      {1}\n      <label><input type=\"checkbox\" id=\"ppZip\"> Crea anche un file .zip</label>\n    </div>\n    <div class=\"hint\" id=\"ppProg\"></div>", tl.plaso_events ? TF("<label><input type=\"checkbox\" id=\"ppPlaso\" checked> Eventi plaso nella timeline ({0})</label>", nf(tl.plaso_events)) : "", (c.carving || {}).bulk_extractor ? T("<label><input type=\"checkbox\" id=\"ppTrc\" checked> Evidenze di interesse (bulk_extractor)</label>") : ""), [[T("Crea il report"), startPortable]]);
   const nSeg = ((c.leapp || {}).valori_segreti) || 0;       // (2.20) valori segreti del portachiavi: esclusi salvo scelta
   if (nSeg && $("ppZip")) $("ppZip").closest("label").insertAdjacentHTML("beforebegin",
     `<label><input type="checkbox" id="ppSeg"> 🔒 ${TF("Includi i valori segreti del portachiavi (password, chiavi, token: {0}); la scelta va nel registro del caso", nf(nSeg))}</label>`);
@@ -3466,7 +3466,7 @@ async function mappeDialog(){
   const nomi = z => LG.lingua === "en" ? z.en : z.it;
   const zone = [{id: "mondo", it: "Mondo", en: "World"}, ...el.zone.slice().sort((a, b) => nomi(a).localeCompare(nomi(b), LOC))];
   const gb = n => n >= 1e9 ? (n / 1e9).toLocaleString(LOC, {maximumFractionDigits: 1}) + " GB" : Math.max(1, Math.round(n / 1e6)).toLocaleString(LOC) + " MB";
-  openModal(T("Scarica mappe"), `<div class="lcok" style="margin-bottom:8px">${T("Nessun caso è aperto: da qui RepertIA va in rete solo per questa mappa e solo quando lo chiedi.")}</div>
+  openModal(T("Scarica mappe"), `<div class="lcok" style="margin-bottom:8px">${T("Nessun caso è aperto: da qui JustInTime va in rete solo per questa mappa e solo quando lo chiedi.")}</div>
     <label class="flab">${T("Zona")}</label><input class="pathin infoin" id="dlQ" placeholder="${esc(T("Filtra per nome…"))}" style="margin:4px 0"><select id="dlZ" class="pathin" size="6" style="margin-bottom:6px"></select>
     <label class="flab">${T("Dettaglio")}</label><select id="dlL" class="pathin" style="margin:4px 0 8px"><option value="z10">${T("Ridotto: regioni e strade principali")}</option><option value="z12" selected>${T("Città e strade")}</option><option value="z15">${T("Massimo, con i nomi delle vie: può pesare diversi GB")}</option></select>
     <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn small" id="dlPeso">${T("Calcola il peso")}</button><button class="btn small" id="dlVia">${T("Scarica")}</button><button class="btn small hidden" id="dlStop">${T("Annulla")}</button>${riapriHtml()}</div>
@@ -3525,8 +3525,8 @@ async function modelliDialog(){
   const mb = n => nf(Math.round(n / 1e6)) + " MB";
   if (!st.modelli.some(m => m.id === TR_PICK)) TR_PICK = null;
   TR_PICK = TR_PICK || (st.modelli.find(m => m.installato && m.consigliato) || st.modelli.find(m => m.installato) || st.modelli.find(m => m.consigliato) || st.modelli[0]).id;
-  openModal(T("Modelli di trascrizione"), (!st.motore || !st.ffmpeg ? `<p class="note">${T("Motore di trascrizione o ffmpeg non trovati in questa installazione: reinstalla RepertIA.")}</p>` : "") +
-    `<div class="lcok" style="margin-bottom:8px">${T("Nessun caso è aperto: da qui RepertIA va in rete solo per il modello scelto e solo se lo accetti.")}</div>
+  openModal(T("Modelli di trascrizione"), (!st.motore || !st.ffmpeg ? `<p class="note">${T("Motore di trascrizione o ffmpeg non trovati in questa installazione: reinstalla JustInTime.")}</p>` : "") +
+    `<div class="lcok" style="margin-bottom:8px">${T("Nessun caso è aperto: da qui JustInTime va in rete solo per il modello scelto e solo se lo accetti.")}</div>
     <p style="margin-top:0">${T("Trascrive il parlato degli audio con Whisper, su questo computer: gli audio non vengono inviati a nessuno e non si usa l'LLM. Il testo entra nella ricerca nel testo e nell'anteprima di ogni audio.")}</p>
     <p style="margin:10px 0 4px"><b>${T("Modello")}</b></p><div class="trmods">` + st.modelli.map(m => `<label class="trmod"><input type="radio" name="trM" value="${m.id}" ${m.id === TR_PICK ? "checked" : ""}>
       <span><b>${esc(m.nome)}</b> · ${mb(m.size)}${m.consigliato ? ` · <span style="color:var(--ok)">${T("consigliato")}</span>` : ""} <span class="hint">— ${esc(m.nota)}</span>
@@ -3558,8 +3558,8 @@ async function simboliDialog(dump, dopo, fatto){
   const ult = (st.scarichi || []).slice(-3).reverse().map(x => `<div class="hint">${esc(when(x.ts))} · Windows ${esc(x.windows || "?")} · ${nf((x.scaricati || []).length)} ${T("file")} · ${mb(x.byte || 0)} · ${TF("servizi letti: {0}", nf(x.servizi_letti || 0))}</div>`).join("");
   const finito = fatto ? `<div class="lcok" style="margin-bottom:10px"><b>✓ ${fatto.nuovi ? TF("Simboli scaricati: {0} file, {1}.", nf(fatto.nuovi), mb(fatto.byte || 0)) : T("I simboli per questo dump erano già nella cartella locale: non c'era nulla da scaricare.")}</b> ${TF("Servizi letti con i simboli: {0}.", nf(fatto.servizi || 0))} ${dopo ? T("Puoi chiudere questa finestra: l'analisi parte subito.") : T("Puoi chiudere questa finestra e proseguire.")}<div style="margin-top:8px"><button class="btn primary" id="smFine">${dopo ? T("Chiudi e avvia l'analisi") : T("Chiudi e prosegui")}</button></div></div>` : "";
   openModal(T("Simboli di Windows per la RAM"), finito + (st.disponibile ? "" : `<p class="note">${esc(st.motivo || "")}</p>`) +
-    `<div class="lcok" style="margin-bottom:8px">${T("Nessun caso è aperto: da qui RepertIA va in rete solo per i simboli del dump indicato e solo se lo accetti.")}</div>
-    <p style="margin-top:0">${T("Alcuni dati della memoria (lo stato di esecuzione dei servizi) si leggono solo con i simboli di debug della versione di Windows del dump, che Microsoft pubblica sul suo server. RepertIA li scarica una volta in una cartella di questo computer; poi l'analisi dei casi li usa da lì, senza rete.")}</p>
+    `<div class="lcok" style="margin-bottom:8px">${T("Nessun caso è aperto: da qui JustInTime va in rete solo per i simboli del dump indicato e solo se lo accetti.")}</div>
+    <p style="margin-top:0">${T("Alcuni dati della memoria (lo stato di esecuzione dei servizi) si leggono solo con i simboli di debug della versione di Windows del dump, che Microsoft pubblica sul suo server. JustInTime li scarica una volta in una cartella di questo computer; poi l'analisi dei casi li usa da lì, senza rete.")}</p>
     <ul class="hint"><li>${T("A Microsoft arrivano il nome e l'identificativo dei file di simboli richiesti: dicono quale versione di Windows è, non il contenuto del dump.")}</li>
     <li>${T("Per chiedere i simboli il dump viene aperto in sola lettura mentre la rete è in uso: se il caso non lo consente, non scaricarli.")}</li>
     <li>${T("I simboli valgono per quella versione di Windows: un dump di un'altra versione richiede un altro scarico.")}</li></ul>
@@ -3607,10 +3607,10 @@ $("homeGuida").onclick = apriGuida;
 
 /* ---------- (3.0.1) avviso di nuove versioni: si legge solo l'ultima release su GitHub, niente si scarica né si installa ---------- */
 const AGG_MODI = () => [["mano", T("Solo quando lo chiedo")], ["avvio", T("All'avvio, al massimo una volta al giorno")], ["mai", T("Mai (nessun accesso a GitHub)")]];
-const aggSpiega = () => T("Il controllo legge soltanto, da GitHub (api.github.com), qual è l'ultima versione pubblicata di RepertIA. Non manda dati dei casi: GitHub vede l'indirizzo IP del computer e la versione del programma. Non scarica né installa nulla e con un caso aperto non si fa.");
+const aggSpiega = () => T("Il controllo legge soltanto, da GitHub (api.github.com), qual è l'ultima versione pubblicata di JustInTime. Non manda dati dei casi: GitHub vede l'indirizzo IP del computer e la versione del programma. Non scarica né installa nulla e con un caso aperto non si fa.");
 const aggLink = u => `<a class="btn small primary" style="text-decoration:none" href="${esc(u)}" target="_blank" rel="noopener noreferrer">↗ ${T("Apri la pagina della release")}</a>`;
 function aggNuova(u){
-  return `<p style="margin:0 0 6px"><b${u.sicurezza ? ' style="color:var(--bad)"' : ""}>${u.sicurezza ? "⚠ " : "🔔 "}${TF("È disponibile RepertIA {0}", esc(u.versione))}</b>${u.data ? " " + TF("del {0}", esc(u.data)) : ""} · ${TF("installata: {0}", esc(u.attuale))}</p>`
+  return `<p style="margin:0 0 6px"><b${u.sicurezza ? ' style="color:var(--bad)"' : ""}>${u.sicurezza ? "⚠ " : "🔔 "}${TF("È disponibile JustInTime {0}", esc(u.versione))}</b>${u.data ? " " + TF("del {0}", esc(u.data)) : ""} · ${TF("installata: {0}", esc(u.attuale))}</p>`
     + (u.sicurezza ? `<p style="color:var(--bad);margin:0 0 6px">${T("Le note indicano correzioni di sicurezza: è consigliato aggiornare.")}</p>` : "")
     + (u.note ? `<div style="white-space:pre-wrap;max-height:160px;overflow:auto;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px">${esc(u.note)}</div>` : "")
     + (u.pacchetto ? `<p class="hint" style="margin:0 0 8px">${TF("Pacchetto per questo computer: {0}", `<code>${esc(u.pacchetto)}</code>`)}${u.sha256 ? "<br>" + TF("SHA-256 da controllare dopo lo scaricamento: {0}", `<code style="overflow-wrap:anywhere">${esc(u.sha256)}</code>`) : ""}</p>` : "");
@@ -3619,7 +3619,7 @@ function aggEsito(u){
   if (!u) return `<p class="hint">${T("Nessun controllo fatto finora.")}</p>`;
   const quando = `<span class="hint">${TF("Controllato il {0}.", esc(when(u.controllato_il)))}</span>`;
   if (u.esito === "errore") return `<p>${TF("Controllo non riuscito: {0}.", esc(u.motivo || ""))} ${quando}</p>`;
-  if (u.esito === "aggiornato") return `<p>✓ ${TF("Nessuna versione più nuova di questa: l'ultima pubblicata è RepertIA {0}.", esc(u.versione))} ${quando}</p>`;
+  if (u.esito === "aggiornato") return `<p>✓ ${TF("Nessuna versione più nuova di questa: l'ultima pubblicata è JustInTime {0}.", esc(u.versione))} ${quando}</p>`;
   return aggNuova(u) + `<p>${aggLink(u.url)} ${quando}</p>`;
 }
 function aggBanner(s){
@@ -3664,7 +3664,7 @@ async function aggDialog(){
       $("modalBody").innerHTML = draw(); bind(); aggBanner(s);
     };
   };
-  openModal(T("Aggiornamenti di RepertIA"), draw(), [[T("Controlla ora"), async () => {
+  openModal(T("Aggiornamenti di JustInTime"), draw(), [[T("Controlla ora"), async () => {
     $("aggEsito").innerHTML = `<p class="hint">${T("Controllo in corso…")}</p>`;
     try{ s = await api("/api/aggiornamenti", {azione: "controlla"}); }
     catch(e){ $("aggEsito").innerHTML = `<p>${esc(e.message)}</p>`; return; }
@@ -3676,7 +3676,7 @@ $("homeAgg").onclick = aggDialog;
 $("mGuida").onclick = () => { mbClose(); apriGuida(); };      // (3.0) anche a caso aperto, dal menu Caso
 function copyLinkDialog(){            // (2.21) la copia si accetta solo con lo stesso SHA-256 del caso
   const c = caseInfo || {};
-  openModal(T("Collega copia forense"), `<p class="hint" style="margin-top:0">${T("Indica dove si trova ora la copia. RepertIA ricalcola lo SHA-256 e la accetta solo se è uguale a quello del caso: su una copia grande può volerci molto. L'operazione resta nel registro del caso.")}</p>
+  openModal(T("Collega copia forense"), `<p class="hint" style="margin-top:0">${T("Indica dove si trova ora la copia. JustInTime ricalcola lo SHA-256 e la accetta solo se è uguale a quello del caso: su una copia grande può volerci molto. L'operazione resta nel registro del caso.")}</p>
     <label class="flab">${T("Percorso registrato nel caso")}</label><pre style="white-space:pre-wrap;margin:4px 0 10px">${esc(c.evidence || "")}</pre>
     <label class="flab">${T("Nuovo percorso")}</label><input class="pathin" id="clPath" style="margin-top:4px"><button class="btn small" id="clPick" style="margin-top:6px">${T("Scegli il file…")}</button>
     <div class="hint" id="clProg" style="margin-top:8px"></div>`, [[T("Collega"), async () => {
@@ -3719,7 +3719,7 @@ $("homeDiag").onclick = diagDialog;
 window.addEventListener("error", e => { if (e.message) api("/api/diag_js", {messaggio: e.message, riga: e.lineno, colonna: e.colno}).catch(() => {}); });
 $("btnRiscontro").onclick = () => {
   const last = (caseInfo && caseInfo.riscontri || []).slice(-1)[0];
-  openModal(T("Riscontro con un altro strumento"), TF("\n    <p>Esporta dall'altro strumento l'elenco dei file della <b>stessa copia forense</b>, meglio se con gli hash, e indicalo qui:</p>\n    <ul class=\"hint\"><li><b>Autopsy</b>: nella tabella dei file (es. <i>Data Sources</i> o una cartella) il pulsante <i>Save table as CSV</i>; con gli hash serve il modulo <i>Hash Lookup</i>.</li>\n    <li><b>FTK Imager</b>: tasto destro sull'evidenza → <i>Export File Hash List</i> (MD5/SHA1) oppure <i>Export Directory Listing</i>.</li>\n    <li><b>X-Ways, EnCase, AXIOM</b>: esportazione CSV con percorso e hash; <b>Sleuth Kit</b>: <code>fls -r -m / -h immagine</code>.</li></ul>\n    <div class=\"srow\"><input id=\"rsPath\" style=\"flex:1\" placeholder=\"percorso del file CSV\"><button class=\"btn small\" id=\"rsPick\">Scegli…</button></div>\n    <div class=\"srow\"><input id=\"rsTool\" style=\"flex:1\" placeholder=\"strumento e versione (es. Autopsy 4.21.0)\"></div>\n    <p class=\"hint\">RepertIA confronta percorso, stato «cancellato», dimensione e hash (calcola al volo quelli che mancano). L'esito va nel report; il dettaglio riga per riga in <code>riscontri/</code> nel caso.</p>\n    <div id=\"rsOut\">{0}</div>", last ? TF("<p class=\"hint\">Ultimo riscontro ({0}, {1}): {2} hash uguali, <b>{3} diversi</b>, {4} solo nell'altro strumento, {5} solo in RepertIA.</p>", esc(when(last.ts)), esc(last.strumento || last.formato), nf(last.uguali), nf(last.hash_diverso), nf(last.solo_esterno), nf(last.solo_repertia)) : ""),
+  openModal(T("Riscontro con un altro strumento"), TF("\n    <p>Esporta dall'altro strumento l'elenco dei file della <b>stessa copia forense</b>, meglio se con gli hash, e indicalo qui:</p>\n    <ul class=\"hint\"><li><b>Autopsy</b>: nella tabella dei file (es. <i>Data Sources</i> o una cartella) il pulsante <i>Save table as CSV</i>; con gli hash serve il modulo <i>Hash Lookup</i>.</li>\n    <li><b>FTK Imager</b>: tasto destro sull'evidenza → <i>Export File Hash List</i> (MD5/SHA1) oppure <i>Export Directory Listing</i>.</li>\n    <li><b>X-Ways, EnCase, AXIOM</b>: esportazione CSV con percorso e hash; <b>Sleuth Kit</b>: <code>fls -r -m / -h immagine</code>.</li></ul>\n    <div class=\"srow\"><input id=\"rsPath\" style=\"flex:1\" placeholder=\"percorso del file CSV\"><button class=\"btn small\" id=\"rsPick\">Scegli…</button></div>\n    <div class=\"srow\"><input id=\"rsTool\" style=\"flex:1\" placeholder=\"strumento e versione (es. Autopsy 4.21.0)\"></div>\n    <p class=\"hint\">JustInTime confronta percorso, stato «cancellato», dimensione e hash (calcola al volo quelli che mancano). L'esito va nel report; il dettaglio riga per riga in <code>riscontri/</code> nel caso.</p>\n    <div id=\"rsOut\">{0}</div>", last ? TF("<p class=\"hint\">Ultimo riscontro ({0}, {1}): {2} hash uguali, <b>{3} diversi</b>, {4} solo nell'altro strumento, {5} solo in JustInTime.</p>", esc(when(last.ts)), esc(last.strumento || last.formato), nf(last.uguali), nf(last.hash_diverso), nf(last.solo_esterno), nf(last.solo_repertia)) : ""),
     [[T("Avvia il confronto"), async () => {
       await api("/api/riscontro", {path: $("rsPath").value.trim(), strumento: $("rsTool").value.trim()});
       $("rsOut").innerHTML = T('<p class="hint">Confronto in corso…</p>');
@@ -3728,7 +3728,7 @@ $("btnRiscontro").onclick = () => {
         if (!t.done){ $("rsOut").innerHTML = `<p class="hint">${esc(t.progress || T("Confronto in corso…"))}</p>`; return setTimeout(tick, 1000); }
         if (t.error){ $("rsOut").innerHTML = `<p style="color:var(--bad)">${esc(t.error)}</p>`; return; }
         const r = t.result, bad = r.hash_diverso || r.cancellato_discorde;
-        $("rsOut").innerHTML = TF("<p><b style=\"color:var({0})\">{1}</b> · {2}, {3} righe</p>\n          <div class=\"kv\"><b>Hash uguale</b><span>{4}</span><b>Hash diverso</b><span>{5}</span>\n          <b>In entrambi senza hash</b><span>{6}</span><b>Solo nell'altro strumento</b><span>{7}</span>\n          <b>Solo in RepertIA</b><span>{8}</span><b>«Cancellato» discorde</b><span>{9}</span></div>\n          <p class=\"hint\">Dettaglio: <a href=\"#\" id=\"rsCsv\">{10}</a></p>", bad ? "--bad" : "--ok", bad ? T("Con differenze") : T("Concorde"), esc(r.formato), nf(r.righe), nf(r.uguali), nf(r.hash_diverso), nf(r.senza_hash), nf(r.solo_esterno), nf(r.solo_repertia), nf(r.cancellato_discorde), esc(r.csv));
+        $("rsOut").innerHTML = TF("<p><b style=\"color:var({0})\">{1}</b> · {2}, {3} righe</p>\n          <div class=\"kv\"><b>Hash uguale</b><span>{4}</span><b>Hash diverso</b><span>{5}</span>\n          <b>In entrambi senza hash</b><span>{6}</span><b>Solo nell'altro strumento</b><span>{7}</span>\n          <b>Solo in JustInTime</b><span>{8}</span><b>«Cancellato» discorde</b><span>{9}</span></div>\n          <p class=\"hint\">Dettaglio: <a href=\"#\" id=\"rsCsv\">{10}</a></p>", bad ? "--bad" : "--ok", bad ? T("Con differenze") : T("Concorde"), esc(r.formato), nf(r.righe), nf(r.uguali), nf(r.hash_diverso), nf(r.senza_hash), nf(r.solo_esterno), nf(r.solo_repertia), nf(r.cancellato_discorde), esc(r.csv));
         $("rsCsv").onclick = e => { e.preventDefault(); api("/api/reveal_path", {rel: r.csv}).catch(er => toast(er.message, "bad")); };
         const s0 = await api("/api/case").catch(() => null); if (s0) caseInfo = s0.case;
       };
@@ -3966,6 +3966,7 @@ const ART_LBL = {sistema: T("Sistema"), utenti: T("Account utente"), usb: T("Dis
   cartelle: T("Cartelle aperte (ShellBags)"), journal: T("Journal NTFS (creati, cancellati, rinominati)"), eventi: T("Eventi di sistema"),
   cloud: T("Servizi cloud (Google Drive)"), indice: T("Indice di Ricerca di Windows"), note: T("Note (Sticky Notes)"),
   processi: T("Processi (RAM)"), connessioni: T("Connessioni di rete (RAM)"), moduli: T("Moduli caricati (RAM)"), driver: T("Driver (RAM)"), attivita: T("Attività pianificate (RAM)"), servizi: T("Servizi (RAM)")};
+const STRUTT_LBL = {complete: T("✓ intero"), "header-size": T("intestazione valida, fine da verificare"), truncated: T("⚠ troncato"), damaged: T("⚠ danneggiato"), "not checkable": T("non verificabile")};
 const ANOM_LBL = {volume: T("Volume cifrato"), estensione: T("Estensione falsa"), cifrato: T("Protetto da password"), contenitore: T("Possibile contenitore cifrato"), firma: T("Documento diverso dalla firma"), segnalato: T("Hash da segnalare")};
 const FILTERS = {
   search: [], bm: [],
@@ -3981,7 +3982,7 @@ const FILTERS = {
   timeline: [["q", "text", T("Cerca in percorso o messaggio")], ["start", "date", T("Dal")], ["end", "date", T("Al")], ["ekind", "select", T("Evento"), [["", T("Tutti")], ["M", T("Modifica")], ["A", T("Accesso")], ["C", T("Metadati")], ["B", T("Creazione")]]], ["origin", "select", T("Fonte"), [["", T("Tutte")], ["tsk", T("File system")], ["preferiti", T("Preferiti")], ["plaso", T("Plaso")]]]],
   doc: [["q", "text", T("Parole dentro i documenti (frase esatta tra virgolette)")], ["dext", "text", T("Estensione (es. docx, pdf; ~posta = e-mail)")]],
   meta: [["q", "text", T("Cerca (es. iPhone, Rossi, 2024:03)")], ["gps", "check", T("Solo con GPS")], ["vid", "check", T("Solo video")], ["foto", "check", T("Solo foto")], ["aud", "check", T("Solo audio")]],
-  carved: [["q", "text", T("Nome file")], ["type", "text", T("Tipo (es. jpg)")]],
+  carved: [["q", "text", T("Nome file")], ["type", "text", T("Tipo (es. jpg)")], ["esito", "select", T("Esame"), [["", T("Tutti")], ["intero", T("Interi")], ["tronco", T("Troncati")], ["danneggiato", T("Danneggiati")], ["da_verificare", T("Da verificare")], ["ia", T("Modelli di IA")], ["unico", T("Senza duplicati")], ["duplicato", T("Duplicati")], ["estensione", T("Estensione diversa dal contenuto")], ["falso", T("Probabili falsi positivi")]]]],
   trace: [["tkind", "select", T("Tipo"), [["", T("Tutti")], ["email", T("Email")], ["url", "URL"], ["url_searches", T("Ricerche web")], ["domain", T("Domini")], ["telephone", T("Telefoni")], ["ccn", T("Carte")], ["gps", "GPS"], ["ip", "IP"], ["rfc822", T("Intestazioni email")], ["winlnk", T("Collegamenti .lnk")], ["pii", T("Dati personali")]]], ["q", "text", T("Cerca")], ["grouped", "check", T("Raggruppa valori uguali"), null, true]],
 };
 const TREE_ICO = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1" y="1.5" width="6.5" height="3.6" rx=".8"/><path d="M3 5.1v7.6M3 8.3h3M3 12.7h3"/><rect x="6" y="6.6" width="8.5" height="3.4" rx=".8"/><rect x="6" y="11" width="8.5" height="3.4" rx=".8"/></svg>';
@@ -4630,7 +4631,8 @@ function renderTable(r){
     anom: [[T("Tipo"), x => `<span class="sev${x.sev}">${esc(ANOM_LBL[x.kind] || x.kind)}</span>`, "", {k: "kind", t: "t"}],
       [T("File"), (x, i) => (x.source === "fs" && x.inode ? plink(x, i, x.path) : esc(x.path)) + delTag(x.deleted), "p", {k: "path", t: "t"}], [T("Dettaglio"), x => esc(x.detail), "p", {k: "detail", t: "t"}],
       [T("Dimensione"), x => x.size != null ? fsize(x.size) : "", "n", {k: "size", t: "n"}]],
-    carved: [[T("File"), x => `<span class="fic">${fileIcon(kind, x)}</span>` + esc(x.name), "m", {k: "name", t: "t"}], [T("Tipo"), x => esc(x.type), "", {k: "type", t: "t"}], [T("Dimensione"), x => nf(x.size) + " B", "n", {k: "size", t: "n"}], [T("Offset nell'immagine"), x => nf(x.img_offset), "n", {k: "img_offset", t: "n", ph: "offset"}], ["SHA-256", x => `<span title="${esc(x.sha256)}">${esc(x.sha256.slice(0, 16))}…</span>`, "m", {k: "sha256", t: "t"}]],
+    carved: [[T("File"), x => `<span class="fic">${fileIcon(kind, x)}</span>` + esc(x.name) + (x.nome_proposto ? `<div class="hint">${T("Nome proposto")}: ${esc(x.nome_proposto)}</div>` : ""), "m", {k: "name", t: "t"}], [T("Tipo"), x => esc(x.type), "", {k: "type", t: "t"}],
+      [T("Esame"), x => !x.struttura ? `<span class="hint">${T("non esaminato")}</span>` : `<span title="${esc(x.dettaglio || "")}"><b>${esc(x.tipo)}</b>${x.tipo_certo ? "" : ` <span class="hint">(${T("stima")})</span>`} · ${STRUTT_LBL[x.struttura] || esc(x.struttura)}</span>` + [x.modello_ia ? T("Modello di IA") : "", x.estensione_diversa ? T("Estensione diversa dal contenuto") : "", x.falso_positivo ? T("Probabile falso positivo") : "", x.duplicato_di ? TF("Duplicato di {0}", x.duplicato_di) : "", x.data_interna ? TF("Data nel file: {0} ({1})", x.data_interna, x.fonte_data || "") : ""].filter(Boolean).map(t => `<div class="hint">${esc(t)}</div>`).join(""), ""], [T("Dimensione"), x => nf(x.size) + " B", "n", {k: "size", t: "n"}], [T("Offset nell'immagine"), x => nf(x.img_offset), "n", {k: "img_offset", t: "n", ph: "offset"}], ["SHA-256", x => `<span title="${esc(x.sha256)}">${esc(x.sha256.slice(0, 16))}…</span>`, "m", {k: "sha256", t: "t"}]],
     trace: (rows[0] || {}).count !== undefined
       ? [[T("Tipo"), x => esc(x.tkind), ""], [T("Valore"), (x, i) => esc(x.feature) + trcPathCell(i, true), "p"], [T("Volte"), x => nf(x.count), "n"], [T("Primo offset"), x => esc(x.offset), "m"]]
       : [[T("Tipo"), x => esc(x.tkind), ""], [T("Offset"), x => esc(x.offset), "m"], [T("Valore"), (x, i) => esc(x.feature) + trcPathCell(i), "p"], [T("Contesto"), x => esc(x.context), "p m"]],
@@ -4957,7 +4959,7 @@ async function mailEml(id){
     // (3.0.6) tutti i file della mail, con che cosa sono e la loro impronta
     openModal(T("Mail esportata (ricostruita)"), `<p>${esc(T("Esportato in {dest}").replace("{dest}", r.cartella || ""))}:</p>
       <ul>${(r.files || []).map(f => `<li><b>${esc(f.nome)}</b> – ${esc(f.descrizione)}<br><span style="color:var(--muted);font-size:12.5px;word-break:break-all">SHA-256 ${esc(f.sha256)}</span></li>`).join("")}</ul>
-      <p>${T("Il file .eml è ricostruito dai dati letti da RepertIA: non è un file originale. Lo dice anche la sua intestazione «X-RepertIA-Ricostruzione».")}
+      <p>${T("Il file .eml è ricostruito dai dati letti da JustInTime: non è un file originale. Lo dice anche la sua intestazione «X-RepertIA-Ricostruzione».")}
       ${(r.files || []).length > 1 ? T("I file con «ORIGINALE» o «ORIGINALI» nel nome riportano i dati così come sono nel file di posta.") : ""}</p>
       <ul>${(r.note || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul>`, [[MOSTRA_FM, () => api("/api/reveal_path", {rel: r.rel})]]);
   }catch(e){ toast(e.message, "bad"); }
@@ -4993,7 +4995,7 @@ function exportZip(sec){
 }
 /* la finestra resta aperta mentre la raccolta lavora: barra di avanzamento (a scorrimento finché non si sa a che punto è) */
 function archivioInCorso(){
-  openModal(T("Acquisizione selettiva"), `<p style="margin-top:0">${T("Raccolta in corso: i file vengono letti, messi nell'archivio e riletti per il confronto delle impronte. Non chiudere RepertIA.")}</p>
+  openModal(T("Acquisizione selettiva"), `<p style="margin-top:0">${T("Raccolta in corso: i file vengono letti, messi nell'archivio e riletti per il confronto delle impronte. Non chiudere JustInTime.")}</p>
     <div class="bar" style="height:10px;margin:12px 0 6px"><div id="expBar" style="width:30%;animation:pind 1.4s infinite linear"></div></div>
     <p class="hint" id="expBarTxt" style="word-break:break-all;min-height:1.3em">${T("Esportazione in corso…")}</p>`, []);
   modalLock(true);
@@ -5286,7 +5288,7 @@ async function fastRun(){
   const avviso = (cls, html) => { if ($("fqStat")) $("fqStat").innerHTML = `<div class="fqbig ${cls}">${html}</div>`; if ($("fqRes")) $("fqRes").innerHTML = ""; if ($("fqCop")) $("fqCop").innerHTML = ""; };
   const guasto = msg => {
     avviso("bad", `<b>⚠ ${esc(T("La ricerca nel caso non è disponibile."))}</b><div>${esc(msg)}</div>
-      <div>${esc(T("Premi «Riprova». Se il problema resta, chiudi RepertIA (anche la finestra nera del programma) e riaprilo: il caso non viene modificato. Se succede ancora, usa «Esporta log diagnostici» nella pagina iniziale."))}</div>
+      <div>${esc(T("Premi «Riprova». Se il problema resta, chiudi JustInTime (anche la finestra nera del programma) e riaprilo: il caso non viene modificato. Se succede ancora, usa «Esporta log diagnostici» nella pagina iniziale."))}</div>
       <button class="btn small" id="fqRetry">↻ ${esc(T("Riprova"))}</button>`);
     if ($("fqRetry")) $("fqRetry").onclick = async () => { try{ await api("/api/ricerca_veloce?" + new URLSearchParams({q, riprova: 1})); }catch(e){} fastRun(); };
   };
@@ -5556,7 +5558,7 @@ function decryptDialog(root, vols, offset){
   if (!dv.length) return toast(T("Nessun volume decifrabile (supportati: BitLocker, LUKS1 e APFS/FileVault)"), "bad");
   const isA = v => /^APFS/.test(v.tipo || "");
   const first = dv.find(v => +v.offset === +offset) || dv[0];
-  openModal(isA(first) ? T("🔓 Sblocca il volume APFS") : T("🔓 Decifra il volume"), isA(first) ? TF("<p>Il volume APFS (FileVault) si <b>legge direttamente</b> con la password dell'utente o la chiave di ripristino: non viene creata nessuna copia e la copia forense non viene modificata. La credenziale resta <b>solo in memoria</b> finché RepertIA è aperto.</p>\n    <p class=\"hint\">Sui Mac con chip T2 o Apple Silicon, se il volume è protetto dalle chiavi dell'hardware, la password può non bastare.</p>\n    <label class=\"flab\">Volume</label><select id=\"dvVol\" class=\"pathin\" style=\"margin-top:4px\">{0}</select>\n    <label class=\"flab\" style=\"margin-top:10px;display:block\">Credenziale</label>\n    <div style=\"display:flex;gap:14px;margin:4px 0\"><label><input type=\"radio\" name=\"dvK\" value=\"password\" checked> Password dell'utente</label><label><input type=\"radio\" name=\"dvK\" value=\"recovery\"> Chiave di ripristino (XXXX-XXXX-XXXX-XXXX-XXXX-XXXX)</label></div>\n    <input class=\"pathin\" id=\"dvSec\" type=\"password\" autocomplete=\"off\" placeholder=\"Password o chiave di ripristino\">\n    <div id=\"dvProg\" class=\"hint\" style=\"margin-top:8px\"></div>", dv.map(v => `<option value="${v.offset}" ${v === first ? "selected" : ""}>${esc(v.tipo)}${v.nome ? " · " + esc(v.nome) : ""} · ${fsize(v.byte)}</option>`).join("")) : TF("<p>RepertIA crea una <b>copia derivata</b> della copia forense con il volume decifrato (la copia originale non viene modificata), ne calcola lo SHA-256 e la registra nel caso. Serve spazio libero pari alla dimensione della copia.</p>\n    <label class=\"flab\">Volume</label><select id=\"dvVol\" class=\"pathin\" style=\"margin-top:4px\">{0}</select>\n    <label class=\"flab\" style=\"margin-top:10px;display:block\">Credenziale</label>\n    <div style=\"display:flex;gap:14px;margin:4px 0\"><label><input type=\"radio\" name=\"dvK\" value=\"recovery\" checked> Chiave di ripristino (48 cifre)</label><label><input type=\"radio\" name=\"dvK\" value=\"password\"> Password</label></div>\n    <input class=\"pathin\" id=\"dvSec\" type=\"password\" autocomplete=\"off\" placeholder=\"123456-123456-123456-123456-123456-123456-123456-123456\">\n    <div class=\"hint\" style=\"margin-top:6px\">La credenziale non viene salvata: nel registro del caso resta solo il tipo usato.</div>\n    <div id=\"dvProg\" class=\"hint\" style=\"margin-top:8px\"></div>", dv.map(v => `<option value="${v.offset}" ${+v.offset === +offset ? "selected" : ""}>${esc(v.tipo)} · offset ${v.offset} · ${fsize(v.byte)}</option>`).join("")),
+  openModal(isA(first) ? T("🔓 Sblocca il volume APFS") : T("🔓 Decifra il volume"), isA(first) ? TF("<p>Il volume APFS (FileVault) si <b>legge direttamente</b> con la password dell'utente o la chiave di ripristino: non viene creata nessuna copia e la copia forense non viene modificata. La credenziale resta <b>solo in memoria</b> finché JustInTime è aperto.</p>\n    <p class=\"hint\">Sui Mac con chip T2 o Apple Silicon, se il volume è protetto dalle chiavi dell'hardware, la password può non bastare.</p>\n    <label class=\"flab\">Volume</label><select id=\"dvVol\" class=\"pathin\" style=\"margin-top:4px\">{0}</select>\n    <label class=\"flab\" style=\"margin-top:10px;display:block\">Credenziale</label>\n    <div style=\"display:flex;gap:14px;margin:4px 0\"><label><input type=\"radio\" name=\"dvK\" value=\"password\" checked> Password dell'utente</label><label><input type=\"radio\" name=\"dvK\" value=\"recovery\"> Chiave di ripristino (XXXX-XXXX-XXXX-XXXX-XXXX-XXXX)</label></div>\n    <input class=\"pathin\" id=\"dvSec\" type=\"password\" autocomplete=\"off\" placeholder=\"Password o chiave di ripristino\">\n    <div id=\"dvProg\" class=\"hint\" style=\"margin-top:8px\"></div>", dv.map(v => `<option value="${v.offset}" ${v === first ? "selected" : ""}>${esc(v.tipo)}${v.nome ? " · " + esc(v.nome) : ""} · ${fsize(v.byte)}</option>`).join("")) : TF("<p>JustInTime crea una <b>copia derivata</b> della copia forense con il volume decifrato (la copia originale non viene modificata), ne calcola lo SHA-256 e la registra nel caso. Serve spazio libero pari alla dimensione della copia.</p>\n    <label class=\"flab\">Volume</label><select id=\"dvVol\" class=\"pathin\" style=\"margin-top:4px\">{0}</select>\n    <label class=\"flab\" style=\"margin-top:10px;display:block\">Credenziale</label>\n    <div style=\"display:flex;gap:14px;margin:4px 0\"><label><input type=\"radio\" name=\"dvK\" value=\"recovery\" checked> Chiave di ripristino (48 cifre)</label><label><input type=\"radio\" name=\"dvK\" value=\"password\"> Password</label></div>\n    <input class=\"pathin\" id=\"dvSec\" type=\"password\" autocomplete=\"off\" placeholder=\"123456-123456-123456-123456-123456-123456-123456-123456\">\n    <div class=\"hint\" style=\"margin-top:6px\">La credenziale non viene salvata: nel registro del caso resta solo il tipo usato.</div>\n    <div id=\"dvProg\" class=\"hint\" style=\"margin-top:8px\"></div>", dv.map(v => `<option value="${v.offset}" ${+v.offset === +offset ? "selected" : ""}>${esc(v.tipo)} · offset ${v.offset} · ${fsize(v.byte)}</option>`).join("")),
     [[isA(first) ? T("Sblocca") : T("Decifra"), async () => {
       const body = {root, offset: +$("dvVol").value, secret: $("dvSec").value, kind: document.querySelector("input[name=dvK]:checked").value};
       const rr = await api("/api/decrypt", body);
@@ -6279,7 +6281,7 @@ function pvRenderView(v, it){
   }
   if (v.mosaico && (v.type === "video" || v.type === "image")){   // (3.0.7) mosaico del video: 16 fotogrammi a intervalli regolari
     const d = document.createElement("div"); d.style.padding = "6px 12px";
-    d.innerHTML = `<button class="btn small" id="pvMos">🎞 ${T("Mosaico")}</button> <span class="hint">${T("16 fotogrammi a intervalli regolari con il loro istante: elaborazione di RepertIA, non sostituisce la visione del video")}</span><div id="pvMosBox" style="margin-top:8px"></div>`;
+    d.innerHTML = `<button class="btn small" id="pvMos">🎞 ${T("Mosaico")}</button> <span class="hint">${T("16 fotogrammi a intervalli regolari con il loro istante: elaborazione di JustInTime, non sostituisce la visione del video")}</span><div id="pvMosBox" style="margin-top:8px"></div>`;
     body.appendChild(d);
     $("pvMos").onclick = () => {
       const bx = $("pvMosBox"); if (bx.firstChild){ bx.innerHTML = ""; return; }
@@ -7081,22 +7083,22 @@ const isDark = () => (document.documentElement.dataset.theme || (matchMedia("(pr
 function applyTheme(t){
   if (t) document.documentElement.dataset.theme = t;
 function licenzaInfo(){
-  openModal(T("Licenza e informazioni legali"), `<p><b>${TF("Versione installata: {0}", esc(APPVER))}</b></p><p>${T("RepertIA, Copyright (C) 2026 silvexe - Antonio Silvestre. È software libero con licenza GNU Affero General Public License versione 3 o successiva (AGPL-3.0-or-later), con un permesso aggiuntivo per The Sleuth Kit descritto nel README.")}</p><p>${T("È fornito SENZA ALCUNA GARANZIA, nei limiti consentiti dalla legge.")}</p><p>${TF("Codice sorgente: {0}. Testo della licenza: {1}.", "<code>https://github.com/silvexe/RepertIA</code>", "<code>https://www.gnu.org/licenses/agpl-3.0.html</code>")}</p><p>${TF("I componenti di terze parti hanno le proprie licenze (THIRD_PARTY_LICENSES.md). Dati delle mappe: © OpenStreetMap contributors, licenza ODbL ({0}); Natural Earth, pubblico dominio.", "<code>openstreetmap.org/copyright</code>")}</p>`);
+  openModal(T("Licenza e informazioni legali"), `<p><b>${TF("Versione installata: {0}", esc(APPVER))}</b></p><p>${T("Just-in-Time File Recovery è una versione modificata di RepertIA 3.0.8, pubblicata con la stessa licenza. Modifiche: Copyright (C) 2026 Joshua Just.")}</p><p>${T("RepertIA, Copyright (C) 2026 silvexe - Antonio Silvestre. È software libero con licenza GNU Affero General Public License versione 3 o successiva (AGPL-3.0-or-later), con un permesso aggiuntivo per The Sleuth Kit descritto nel README.")}</p><p>${T("È fornito SENZA ALCUNA GARANZIA, nei limiti consentiti dalla legge.")}</p><p>${TF("Codice sorgente: {0}. Testo della licenza: {1}.", "<code>https://github.com/AdversaLLC/just-in-time-file-recovery</code>", "<code>https://www.gnu.org/licenses/agpl-3.0.html</code>")}</p><p>${TF("I componenti di terze parti hanno le proprie licenze (THIRD_PARTY_LICENSES.md). Dati delle mappe: © OpenStreetMap contributors, licenza ODbL ({0}); Natural Earth, pubblico dominio.", "<code>openstreetmap.org/copyright</code>")}</p>`);
 }
 $("btnLic").onclick = licenzaInfo;
-/* (3.0.6) pulsante «Chiudi»: ferma RepertIA (server e programmi avviati) e chiude la finestra da cui è partito; con lavori
+/* (3.0.6) pulsante «Chiudi»: ferma JustInTime (server e programmi avviati) e chiude la finestra da cui è partito; con lavori
    in corso (preparazione, agente, report, esportazioni…) li elenca e chiede conferma */
 async function chiudiApp(){
-  if (!await chiedi(T("Chiudere RepertIA? Il programma si ferma e la sua finestra (prompt o Terminale) si chiude. I casi restano salvati; per riaprirlo usa di nuovo l'icona di RepertIA."))) return;
+  if (!await chiedi(T("Chiudere JustInTime? Il programma si ferma e la sua finestra (prompt o Terminale) si chiude. I casi restano salvati; per riaprirlo usa di nuovo l'icona di JustInTime."))) return;
   let r = await api("/api/chiudi", {});
   if (!r.chiuso){
-    if (!await chiedi(TF("Sono in corso:\n{0}\n\nChiudendo RepertIA si interrompono. Chiudere lo stesso?", r.lavori.map(x => "• " + x).join("\n")))) return;
+    if (!await chiedi(TF("Sono in corso:\n{0}\n\nChiudendo JustInTime si interrompono. Chiudere lo stesso?", r.lavori.map(x => "• " + x).join("\n")))) return;
     r = await api("/api/chiudi", {forza: true});
   }
   APP_CHIUSA = true;
   const d = document.createElement("div"); d.id = "appChiusa";
   d.style.cssText = "position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:var(--bg)";
-  d.innerHTML = `<div class="card" style="max-width:520px;text-align:center"><h3 style="margin-top:0">⏻ ${esc(T("RepertIA è chiuso"))}</h3><p>${esc(T("Il programma si è fermato e la sua finestra si chiude da sola. Ora puoi chiudere questa scheda del browser."))}</p><p class="hint">${esc(T("Per riaprirlo usa l'icona di RepertIA."))}</p></div>`;
+  d.innerHTML = `<div class="card" style="max-width:520px;text-align:center"><h3 style="margin-top:0">⏻ ${esc(T("JustInTime è chiuso"))}</h3><p>${esc(T("Il programma si è fermato e la sua finestra si chiude da sola. Ora puoi chiudere questa scheda del browser."))}</p><p class="hint">${esc(T("Per riaprirlo usa l'icona di JustInTime."))}</p></div>`;
   document.body.appendChild(d);
   setTimeout(() => { try{ window.close(); }catch(e){} }, 800);     // riesce solo se la scheda l'ha aperta una pagina
 }

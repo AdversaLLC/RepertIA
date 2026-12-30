@@ -1,0 +1,45 @@
+### 2026-12-14T03:57:02Z app v2 (drive picker, gather by kind); static recoverx 25a1df9fc4c6557d6a702b8f0fcc94afb0f5a43a715bb53aafe65c92d07b439d (unchanged)
+### all recsort tests: recover-sort (13), app (9), gather + new case (10)
+recsort/tests/test_app.py::test_b1_local_only_token_and_host PASSED      [  3%]
+recsort/tests/test_app.py::test_b2_same_result_as_command_line PASSED    [  6%]
+recsort/tests/test_app.py::test_b3_case_view_is_complete PASSED          [  9%]
+recsort/tests/test_app.py::test_b4_preview_is_data_never_content PASSED  [ 12%]
+recsort/tests/test_app.py::test_b5_files_only_by_case_and_row PASSED     [ 15%]
+recsort/tests/test_app.py::test_b7_notes_append_only PASSED              [ 18%]
+recsort/tests/test_app.py::test_b6_evidence_untouched_by_a_session PASSED [ 21%]
+recsort/tests/test_app.py::test_b9_bad_input_refused PASSED              [ 25%]
+recsort/tests/test_app.py::test_b8_verify_names_a_changed_file PASSED    [ 28%]
+recsort/tests/test_collect.py::test_c1_drive_list PASSED                 [ 31%]
+recsort/tests/test_collect.py::test_c2_each_kind_gets_only_its_own PASSED [ 34%]
+recsort/tests/test_collect.py::test_c3_source_untouched_by_every_kind PASSED [ 37%]
+recsort/tests/test_collect.py::test_c4_case_inside_source_is_refused PASSED [ 40%]
+recsort/tests/test_collect.py::test_c5_checks_and_a_source_that_changes PASSED [ 43%]
+recsort/tests/test_collect.py::test_c6_typed_by_content PASSED           [ 46%]
+recsort/tests/test_collect.py::test_c7_verify_a_gathered_case PASSED     [ 50%]
+recsort/tests/test_collect.py::test_c8_progress_reaches_the_end PASSED   [ 53%]
+recsort/tests/test_collect.py::test_c9_gather_through_the_app PASSED     [ 56%]
+recsort/tests/test_collect.py::test_c10_mounted_drive_recovers_from_its_device PASSED [ 59%]
+recsort/tests/test_recsort.py::test_run_succeeds PASSED                  [ 62%]
+recsort/tests/test_recsort.py::test_ac1_source_untouched PASSED          [ 65%]
+recsort/tests/test_recsort.py::test_ac3_every_planted_file_recovered_byte_exact PASSED [ 68%]
+recsort/tests/test_recsort.py::test_ac4_sorted_by_content PASSED         [ 71%]
+recsort/tests/test_recsort.py::test_ac5_duplicates_kept_once_and_listed PASSED [ 75%]
+recsort/tests/test_recsort.py::test_ac6_manifest_is_complete_and_true PASSED [ 78%]
+recsort/tests/test_recsort.py::test_ac7_three_checks_per_row PASSED      [ 81%]
+recsort/tests/test_recsort.py::test_ac8_verify_detects_a_changed_file PASSED [ 84%]
+recsort/tests/test_recsort.py::test_ac9_audit_log PASSED                 [ 87%]
+recsort/tests/test_recsort.py::test_ac10_summary PASSED                  [ 90%]
+recsort/tests/test_recsort.py::test_ac11_only_the_bundled_binary_is_executed PASSED [ 93%]
+recsort/tests/test_recsort.py::test_ac12_refusals PASSED                 [ 96%]
+recsort/tests/test_recsort.py::test_ac2_imaging_path PASSED              [100%]
+============================== 32 passed in 5.24s ==============================
+### browser session (Chromium): New case screen, gather with the AI work preset, preview, then a recovery through the same screen
+rows after recover: 13 | console errors: []
+### access-time measurement on a read-write ext4 mount (relatime): one gather run
+folder atime changed: True True | file atime changed: False
+### filehunter
+17 passed, 1 skipped, 15 warnings in 6.26s
+### recoverkit
+2 passed in 0.15s
+### the user's own test file finder/test_find_docs.py: NOT RUN, it imports test_find_py.py, which was not uploaded
+### not re-run: cargo tests and carving benchmarks (Rust code and binary unchanged since test_runs_2026-12-13e.txt)

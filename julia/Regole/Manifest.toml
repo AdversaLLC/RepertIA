@@ -1,0 +1,37 @@
+# This file is machine-generated - editing it directly is not advised
+
+julia_version = "1.12.0"
+manifest_format = "2.0"
+project_hash = "432508c4babe1d277d9b643b3ab9222a76c9487d"
+
+[[deps.Dates]]
+deps = ["Printf"]
+uuid = "ade2ca70-3891-5945-98fb-dc099432e06a"
+version = "1.11.0"
+
+[[deps.Julog]]
+git-tree-sha1 = "191e4f6de2ddf2dc60d5d90c412d066814f1655b"
+uuid = "5d8bcb5e-2b2c-4a96-a2b1-d40b3d3c344f"
+version = "0.1.15"
+
+[[deps.Just]]
+deps = ["Julog", "TOML"]
+git-tree-sha1 = "3f65e5a1dd8285f768a048a8b12fb31490602a3a"
+repo-rev = "754706a"
+repo-url = "https://github.com/AdversaLLC/Just.jl"
+uuid = "b0c6a8f2-6f0e-4d53-9a3e-2f6f0c2a7d11"
+version = "0.1.1"
+
+[[deps.Printf]]
+deps = ["Unicode"]
+uuid = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+version = "1.11.0"
+
+[[deps.TOML]]
+deps = ["Dates"]
+uuid = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+version = "1.0.3"
+
+[[deps.Unicode]]
+uuid = "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5"
+version = "1.11.0"

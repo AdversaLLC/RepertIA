@@ -1,0 +1,86 @@
+### 2026-12-13T19:14:06Z recover-sort build; static recoverx 25a1df9fc4c6557d6a702b8f0fcc94afb0f5a43a715bb53aafe65c92d07b439d
+### recsort acceptance tests (AC1-AC12)
+recsort/tests/test_recsort.py::test_run_succeeds PASSED                  [  7%]
+recsort/tests/test_recsort.py::test_ac1_source_untouched PASSED          [ 15%]
+recsort/tests/test_recsort.py::test_ac3_every_planted_file_recovered_byte_exact PASSED [ 23%]
+recsort/tests/test_recsort.py::test_ac4_sorted_by_content PASSED         [ 30%]
+recsort/tests/test_recsort.py::test_ac5_duplicates_kept_once_and_listed PASSED [ 38%]
+recsort/tests/test_recsort.py::test_ac6_manifest_is_complete_and_true PASSED [ 46%]
+recsort/tests/test_recsort.py::test_ac7_three_checks_per_row PASSED      [ 53%]
+recsort/tests/test_recsort.py::test_ac8_verify_detects_a_changed_file PASSED [ 61%]
+recsort/tests/test_recsort.py::test_ac9_audit_log PASSED                 [ 69%]
+recsort/tests/test_recsort.py::test_ac10_summary PASSED                  [ 76%]
+recsort/tests/test_recsort.py::test_ac11_only_the_bundled_binary_is_executed PASSED [ 84%]
+recsort/tests/test_recsort.py::test_ac12_refusals PASSED                 [ 92%]
+recsort/tests/test_recsort.py::test_ac2_imaging_path PASSED              [100%]
+============================== 13 passed in 1.41s ==============================
+### cargo test
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+### size_bench
+fixtures: {'text': 600, 'png': 300, 'pdf': 200, 'jpeg': 125, 'zip': 170, 'riff': 55, 'gif': 99, 'sqlite': 8, 'bmp': 3, '7z': 4, 'gguf': 1, 'safetensors': 2} | generated: 43
+
+== zero image: 82 MiB, 1567 entries, carve 3.8s ==
+type               exact (exact*)  wrong  missed malformed src | truncated heads   n not carved carved<=head LARGER unflagged
+7z               4/4            0      0       0             0 |                   0          0            0      0         0
+bmp              3/3            0      0       0             0 |                   0          0            0      0         0
+gguf             1/1            0      0       0             0 |                   0          0            0      0         0
+gif             98/98           2      0       0             0 |                   1          1            0      0         0
+jpeg           118/118          1      0       0             0 |                   7          7            0      0         0
+pdf            197/197          0      0       0             0 |                   3          3            0      0         0
+png            296/296          0      0       0             2 |                   2          2            0      0         0
+riff            49/49           0      0       0             3 |                   3          0            0      3         0
+safetensors      2/2            0      0       0             0 |                   0          0            0      0         0
+sqlite           7/7            0      0       0             0 |                   1          0            0      1         0
+text           600/600          0      0       0             0 |                   0          0            0      0         0
+zip            157/157          0      0       0             2 |                  11         11            0      0         0
+covered truth files: 45 | lost (covered and not recovered exact): 0 | covering signature hits without a flag: 0
+junk hits: {'text': 1, 'inner text': 6} | bytes: {'text': 36968, 'inner text': 3195349} | inner text hits that are exact truth files: 0
+declared-size hits reported 'complete': 0
+
+== stale image: 90 MiB, 1567 entries, carve 3.8s ==
+type               exact (exact*)  wrong  missed malformed src | truncated heads   n not carved carved<=head LARGER unflagged
+7z               4/4            0      0       0             0 |                   0          0            0      0         0
+bmp              3/3            0      0       0             0 |                   0          0            0      0         0
+gguf             1/1            0      0       0             0 |                   0          0            0      0         0
+gif             98/98           2      0       0             0 |                   1          1            0      0         0
+jpeg           118/118          1      0       0             0 |                   7          7            0      0         0
+pdf            197/197          0      0       0             0 |                   3          3            0      0         0
+png            296/296          0      0       0             2 |                   2          2            0      0         0
+riff            49/49           0      0       0             3 |                   3          0            0      3         0
+safetensors      2/2            0      0       0             0 |                   0          0            0      0         0
+sqlite           7/7            0      0       0             0 |                   1          0            0      1         0
+text           593/600          0      1       6             0 |                   0          0            0      0         0
+zip            157/157          0      0       0             2 |                  11         11            0      0         0
+covered truth files: 156 | lost (covered and not recovered exact): 6 | covering signature hits without a flag: 0
+   LOST under hit at 25026560 text size 4281 : d/go/testdata/mod/golang.org_toolchain_v0.0.1-go1.22.1.linux-amd64.txt
+   LOST under hit at 58773504 text size 16745 : nclude/node/openssl/archs/linux-ppc64le/asm_avx2/include/openssl/ess.h
+   LOST under hit at 69812224 text size 4490 : oud-sdk/platform/gsutil/third_party/requests/.github/ISSUE_TEMPLATE.md
+   LOST under hit at 71708672 text size 4821 : ocal/go1.25.1/src/cmd/go/testdata/script/test_fuzz_limit_dup_entry.txt
+   LOST under hit at 80195584 text size 5575 : real:/usr/local/go1.25.1/src/cmd/go/testdata/script/build_GOTMPDIR.txt
+   LOST under hit at 93986816 text size 12639 : real:/usr/share/vim/vim91/doc/os_haiku.txt
+junk hits: {'text': 143, 'inner text': 6} | bytes: {'text': 2300595, 'inner text': 3195349} | inner text hits that are exact truth files: 110
+declared-size hits reported 'complete': 0
+   text wrong size real:/opt/node22/include/node/openssl/archs/linux-ppc64le/asm_avx2/include/openssl/ess.h 8704 12649
+
+text recall: zero 100.00%  stale 98.83%
+
+RESULT: FAIL
+   AC3: 6 truth files lost under another hit on the stale image
+   AC5: text recall on the stale image is more than 1 point below zero-slack
+### text_bench
+image 190 MiB, 9017 files, 6906 text-truth files, 2111 binary files
+  min lines         recall  junk hits  junk KiB precision    ext right   secs
+    8     0   6875/6906           81      5621     98.8%  3633/3781     1.7
+   16     0   6866/6906           81      5621     98.8%  3633/3781     1.1
+### pdf_sizes
+all pass: 0 failed
+### carve_text_models
+all pass: 0 failed
+### rar_oracle
+51 archives checked, 0 failed
+### rar_damage
+186 checks: 182 pass, 0 fail, 4 not checked
+### filehunter
+17 passed, 1 skipped, 15 warnings in 6.79s
+### recoverkit
+2 passed in 0.16s

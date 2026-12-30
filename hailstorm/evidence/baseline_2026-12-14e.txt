@@ -1,0 +1,39 @@
+### 2026-12-14T09:14:35Z fresh baseline before the master-plan run; tarball e43fcedc; recoverx 25a1df9fc4c6557d6a702b8f0fcc94afb0f5a43a715bb53aafe65c92d07b439d
+### cargo test
+test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+### recsort
+65 passed in 12.03s
+### filehunter
+17 passed, 1 skipped, 15 warnings in 7.39s
+### recoverkit
+2 passed in 0.67s
+### pdf_sizes
+Traceback (most recent call last):
+  File "/home/claude/hailstorm/recoverx/tests/pdf_sizes.py", line 9, in <module>
+    RX, WD = sys.argv[1], pathlib.Path(sys.argv[2])
+             ~~~~~~~~^^^
+IndexError: list index out of range
+### carve_text_models
+Traceback (most recent call last):
+  File "/home/claude/hailstorm/recoverx/tests/carve_text_models.py", line 6, in <module>
+    RX, WD = sys.argv[1], pathlib.Path(sys.argv[2])
+             ~~~~~~~~^^^
+IndexError: list index out of range
+### rar_oracle
+Traceback (most recent call last):
+  File "/home/claude/hailstorm/recoverx/tests/rar_oracle.py", line 98, in <module>
+    sys.exit(main(sys.argv[1], sys.argv[2]))
+                  ~~~~~~~~^^^
+IndexError: list index out of range
+### size_bench
+Traceback (most recent call last):
+  File "/home/claude/hailstorm/recoverx/tests/size_bench.py", line 26, in <module>
+    RX, WD = sys.argv[1], pathlib.Path(sys.argv[2])
+             ~~~~~~~~^^^
+IndexError: list index out of range
+### text_bench
+Traceback (most recent call last):
+  File "/home/claude/hailstorm/recoverx/tests/text_bench.py", line 16, in <module>
+    RX, WD = sys.argv[1], pathlib.Path(sys.argv[2])
+             ~~~~~~~~^^^
+IndexError: list index out of range

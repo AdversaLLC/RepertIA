@@ -1,0 +1,127 @@
+fixtures: {'text': 600, 'png': 300, 'pdf': 200, 'jpeg': 125, 'zip': 169, 'riff': 55, 'gif': 99, 'sqlite': 8, 'bmp': 3, '7z': 4} | generated: 39
+
+== zero image: 81 MiB, 1563 entries, carve 3.4s ==
+type           exact  wrong  missed   truncated heads:   n not carved carved<=head carved LARGER
+7z           4/4          0       0                      0          0            0             0
+bmp          3/3          0       0                      0          0            0             0
+gif         96/98         2       0                      1          1            0             0
+jpeg       116/122        2       4                      3          3            0             0
+pdf        198/198        0       0                      2          2            0             0
+png        293/298        0       5                      2          2            0             0
+riff        49/52         3       0                      3          0            0             3
+sqlite       8/8          0       0                      0          0            0             0
+text       592/600        0       8                      0          0            0             0
+zip        151/155        1       3                     14         14            0             0
+swallowed truth files: 20
+  by hit kind: {'wav': 20}
+   hit at 3944448 wav size 17708 covers real:/usr/local/go1.24.7/src/image/testdata/video-001.cmyk.jpeg
+   hit at 38035456 wav size 37164 covers /usr/local/lib/python3.13/dist-packages/werkzeug/debug/shared/more.png
+   hit at 38035456 wav size 37164 covers real:/usr/local/go1.24.7/src/image/png/testdata/pngsuite/ftbbn2c16.png
+   hit at 38035456 wav size 37164 covers ackages/nvidia/cu13/include/cccl/cuda/__utility/__basic_any/virtcall.h
+   hit at 38035456 wav size 37164 covers real:/usr/share/texlive/texmf-dist/tex/latex/pdfslide/d12.jpg
+   hit at 63426560 wav size 17708 covers .6/lib/ruby/3.1.0/rdoc/generator/template/darkfish/images/arrow_up.png
+   hit at 63426560 wav size 17708 covers e/icons/hicolor/32x32/mimetypes/libreoffice-oasis-drawing-template.png
+   hit at 63426560 wav size 17708 covers r/local/go1.25.1/src/image/testdata/video-001.q50.422.progressive.jpeg
+junk hits: {'text': 1} | bytes: {'text': 979}
+   riff wrong size real:/usr/local/lib/python3.13/dist-packages/scipy/io/tests/data/test-44100Hz-le-1ch-4bytes-early-eof-no-data.wav 72 17708
+   jpeg missed real:/usr/local/go1.24.7/src/image/testdata/video-001.cmyk.jpeg 19477 None
+   jpeg wrong size real:/usr/local/lib/python3.13/dist-packages/docx/templates/default-docx-template/docProps/thumbnail.jpeg 8324 8323
+   gif wrong size real:/opt/npm-tools/node_modules/pdfjs-dist/web/images/loading-icon.gif 2545 2536
+   gif wrong size real:/opt/npm-tools/node_modules/pdfjs-dist/legacy/web/images/loading-icon.gif 2545 2536
+   png missed real:/usr/local/lib/python3.13/dist-packages/werkzeug/debug/shared/more.png 200 None
+   png missed real:/usr/local/go1.24.7/src/image/png/testdata/pngsuite/ftbbn2c16.png 2041 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/nvidia/cu13/include/cccl/cuda/__utility/__basic_any/virtcall.h 6495 None
+   jpeg missed real:/usr/share/texlive/texmf-dist/tex/latex/pdfslide/d12.jpg 42173 None
+   riff wrong size real:/usr/local/lib/python3.13/dist-packages/scipy/io/tests/data/test-44100Hz-le-1ch-4bytes-early-eof.wav 1024 17708
+   png missed real:/opt/rbenv/versions/3.1.6/lib/ruby/3.1.0/rdoc/generator/template/darkfish/images/arrow_up.png 372 None
+   png missed real:/usr/share/icons/hicolor/32x32/mimetypes/libreoffice-oasis-drawing-template.png 438 None
+   jpeg missed real:/usr/local/go1.25.1/src/image/testdata/video-001.q50.422.progressive.jpeg 3506 None
+   text missed real:/opt/node24/include/node/openssl/archs/VC-WIN64A/asm_avx2/include/progs.h 5075 None
+   riff wrong size real:/usr/local/lib/python3.13/dist-packages/scipy/io/tests/data/test-44100Hz-le-1ch-4bytes.wav 17720 17708
+   jpeg wrong size gen:jpeg-mpo-two-images 60951 30322
+   png missed real:/usr/share/texlive/texmf-dist/tex/latex/ghsystem/pictures/ghsystem_explos-4.png 4801 None
+   text missed real:/usr/local/go1.25.1/src/cmd/go/testdata/script/build_GOTMPDIR.txt 1479 None
+   text missed real:/usr/lib/python3/dist-packages/pip/_vendor/requests/help.py 3879 None
+   zip missed real:/opt/apache-maven-3.9.11/lib/maven-model-builder-3.9.11.jar 208642 None
+   zip wrong size real:/usr/local/go1.25.1/src/archive/zip/testdata/comment-truncated.zip 216 217
+   text missed real:/usr/local/lib/python3.13/dist-packages/torch/include/ATen/ops/_add_relu.h 3035 None
+   zip missed real:/usr/local/go1.24.7/src/archive/zip/testdata/utf8-7zip.zip 146 None
+   text missed real:/usr/include/openssl/ripemd.h 1717 None
+   jpeg missed real:/usr/local/go1.24.7/src/image/testdata/video-001.restart2.jpeg 4855 None
+   text missed real:/opt/google-cloud-sdk/lib/third_party/botocore/data/workspaces/2015-04-08/paginators-1.json 1334 None
+   text missed real:/opt/google-cloud-sdk/lib/surface/workbench/schedules/delete.py 3466 None
+   zip missed real:/opt/gradle-8.14.3/lib/kotlin-stdlib-2.0.21.jar 1747660 None
+
+== stale image: 88 MiB, 1563 entries, carve 4.0s ==
+type           exact  wrong  missed   truncated heads:   n not carved carved<=head carved LARGER
+7z           4/4          0       0                      0          0            0             0
+bmp          3/3          0       0                      0          0            0             0
+gif         96/98         2       0                      1          1            0             0
+jpeg       118/122        2       2                      3          3            0             0
+pdf        198/198        0       0                      2          2            0             0
+png        293/298        0       5                      2          2            0             0
+riff        49/52         3       0                      3          0            0             3
+sqlite       8/8          0       0                      0          0            0             0
+text       497/600        0     103                      0          0            0             0
+zip        151/155        1       3                     14         14            0             0
+swallowed truth files: 112
+  by hit kind: {'text': 95, 'wav': 17}
+   hit at 53248 text size 25967 covers clude/node/openssl/archs/darwin64-arm64-cc/asm/include/openssl/pkcs7.h
+   hit at 495616 text size 8685 covers oud-sdk/platform/gsutil/third_party/pyasn1/pyasn1/codec/cer/decoder.py
+   hit at 901120 text size 5232 covers ages/torch/include/ATen/ops/_dyn_quant_pack_4bit_weight_cpu_dispatch.h
+   hit at 978944 text size 8595 covers al/lib/python3.13/dist-packages/sympy/combinatorics/tests/test_util.py
+   hit at 1060864 text size 6962 covers real:/opt/google-cloud-sdk/lib/surface/alloydb/instances/describe.py
+   hit at 3829760 text size 7589 covers real:/opt/google-cloud-sdk/lib/third_party/pyasn1/codec/der/encoder.py
+   hit at 4390912 wav size 17708 covers real:/usr/local/go1.24.7/src/image/testdata/video-001.cmyk.jpeg
+   hit at 4493312 text size 8615 covers sr/local/lib/python3.13/dist-packages/torch/include/ATen/ops/std_ops.h
+junk hits: {'text': 126} | bytes: {'text': 1553734}
+   text missed real:/opt/node22/include/node/openssl/archs/darwin64-arm64-cc/asm/include/openssl/pkcs7.h 21871 None
+   text missed real:/opt/google-cloud-sdk/platform/gsutil/third_party/pyasn1/pyasn1/codec/cer/decoder.py 4589 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/torch/include/ATen/ops/_dyn_quant_pack_4bit_weight_cpu_dispatch.h 1136 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/sympy/combinatorics/tests/test_util.py 4499 None
+   text missed real:/opt/google-cloud-sdk/lib/surface/alloydb/instances/describe.py 2866 None
+   text missed real:/opt/google-cloud-sdk/lib/third_party/pyasn1/codec/der/encoder.py 3493 None
+   riff wrong size real:/usr/local/lib/python3.13/dist-packages/scipy/io/tests/data/test-44100Hz-le-1ch-4bytes-early-eof-no-data.wav 72 17708
+   jpeg missed real:/usr/local/go1.24.7/src/image/testdata/video-001.cmyk.jpeg 19477 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/torch/include/ATen/ops/std_ops.h 4519 None
+   text missed real:/usr/share/vim/vim91/pack/dist/opt/matchit/doc/matchit.txt 19196 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/torch/include/ATen/ops/_use_miopen_ctc_loss.h 1606 None
+   text missed real:/opt/npm-tools/node_modules/d3-format/locale/ar-SA.json 236 None
+   text missed real:/opt/node24/include/node/openssl/archs/BSD-x86/asm_avx2/providers/common/include/prov/der_rsa.h 8332 None
+   text missed real:/opt/google-cloud-sdk/lib/third_party/kubernetes/client/models/v1_node.py 7086 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/lxml/includes/libxslt/attributes.h 957 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/skimage/measure/_regionprops.py 54319 None
+   text missed real:/usr/include/linux/caif/caif_socket.h 5829 None
+   text missed real:/opt/node-tools/node_modules/content-disposition/HISTORY.md 866 None
+   text missed real:/opt/node22/include/node/openssl/archs/darwin-i386-cc/asm_avx2/providers/common/include/prov/der_ecx.h 1864 None
+   text missed real:/usr/lib/gcc/x86_64-linux-gnu/13/include/avxifmaintrin.h 2551 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/pydantic/annotated_handlers.py 4407 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/torch/profiler/_cuspy/trace.py 105512 None
+   jpeg wrong size real:/usr/local/lib/python3.13/dist-packages/docx/templates/default-docx-template/docProps/thumbnail.jpeg 8324 8323
+   text missed real:/usr/local/lib/python3.13/dist-packages/sympy/matrices/tests/test_reductions.py 13385 None
+   text missed real:/opt/google-cloud-sdk/platform/gsutil/gslib/vendored/boto/tests/integration/cognito/sync/__init__.py 1123 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/torch/include/ATen/ops/dot.h 1401 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/pandas/tests/frame/methods/test_to_csv.py 52039 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/sympy/matrices/benchmarks/bench_matrix.py 306 None
+   text missed real:/opt/node24/include/node/openssl/archs/VC-WIN32/asm_avx2/providers/common/include/prov/der_digests.h 6175 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/numpy/lib/tests/test_loadtxt.py 38972 None
+   text missed real:/opt/npm-tools/node_modules/@swc/helpers/_/_skip_first_generator_next/package.json 116 None
+   text missed real:/opt/google-cloud-sdk/lib/surface/container/fleet/scopes/list.py 1701 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/pandas/tests/arrays/sparse/test_reductions.py 9641 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/soupsieve/__init__.py 4581 None
+   text missed real:/opt/ruby-3.2.6/include/ruby-3.2.0/ruby/internal/intern/bignum.h 30764 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/werkzeug/__init__.py 165 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/httpcore2/_async/http_proxy.py 14766 None
+   text missed real:/opt/google-cloud-sdk/platform/gsutil/gslib/vendored/boto/boto/swf/layer2.py 13056 None
+   text missed real:/usr/local/lib/python3.13/dist-packages/torch/include/ATen/ops/mkldnn_adaptive_avg_pool2d_backward_ops.h 2183 None
+   text missed real:/opt/google-cloud-sdk/lib/googlecloudsdk/command_lib/deploy/target_util.py 4342 None
+   ... 81 more
+
+text recall: zero 98.67%  stale 82.83%
+
+RESULT: FAIL
+   AC1: 20 intact non-text fixtures not byte-exact on the zero image
+   AC3: 20 truth files swallowed on the zero image
+   AC2: 18 intact non-text fixtures not byte-exact on the stale image
+   AC3: 112 truth files swallowed on the stale image
+   AC5: text recall on the stale image is more than 1 point below zero-slack

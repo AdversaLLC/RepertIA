@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - chat esportate da WhatsApp con «Esporta chat» (dalla 3.0.6).
+"""JustInTime - chat esportate da WhatsApp con «Esporta chat» (dalla 3.0.6).
 
 Che cosa si legge
 - iOS: `_chat.txt` con righe `[GG/MM/AA, hh:mm:ss] Nome: testo` e allegati `<allegato: NNNNNNNN-PHOTO-….jpg>`.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - posta elettronica (PST/OST, mbox, EML, EMLX, MSG).
+"""JustInTime - posta elettronica (PST/OST, mbox, EML, EMLX, MSG).
 
 (3.0.4) Codice spostato da forense_estesa.py senza modifiche, per avere file più corti. Si carica tramite
 forense_estesa, che ne riesporta i nomi: gli altri moduli continuano a usare «fe.<nome>». I nomi che possono
@@ -459,7 +459,7 @@ def run_archivi(case, con):
             ctx.say(tr("controllo del contenuto: {n_scan} file").format(n_scan=n_scan))
     exe = seven_zip()
     if not exe:
-        print(tr("7-Zip non trovato: apro solo ZIP e tar (reinstalla RepertIA o 'Aggiorna strumenti')."),
+        print(tr("7-Zip non trovato: apro solo ZIP e tar (reinstalla JustInTime o 'Aggiorna strumenti')."),
               flush=True)
     else:
         case.meta.setdefault("tool_versions", {})["7-zip"] = fa.tool_version([exe]) or exe

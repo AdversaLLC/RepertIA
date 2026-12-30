@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0.1) - foto, video e audio degli smartphone e delle memorie di massa: tutti, riconosciuti dal contenuto, con
+"""JustInTime (3.0.1) - foto, video e audio degli smartphone e delle memorie di massa: tutti, riconosciuti dal contenuto, con
 l'app, il programma o la cartella a cui appartengono.
 
 Perché: le app salvano molte immagini e video nelle cache con nomi senza estensione o con estensioni proprie (Glide «.0»,

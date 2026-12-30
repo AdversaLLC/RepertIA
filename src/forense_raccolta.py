@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - raccolta di file in un archivio (3.0.7).
+"""JustInTime - raccolta di file in un archivio (3.0.7).
 
 Esporta i file scelti in UN archivio zip con dentro un manifest che conserva quello che la copia in una cartella
 perde: percorso originale, offset della partizione, inode, stato (cancellato o no), dimensione, le quattro date come le
@@ -36,7 +36,7 @@ from pathlib import Path
 
 from forense_lingua import tr
 
-FORMATO = "RepertIA-raccolta-1"
+FORMATO = "JustInTime-raccolta-1"
 FILE_DI_SERVIZIO = ("manifest.csv", "manifest.json", "LEGGIMI.txt")     # descrivono la raccolta, non sono file del reperto
 COLONNE = ["percorso_originale", "partizione_offset", "inode", "cancellato", "byte", "modificato_utc", "accesso_utc",
            "modifica_metadati_utc", "creato_utc", "sha256", "voce_archivio", "esito"]
@@ -177,7 +177,7 @@ def scrivi(dest, voci, leggi, dati, progress=None, sicuro=None, a_fine_lettura=N
 
 def leggimi(r):
     s = r.get("sorgente") or {}
-    out = [tr("Raccolta di file fatta con RepertIA {v}").format(v=r.get("versione", "")), "",
+    out = [tr("Raccolta di file fatta con JustInTime {v}").format(v=r.get("versione", "")), "",
            tr("Caso: {c}").format(c=r.get("caso", "")), tr("Data della raccolta (UTC): {d}").format(d=r.get("data_utc", "")),
            tr("Operatore: {o}").format(o=r.get("operatore") or tr("non indicato")),
            tr("Sorgente: {s}").format(s=s.get("descrizione", ""))]
@@ -217,7 +217,7 @@ def leggimi(r):
 
 
 def manifest_di(percorso_zip):
-    """Se lo zip è una raccolta di RepertIA: {voce_archivio: riga del manifest} e i dati della raccolta; altrimenti None."""
+    """Se lo zip è una raccolta di JustInTime: {voce_archivio: riga del manifest} e i dati della raccolta; altrimenti None."""
     try:
         with zipfile.ZipFile(percorso_zip) as zf:
             if "manifest.json" not in zf.namelist():

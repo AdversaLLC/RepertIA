@@ -1,0 +1,107 @@
+[
+ {
+  "part": "p1",
+  "path": "Photos/beach.jpg",
+  "sha256": "bf91af84626657013a8178628639b3a0a90ecb77711fceefd0cd5b8665022486",
+  "deleted": false,
+  "size": 167915
+ },
+ {
+  "part": "p1",
+  "path": "Photos/party.jpg",
+  "sha256": "213ca30837b693f22cb3151902ac032bf34a72c1ef7f290bde292bfa2f56b5da",
+  "deleted": true,
+  "size": 169344
+ },
+ {
+  "part": "p1",
+  "path": "Docs/contract.docx",
+  "sha256": "9184c3b97aba64014f87f04990a8e482e6e903e85b0ac7f152063d542f072938",
+  "deleted": false,
+  "size": 1479
+ },
+ {
+  "part": "p1",
+  "path": "Docs/Old/draft.docx",
+  "sha256": "5bb305266c85619ae3869b87bf726343bcb91d6dae80a1e0f490e2cfdca19256",
+  "deleted": true,
+  "size": 1479
+ },
+ {
+  "part": "p1",
+  "path": "Docs/Old/scan.pdf",
+  "sha256": "10f5357bbd121827ea6becd4d8be3cd90f93fabc308bebe038c6b0bae8afc09b",
+  "deleted": true,
+  "size": 40040
+ },
+ {
+  "part": "p1",
+  "path": "Docs/report.pdf",
+  "sha256": "7b9760a866cb90645e1f855e436afffdc16ab694779b132e5fcce3ae325e0fbf",
+  "deleted": false,
+  "size": 20040
+ },
+ {
+  "part": "p1",
+  "path": "notes.txt",
+  "sha256": "3f52ecdac8f8d88dfad0cd6964f603610c29c6cb828c58d40595686c28ee5cf8",
+  "deleted": true,
+  "size": 700
+ },
+ {
+  "part": "p1",
+  "path": "Photos/logo.png",
+  "sha256": "081c174155af4ac1f5241dd3ad1b13787aba991a335415d4b469a777cc75e8ea",
+  "deleted": false,
+  "size": 125847
+ },
+ {
+  "part": "p1",
+  "path": "Photos/copy_of_beach.jpg",
+  "sha256": "0fb8485e3d160ca722034f24d8aa04df0a70b0afc7b634e1b31e3f4b110141c7",
+  "deleted": false,
+  "size": 167726
+ },
+ {
+  "part": "p2",
+  "path": "DCIM/IMG_0001.JPG",
+  "sha256": "ef69c684c4450e9f1d0d2ebf5c2ec1886f7dc3975dddc83a62590eaf59ee2963",
+  "deleted": false,
+  "size": 173489
+ },
+ {
+  "part": "p2",
+  "path": "DCIM/IMG_0002.JPG",
+  "sha256": "54480bb26f5f5ce7174ff5da16669b78a7543e05cd725d2366baf49d68565775",
+  "deleted": true,
+  "size": 174827
+ },
+ {
+  "part": "p2",
+  "path": "DCIM/IMG_0003.JPG",
+  "sha256": "d26766e2a117b53f888cc8c969457527b4967e48d9ea56405696d789dbf24f9d",
+  "deleted": true,
+  "size": 176234
+ },
+ {
+  "part": "p2",
+  "path": "budget.pdf",
+  "sha256": "2b3f3f0b0b1b7c93f444e469e77fd944b55c1e36263837dfc309d8d8a88c0052",
+  "deleted": true,
+  "size": 15040
+ },
+ {
+  "part": "p2",
+  "path": "readme.txt",
+  "sha256": "55a67d99d824efff02a01df25056daecafe4c8ab6cdc8e455a93ae930d3e58d3",
+  "deleted": false,
+  "size": 600
+ },
+ {
+  "part": "unpartitioned",
+  "path": "offset 120586240",
+  "sha256": "718af13038f0fd72099448e9946d52b4c92e896dc9fa4f0bf70bce45bbb036a9",
+  "deleted": true,
+  "size": 45214
+ }
+]

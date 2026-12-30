@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - backup locali di WhatsApp Android (.crypt14, .crypt15) decifrati con la chiave dell'estrazione (dalla 2.20).
+"""JustInTime - backup locali di WhatsApp Android (.crypt14, .crypt15) decifrati con la chiave dell'estrazione (dalla 2.20).
 
 WhatsApp salva ogni notte una copia cifrata del database dei messaggi (`WhatsApp/Databases/msgstore*.db.crypt14`). In
 un'estrazione del file system completo c'è spesso anche la chiave, `com.whatsapp/files/key` (158 byte). Un backup è una

@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - lettura diretta di dischi e pendrive collegati (3.0.7).
+"""JustInTime - lettura diretta di dischi e pendrive collegati (3.0.7).
 
 Oltre alle copie forensi, un caso di tipo «memorie di massa» può avere come sorgente un dispositivo fisico collegato
 al computer (\\\\.\\PhysicalDriveN su Windows, /dev/rdiskN su macOS, /dev/sdX su Linux): serve per guardare subito che
 cosa c'è su un supporto (triage) quando non c'è ancora una copia.
 
 Limiti, da dire sempre a chi lo usa (`AVVERTENZA`):
-- RepertIA apre il dispositivo in sola lettura, ma il sistema operativo può scrivere su un disco appena lo collega
+- JustInTime apre il dispositivo in sola lettura, ma il sistema operativo può scrivere su un disco appena lo collega
   (montaggio dei volumi, registri dei file system, indici): serve un write blocker.
 - Non è una copia forense: i risultati valgono per il contenuto del dispositivo in quel momento e non si possono
   ripetere se il dispositivo cambia o non è più disponibile. L'hash dell'intero dispositivo è facoltativo.
 - Il percorso di un dispositivo (PhysicalDrive3, sdb) passa da un disco all'altro: un caso si riapre solo se modello,
   numero di serie e dimensione del dispositivo collegato sono quelli registrati (`stesso`).
 
-Permessi: per leggere un dispositivo servono i diritti di amministratore. Windows: RepertIA va avviato come
+Permessi: per leggere un dispositivo servono i diritti di amministratore. Windows: JustInTime va avviato come
 amministratore (`riavvia_come_amministratore`). macOS e Linux: basta la sola lettura su quel dispositivo, data con un
 comando che chiede la password (`dai_permesso`: su macOS in una finestra del Terminale, su Linux con pkexec); il
 programma resta senza privilegi.
@@ -39,7 +39,7 @@ IS_MAC = platform.system() == "Darwin"
 SETTORE = 4096                 # le letture si allineano a questo passo (copre i dischi a 512 e a 4096 byte)
 ASSENTE = "dispositivo-non-collegato"     # percorso che non esiste: usato al posto di un dispositivo che non è quello del caso
 
-AVVERTENZA = N_("Lettura diretta di un dispositivo collegato, non di una copia forense. RepertIA lo apre in sola lettura, "
+AVVERTENZA = N_("Lettura diretta di un dispositivo collegato, non di una copia forense. JustInTime lo apre in sola lettura, "
                 "ma il sistema operativo può scrivere sul disco appena viene collegato: usa un write blocker. I risultati "
                 "valgono per il contenuto del dispositivo in questo momento e non si possono ripetere se il dispositivo "
                 "cambia o non è più disponibile: appena possibile fai la copia forense.")
@@ -49,30 +49,30 @@ NOTA_CIFRATI = N_("Se il disco è cifrato (BitLocker, FileVault, LUKS) scegli il
 NOTA_CIFRATI_MAC = N_("Su macOS i volumi APFS di questo computer si leggono attraverso il sistema, dal volume montato: è "
                       "l'unico punto in cui i file sono in chiaro, anche con FileVault. Si vedono i file presenti, non "
                       "quelli cancellati né lo spazio libero; alcune cartelle protette da macOS si leggono solo se "
-                      "RepertIA ha «Accesso completo al disco» (Impostazioni di Sistema, Privacy e sicurezza).")
+                      "JustInTime ha «Accesso completo al disco» (Impostazioni di Sistema, Privacy e sicurezza).")
 MOTIVO_CIFRATO_MAC = N_("non si legge dal dispositivo: su questo Mac i dati del disco interno sono cifrati (FileVault o chip Apple). Usa la voce del volume, qui sotto.")
 # (3.0.8) l'avviso è composto (avvertenza_montato): la parte sull'ultimo accesso dipende dal sistema e da come è montato il volume
 AVVERTENZA_MONTATO = N_("Lettura di un volume MONTATO attraverso il sistema operativo di un computer acceso, non di una copia "
                         "forense. Si vedono solo i file presenti: niente file cancellati né spazio non allocato.")
-AVVERTENZA_MONTATO_FINE = N_("L'avvio di RepertIA lascia tracce sul sistema. I risultati valgono per questo momento e non "
+AVVERTENZA_MONTATO_FINE = N_("L'avvio di JustInTime lascia tracce sul sistema. I risultati valgono per questo momento e non "
                              "si possono ripetere. La cartella del caso deve stare su un altro disco.")
 ACCESSO_SOLA_LETTURA = N_("Il volume risulta montato in sola lettura: la lettura non ne cambia i file né le date.")
-ACCESSO_PROTETTO = N_("Il sistema può scrivere sul volume mentre lo si legge. RepertIA apre i file chiedendo al sistema di non "
+ACCESSO_PROTETTO = N_("Il sistema può scrivere sul volume mentre lo si legge. JustInTime apre i file chiedendo al sistema di non "
                       "aggiornarne la data di ultimo accesso; se per un file il sistema non lo consente, quella data può cambiare.")
 ACCESSO_NON_PROTETTO = N_("Il sistema può scrivere sul volume mentre lo si legge. macOS non permette di aprire un file senza che "
                           "il sistema possa aggiornarne la data di ultimo accesso: sui volumi APFS la aggiorna quando è "
                           "precedente all'ultima modifica del file.")
-ACCESSO_LINUX_UTENTE = N_("Linux lo consente per i file e le cartelle dell'utente che ha avviato RepertIA (per tutti, se è "
+ACCESSO_LINUX_UTENTE = N_("Linux lo consente per i file e le cartelle dell'utente che ha avviato JustInTime (per tutti, se è "
                           "avviato come amministratore): per i file e le cartelle di altri utenti e del sistema la data può "
                           "cambiare.")
-ACCESSO_LINUX_CARTELLE = N_("Su Linux lo stesso vale per le cartelle che RepertIA elenca.")
-ACCESSO_WIN_CARTELLE = N_("Su Windows lo stesso vale per le cartelle che RepertIA elenca.")
+ACCESSO_LINUX_CARTELLE = N_("Su Linux lo stesso vale per le cartelle che JustInTime elenca.")
+ACCESSO_WIN_CARTELLE = N_("Su Windows lo stesso vale per le cartelle che JustInTime elenca.")
 ACCESSO_SENZA_AGGIORNAMENTO = N_("Il sistema può scrivere sul volume mentre lo si legge. Il volume risulta montato senza "
                                  "aggiornamento della data di ultimo accesso (opzione «noatime»): la lettura di file e "
                                  "cartelle non la cambia.")
 ACCESSO_ANNOTATO = N_("La data di ultimo accesso letta prima di aprire ogni file viene annotata nel registro del caso.")
 # (3.0.8) provato su Windows: con l'antivirus attivo i file scaricati da internet cambiano data appena vengono aperti
-ACCESSO_ALTRI = N_("Altri programmi del sistema, come un antivirus con protezione in tempo reale, possono riaprire i file che RepertIA apre e aggiornarne la data: RepertIA la rilegge dopo la lettura e annota nel registro i file per cui è cambiata. Per non aprire i file attraverso il sistema, scegli il disco fra i dischi di questo computer: RepertIA lo legge direttamente.")
+ACCESSO_ALTRI = N_("Altri programmi del sistema, come un antivirus con protezione in tempo reale, possono riaprire i file che JustInTime apre e aggiornarne la data: JustInTime la rilegge dopo la lettura e annota nel registro i file per cui è cambiata. Per non aprire i file attraverso il sistema, scegli il disco fra i dischi di questo computer: JustInTime lo legge direttamente.")
 
 
 def protezione_accesso():
@@ -132,7 +132,7 @@ _RE_MAC_VOL = re.compile(r"/dev/r?(disk\d+s\d+)")
 _RE_LIN_VOL = re.compile(r"/dev/(sd[a-z]+\d+|nvme\d+n\d+p\d+|mmcblk\d+p\d+|vd[a-z]+\d+|xvd[a-z]+\d+|dm-\d+|mapper/[\w.+\-]+)")
 AVVERTENZA_LIVE = N_("Lettura di un disco di QUESTO computer mentre è acceso. Il sistema sta scrivendo sul disco: l'elenco dei file "
                      "può non essere coerente e un file può cambiare tra una lettura e l'altra; non esiste write blocker. Anche "
-                     "l'avvio di RepertIA lascia tracce sul sistema (memoria, registro, file temporanei). I risultati valgono per "
+                     "l'avvio di JustInTime lascia tracce sul sistema (memoria, registro, file temporanei). I risultati valgono per "
                      "questo momento e non si possono ripetere. La cartella del caso deve stare su un altro disco.")
 
 
@@ -185,7 +185,7 @@ def _run(cmd, timeout=30):
 
 
 def _powershell():
-    """PowerShell di Windows con il percorso completo: quando RepertIA gira come amministratore non si deve prendere
+    """PowerShell di Windows con il percorso completo: quando JustInTime gira come amministratore non si deve prendere
     un «powershell» qualsiasi trovato nel PATH."""
     radice = os.environ.get("SystemRoot") or os.environ.get("windir") or "C:/Windows"
     f = Path(radice) / "System32" / "WindowsPowerShell" / "v1.0" / "powershell.exe"
@@ -622,9 +622,9 @@ def comando_permesso(path):
 def come_ottenere(path):
     """Testo per chi non ha i permessi: che cosa fare su questo sistema."""
     if IS_WIN:
-        return tr("Per leggere un dispositivo collegato RepertIA deve essere avviato come amministratore: chiudilo e "
-                  "riavvialo con il tasto destro su RepertIA → «Esegui come amministratore»") + \
-            (tr(", oppure usa il pulsante «Riavvia RepertIA come amministratore».") if avvio_windows() else ".")
+        return tr("Per leggere un dispositivo collegato JustInTime deve essere avviato come amministratore: chiudilo e "
+                  "riavvialo con il tasto destro su JustInTime → «Esegui come amministratore»") + \
+            (tr(", oppure usa il pulsante «Riavvia JustInTime come amministratore».") if avvio_windows() else ".")
     return tr("Per leggere il dispositivo serve il permesso di sola lettura: usa il pulsante «Dai il permesso di sola "
               "lettura» (chiede la password di amministratore) oppure in Terminale esegui: {c}").format(
                   c="sudo " + " ".join(comando_permesso(path)))
@@ -673,13 +673,13 @@ def _permesso_dal_terminale(path, cmd, attesa=120):
         return False
     try:
         d = Path(tempfile.mkdtemp(prefix="repertia_permesso_"))
-        f = d / "RepertIA_permesso.command"
+        f = d / "JustInTime_permesso.command"
         righe = ["#!/bin/sh", "clear",
-                 "echo " + shlex.quote(tr("RepertIA: permesso di sola lettura sul dispositivo {p}").format(p=p)),
+                 "echo " + shlex.quote(tr("JustInTime: permesso di sola lettura sul dispositivo {p}").format(p=p)),
                  "echo " + shlex.quote(tr("Comando: {c}").format(c="sudo " + " ".join(cmd))),
                  "echo " + shlex.quote(tr("Scrivi la password di amministratore del Mac e premi Invio (mentre scrivi non si vede nulla).")),
                  "/usr/bin/sudo " + " ".join(shlex.quote(x) for x in cmd) + " && echo " +
-                 shlex.quote(tr("Fatto: puoi chiudere questa finestra e tornare a RepertIA.")),
+                 shlex.quote(tr("Fatto: puoi chiudere questa finestra e tornare a JustInTime.")),
                  '/bin/rm -f "$0"; /bin/rmdir "$(/usr/bin/dirname "$0")" 2>/dev/null', ""]
         f.write_text("\n".join(righe), encoding="utf-8")
         os.chmod(f, 0o700)
@@ -697,7 +697,7 @@ def _permesso_dal_terminale(path, cmd, attesa=120):
 
 
 def avvio_windows():
-    """Il file che avvia RepertIA su Windows (RepertIA.bat accanto alla cartella del programma), o None."""
+    """Il file che avvia JustInTime su Windows (RepertIA.bat accanto alla cartella del programma), o None."""
     for d in (Path(__file__).resolve().parent.parent, Path(__file__).resolve().parent.parent.parent):
         f = d / "RepertIA.bat"
         if f.exists():
@@ -706,7 +706,7 @@ def avvio_windows():
 
 
 def riavvia_come_amministratore():
-    """Windows: avvia un altro RepertIA come amministratore (Windows chiede la conferma). True se la richiesta è
+    """Windows: avvia un altro JustInTime come amministratore (Windows chiede la conferma). True se la richiesta è
     partita; chi chiama deve poi chiudere questo."""
     if not IS_WIN:
         return False

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - fatture elettroniche italiane (FatturaPA, XML).
+"""JustInTime - fatture elettroniche italiane (FatturaPA, XML).
 
 (3.0.7) Legge il file XML (ordinaria FPA12/FPR12 e semplificata FSM10) e ne prepara una resa a blocchi (titoli,
-coppie voce-valore, tabelle) da cui si ricavano la pagina per l'anteprima e un PDF. La resa è di RepertIA, non il
+coppie voce-valore, tabelle) da cui si ricavano la pagina per l'anteprima e un PDF. La resa è di JustInTime, non il
 foglio di stile dell'Agenzia delle Entrate: l'originale resta il file XML. Gli allegati (base64 dentro il file) si
 decodificano come file contenuti.
 
@@ -22,7 +22,7 @@ from pathlib import Path
 from forense_lingua import tr, N_
 
 MAX_XML = 200 << 20
-AVVERTENZA = N_("Resa grafica di RepertIA dei dati scritti nel file: l'originale è il file XML (scheda Testo). Totali e "
+AVVERTENZA = N_("Resa grafica di JustInTime dei dati scritti nel file: l'originale è il file XML (scheda Testo). Totali e "
                 "dati non sono verificati.")
 _RADICE = re.compile(rb"<(?:[A-Za-z_][\w.\-]*:)?FatturaElettronica(?:Semplificata)?[\s>]")
 

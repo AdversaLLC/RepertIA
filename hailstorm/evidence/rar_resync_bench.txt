@@ -1,0 +1,5 @@
+rar3-subdirs.rar             64 MiB junk x4: all entries found 4/4; mean 1.24s (52 MiB/s)
+rar202-comment-nopsw.rar     64 MiB junk x4: all entries found 4/4; mean 1.24s (52 MiB/s)
+rar3-owner.rar               64 MiB junk x4: all entries found 4/4; mean 1.17s (55 MiB/s)
+rar5-dups.rar                64 MiB junk x4: all entries found 4/4; mean 4.48s (14 MiB/s)
+rar5-subdirs.rar             64 MiB junk x4: all entries found 4/4; mean 4.56s (14 MiB/s)

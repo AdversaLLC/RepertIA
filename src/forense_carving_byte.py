@@ -2,7 +2,7 @@
 
 PhotoRec cerca l'inizio dei file solo all'inizio di ogni settore: un'immagine che comincia a metà settore (file dentro
 altri file, flussi copiati byte per byte, spazio non allocato di supporti con settori «spostati») non viene trovata.
-Sulle immagini NIST CFTT di carving grafico (set 2014 «Byte Shifted» e set 2023 «Non-Aligned») RepertIA ne recuperava 0;
+Sulle immagini NIST CFTT di carving grafico (set 2014 «Byte Shifted» e set 2023 «Non-Aligned») JustInTime ne recuperava 0;
 X-Ways, FTK, DC3 Advanced Carver e Forensic Explorer quasi tutte.
 
 Qui si cercano a livello di byte, nello stesso spazio letto da PhotoRec, le firme di JPEG, PNG, GIF, BMP, TIFF e

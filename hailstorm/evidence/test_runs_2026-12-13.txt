@@ -1,0 +1,40 @@
+### 2026-12-13T17:16:01Z static build 0c1539da06377f3c4067f1f2361f4622bdc447c10fbcdbe511e76d29809ee529
+### carve_text_models.py
+pass         notes.md: byte-exact at offset 8192
+pass         notes.md: extension .md (got .md)
+pass         readme.txt: byte-exact at offset 24576
+pass         readme.txt: extension .txt (got .txt)
+pass         tool.py: byte-exact at offset 32768
+pass         tool.py: extension .py (got .py)
+pass         lib.py: byte-exact at offset 45056
+pass         lib.py: extension .py (got .py)
+pass         cfg.json: byte-exact at offset 53248
+pass         cfg.json: extension .json (got .json)
+pass         run.sh: byte-exact at offset 61440
+pass         run.sh: extension .sh (got .sh)
+pass         exact.txt: byte-exact at offset 69632
+pass         exact.txt: extension .txt (got .txt)
+pass         model.gguf: byte-exact at offset 81920
+pass         model.gguf: extension .gguf (got .gguf)
+pass         model.safetensors: byte-exact at offset 90112
+pass         model.safetensors: extension .safetensors (got .safetensors)
+pass         old.h5: byte-exact at offset 98304
+pass         old.h5: extension .h5 (got .h5)
+pass         new.h5: byte-exact at offset 135168
+pass         new.h5: extension .h5 (got .h5)
+pass         decoy: string table followed by binary is not carved as text
+pass         decoy: 4-byte text is not carved
+pass         no extra carved files (extra at [])
+
+all pass: 0 failed
+### cargo test
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+### rar_oracle
+51 archives checked, 0 failed
+### rar_damage
+185 checks: 181 pass, 0 fail, 4 not checked
+### filehunter
+17 passed, 1 skipped, 15 warnings in 5.25s
+### recoverkit
+2 passed in 0.40s
+### NTFS/FAT bench and recoverkit dry run: NOT RE-RUN (mkntfs, mtools, sleuthkit could not be installed in this session)

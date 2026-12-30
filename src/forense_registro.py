@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (2.20) – verifica a posteriori del registro a catena (audit_log.jsonl).
+"""JustInTime (2.20) – verifica a posteriori del registro a catena (audit_log.jsonl).
 
 Ogni riga del registro (dalla 2.14) porta `n` (numero progressivo) e `prev`, lo SHA-256 della riga precedente così come
 è scritta nel file (la prima: 64 zeri). Questo modulo ricalcola la catena su un registro qualsiasi (anche copiato da un
-altro computer), senza RepertIA installato: serve solo Python 3. Dice:
+altro computer), senza JustInTime installato: serve solo Python 3. Dice:
 
 - se la catena è integra;
 - la prima riga alterata (il suo contenuto non è più quello di cui la riga successiva ha registrato lo SHA-256);
@@ -29,7 +29,7 @@ from pathlib import Path
 
 try:
     from forense_lingua import tr
-except ImportError:                       # usato da solo, senza gli altri file di RepertIA
+except ImportError:                       # usato da solo, senza gli altri file di JustInTime
     def tr(s):
         return s
 
@@ -297,7 +297,7 @@ def esito_breve(R):
 
 def main(argv=None):
     import argparse
-    ap = argparse.ArgumentParser(description=tr("Verifica la catena del registro audit_log.jsonl di un caso di RepertIA"))
+    ap = argparse.ArgumentParser(description=tr("Verifica la catena del registro audit_log.jsonl di un caso di JustInTime"))
     ap.add_argument("registro", help=tr("audit_log.jsonl oppure la cartella del caso"))
     ap.add_argument("--hash-finale", help=tr("hash finale del registro stampato nel report (SHA-256 dell'ultima riga)"))
     ap.add_argument("--voci", type=int, help=tr("numero di voci del registro stampato nel report"))

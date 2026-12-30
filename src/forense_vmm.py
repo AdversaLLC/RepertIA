@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0.4) - adattatore verso la libreria di MemProcFS (vmm.dll, vmm.so, vmm.dylib).
+"""JustInTime (3.0.4) - adattatore verso la libreria di MemProcFS (vmm.dll, vmm.so, vmm.dylib).
 
 MemProcFS (Ulf Frisk, AGPL-3.0) pubblica il suo modulo Python solo per Windows e Linux. Perché l'analisi della RAM sia
-la stessa su Mac, Windows e Linux, RepertIA chiama direttamente la libreria con ctypes, con le funzioni C dichiarate in
+la stessa su Mac, Windows e Linux, JustInTime chiama direttamente la libreria con ctypes, con le funzioni C dichiarate in
 `vmmdll.h` (identico nei tre archivi della release). Questo file offre a `forense_ram.py` gli stessi nomi del modulo
-Python ufficiale, limitati a quelli che RepertIA usa:
+Python ufficiale, limitati a quelli che JustInTime usa:
 
     Vmm(argomenti)            .close()
     vmm.vfs.list(percorso)    -> {nome: {"f_isdir": bool, "size": int}}

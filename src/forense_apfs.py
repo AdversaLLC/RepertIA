@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - volumi APFS (Mac).
+"""JustInTime - volumi APFS (Mac).
 
 The Sleuth Kit non legge APFS: qui i contenitori APFS si leggono con libfsapfs (modulo Python
 pyfsapfs), sempre in sola lettura, direttamente dalla copia forense (raw o E01), senza creare copie.

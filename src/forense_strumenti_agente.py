@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA - strumenti che l'agente IA può chiamare.
+"""JustInTime - strumenti che l'agente IA può chiamare.
 
 (3.0.4) Codice spostato da forense_agent.py senza modifiche, per avere file più corti. Si carica tramite
 forense_agent, che ne riesporta i nomi: gli altri moduli continuano a usare «fa.<nome>». I nomi che possono
@@ -78,7 +78,7 @@ def make_tools(case):
     def case_overview() -> str:
         """Riepilogo del caso: immagine, hash del file della copia, verifica degli hash dei dati acquisiti (per un E01:
         hash registrati all'acquisizione, hash ricalcolati, esito, dati dell'acquisizione), partizioni, file system,
-        sistema operativo, timeline, versione di RepertIA e versioni degli strumenti con cui il caso è stato preparato."""
+        sistema operativo, timeline, versione di JustInTime e versioni degli strumenti con cui il caso è stato preparato."""
         keys = ("image", "sha256", "disk_type", "partitions", "timeline")
         d = {k: case.meta.get(k) for k in keys}
         # (3.0.8) verifica dei dati acquisiti e ambiente di preparazione: senza, l'agente non poteva dire come è stata
@@ -404,10 +404,15 @@ def make_tools(case):
             rows = con.execute(f"SELECT name, type, size, part, img_offset, sha256 FROM carved "
                                f"{cond} ORDER BY img_offset, rowid LIMIT ? OFFSET ?", a + [limit, max(0, int(offset))]).fetchall()
             totale = con.execute(f"SELECT COUNT(*) FROM carved {cond}", a).fetchone()[0]
+            esame = {(r[0], r[1]): r[2:] for r in con.execute("SELECT name, part, tipo, struttura, modello_ia, nome_proposto, "
+                     "duplicato_di FROM carved_esame")} if table_exists(con, "carved_esame") else {}
         finally:
             con.close()
         testa = tr("Per tipo: ") + (", ".join(f"{k} {n}" for k, n in summ) or tr("nessun file recuperato"))
-        out = [tr("- {n} | {ty} | {sz} byte | partizione {p} | byte {off} nell'immagine | SHA-256 {v1}…").format(n=n, ty=ty, sz=sz, p=p, off=off, v1=h[:16]) for n, ty, sz, p, off, h in rows]
+        out = [tr("- {n} | {ty} | {sz} byte | partizione {p} | byte {off} nell'immagine | SHA-256 {v1}…").format(n=n, ty=ty, sz=sz, p=p, off=off, v1=h[:16])
+               + (tr(" | dal contenuto: {t}, struttura {s}").format(t=e[0], s=e[1]) + (tr(", modello di IA") if e[2] else "")
+                  + (tr(", nome proposto {v}").format(v=e[3]) if e[3] else "") + (tr(", duplicato di {v}").format(v=e[4]) if e[4] else "")
+                  if (e := esame.get((n, p))) else "") for n, ty, sz, p, off, h in rows]
         return pagina(out, totale, offset, testa)
 
     def read_carved(name: str, max_chars: int = 8000, start: int = 0) -> str:

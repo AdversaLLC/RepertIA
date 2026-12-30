@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (2.20) – file citati.
+"""JustInTime (2.20) – file citati.
 
 Una riga (artefatto di sistema, riga di iLEAPP/ALEAPP, evento della timeline, allegato di una chat, percorso citato
 dall'agente) spesso nomina un file: «File Path /storage/emulated/0/Pictures/…», un LNK che punta a «C:\\Users\\…»,

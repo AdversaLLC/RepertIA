@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 silvexe
-"""RepertIA (3.0.4) - analisi di un dump della memoria RAM di un computer Windows.
+"""JustInTime (3.0.4) - analisi di un dump della memoria RAM di un computer Windows.
 
 Il motore è MemProcFS (Ulf Frisk, AGPL-3.0), caricato solo qui: legge il dump in sola lettura e ne ricava processi,
 connessioni di rete, moduli, driver, attività pianificate, utenti e dati del sistema. I risultati vanno nella tabella
@@ -54,7 +54,7 @@ def cartelle_motore():
 
 
 def carica():
-    """Il motore: l'adattatore di RepertIA (forense_vmm.py) sulla libreria di MemProcFS, lo stesso su Mac, Windows e
+    """Il motore: l'adattatore di JustInTime (forense_vmm.py) sulla libreria di MemProcFS, lo stesso su Mac, Windows e
     Linux; oppure RamNonDisponibile con il motivo. Un modulo `memprocfs` già caricato (il motore finto del collaudo)
     ha la precedenza; il modulo Python ufficiale non si cerca, perché non esiste per tutti i sistemi."""
     if sys.modules.get("memprocfs") is not None:
@@ -814,7 +814,7 @@ def leggi_servizi(vmm):
 # ------------------------------------------------------------------ simboli di debug di Windows (solo su richiesta)
 #
 # Alcune funzioni di MemProcFS (lo stato dei servizi, tra le altre) hanno bisogno dei simboli di debug del Windows del
-# dump, che Microsoft pubblica sul suo server dei simboli. Durante l'analisi di un caso RepertIA non va mai in rete: i
+# dump, che Microsoft pubblica sul suo server dei simboli. Durante l'analisi di un caso JustInTime non va mai in rete: i
 # simboli si scaricano solo dalla pagina iniziale, senza un caso aperto, dopo che l'analista ha accettato le condizioni
 # di Microsoft. Restano in una cartella locale (Symbols, accanto al motore) e da lì MemProcFS li usa anche senza rete.
 # Al server arrivano solo nome e identificativo dei file di simboli richiesti (dicono quale versione di Windows è),
@@ -856,9 +856,9 @@ def simboli_non_salvabili(motore, scrivibile=None):
     if _motore_scrivibile(motore) if scrivibile is None else scrivibile:
         return ""
     if "/AppTranslocation/" in Path(motore).as_posix():
-        return tr("macOS sta eseguendo RepertIA da una posizione temporanea di sola lettura, quindi i simboli non si possono "
-                  "salvare. Chiudi RepertIA, sposta RepertIA.app con il Finder in Applicazioni o in un'altra cartella e riaprila.")
-    return tr("RepertIA non può scrivere nella cartella in cui salva i simboli ({c}). Sposta RepertIA in una cartella in "
+        return tr("macOS sta eseguendo JustInTime da una posizione temporanea di sola lettura, quindi i simboli non si possono "
+                  "salvare. Chiudi JustInTime, sposta RepertIA.app con il Finder in Applicazioni o in un'altra cartella e riaprila.")
+    return tr("JustInTime non può scrivere nella cartella in cui salva i simboli ({c}). Sposta JustInTime in una cartella in "
               "cui il tuo utente può scrivere e riaprila.").format(c=motore)
 
 
@@ -884,10 +884,10 @@ def simboli_stato():
 # (3.0.5) Linux: MemProcFS (5.19.3 e 5.19.4), caricato come libreria da Python, non usa la cartella Symbols accanto a vmm.so.
 # vmm/pdb.c (PDB_Initialize_InitialValues) cerca «Symbols» accanto al programma in esecuzione (l'eseguibile di Python:
 # il nome del modulo ricavato in oscompatibility.c non porta a vmm.so) e, se lì non può scrivere, usa /tmp: i simboli
-# scaricati finivano in /tmp/<nome.pdb>/…, RepertIA vedeva «0 MB» e al riavvio andavano persi. Rimedio senza toccare la
+# scaricati finivano in /tmp/<nome.pdb>/…, JustInTime vedeva «0 MB» e al riavvio andavano persi. Rimedio senza toccare la
 # libreria: dopo lo scarico le cartelle create in /tmp si spostano in Symbols, e prima di ogni apertura in /tmp si
 # mette, per ogni cartella di simboli già scaricata, un collegamento a quella di Symbols. Solo cartelle e collegamenti
-# dell'utente che esegue RepertIA; su Mac e Windows queste funzioni non fanno nulla.
+# dell'utente che esegue JustInTime; su Mac e Windows queste funzioni non fanno nulla.
 SIMBOLI_TMP = Path("/tmp")
 
 
@@ -997,7 +997,7 @@ def scarica_simboli(dump, accetto, progress=None):
             dice({"msg": tr("Simboli scaricati finora: {n} MB").format(n=round(n / 1e6, 1)), "fatti": n})
             time.sleep(2)
         _simboli_linux_raccogli(motore)     # (3.0.5) prima di leggere i servizi, che cercano il pdb in Symbols
-        if not righe:                       # Mac e Linux: l'elenco di MemProcFS resta vuoto, lo legge RepertIA
+        if not righe:                       # Mac e Linux: l'elenco di MemProcFS resta vuoto, lo legge JustInTime
             righe = len(leggi_servizi_memoria(vmm, s))
     finally:
         try:
@@ -1054,7 +1054,7 @@ def _scarica_simboli_a_parte(dump, progress=None):
 
 
 def leggi_servizi_memoria(vmm, sistema):
-    """Servizi con lo stato letti da RepertIA nella memoria di services.exe (forense_ram_servizi.py), quando MemProcFS
+    """Servizi con lo stato letti da JustInTime nella memoria di services.exe (forense_ram_servizi.py), quando MemProcFS
     non dà il suo elenco: succede su Mac e Linux, anche con i simboli nella cartella locale. Stessi campi di
     leggi_servizi_stato; lista vuota se i simboli non ci sono o un controllo non passa. Mai rete."""
     m = carica()
@@ -1253,7 +1253,7 @@ def run(case, con, say=print):
         servizi = [d for d in leggi_servizi_stato(vmm) if not d["tipo"].startswith("DRV")]      # i driver hanno la loro categoria
         fonte_servizi = "RAM: /sys/services/services.txt"
         if not servizi:
-            # Mac e Linux: MemProcFS non trova il simbolo dell'elenco dei servizi; con i simboli in locale lo legge RepertIA
+            # Mac e Linux: MemProcFS non trova il simbolo dell'elenco dei servizi; con i simboli in locale lo legge JustInTime
             servizi = [d for d in leggi_servizi_memoria(vmm, s) if not d["tipo"].startswith("DRV")]
             fonte_servizi = "RAM: memoria di services.exe (elenco dei servizi)"
         if servizi:
@@ -1278,8 +1278,8 @@ def run(case, con, say=print):
                        f"RAM: registro HKLM\\SYSTEM\\{d['insieme']}\\Services\\{d['nome']}", d)
             avvisi.append(tr("Servizi: {n} letti dalla configurazione nel registro in memoria (la data è l'ultima scrittura della chiave). "
                              "Lo stato di esecuzione al momento dell'acquisizione non è disponibile: servirebbero i simboli di debug "
-                             "di Windows, che RepertIA non scarica.").format(n=n["servizi"]) if n["servizi"] else
-                          tr("Servizi: nessun dato (servono i simboli di debug di Windows, che RepertIA non scarica durante l'analisi)."))
+                             "di Windows, che JustInTime non scarica.").format(n=n["servizi"]) if n["servizi"] else
+                          tr("Servizi: nessun dato (servono i simboli di debug di Windows, che JustInTime non scarica durante l'analisi)."))
         eventi = {}
         if completa:
             say(tr("  timeline della memoria..."))

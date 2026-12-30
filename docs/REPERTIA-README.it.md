@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/repertia-icon.png" alt="Icona di RepertIA" width="128" height="128">
+  <img src="media/repertia-icon.png" alt="Icona di RepertIA" width="128" height="128">
 </p>
 
 <h1 align="center">RepertIA</h1>
@@ -16,7 +16,7 @@
 
 🇬🇧 **English version: [README.md](README.md)**
 
-![RepertIA: un volo dimostrativo simulato animato sulla mappa locale](docs/media/repertia-demo.gif)
+![RepertIA: un volo dimostrativo simulato animato sulla mappa locale](media/repertia-demo.gif)
 
 🎬 **Guarda la demo** (dati di prova da un'immagine pubblica di Josh Hickman e un volo simulato, dichiarati nel video). Da scaricare: [italiano](https://github.com/silvexe/RepertIA/releases/download/v3.0.8/RepertIA-demo-3.0.8-it.mp4) · [inglese](https://github.com/silvexe/RepertIA/releases/download/v3.0.8/RepertIA-demo-3.0.8-en.mp4)
 
@@ -51,10 +51,10 @@ create. Le prove le abbiamo fatte noi, e pubblichiamo dati, metodo e [script](to
 
 | Prova | Dati di riferimento | Risultato |
 |---|---|---|
-| **Recupero dei file cancellati** | 90 immagini NIST CFTT «Deleted File Recovery» | File completi e giusti: **primo o pari al primo** rispetto ai rapporti pubblicati, su FAT, exFAT, NTFS ed ext. Su exFAT **tutti** (273/273 e 376/376) → [dettagli](docs/prove/nist-dfr-carving.it.md) |
-| **Carving di immagini** | 26 immagini NIST CFTT «Graphic File Carving» (2014 e 2023) | File interi, anche non allineati ai settori: **pari al miglior risultato pubblicato**, zero falsi positivi. File frammentati del 2014: **sotto** il migliore → [dettagli](docs/prove/nist-dfr-carving.it.md) |
-| **Caso completo** | NIST CFReDS «Data Leakage» (PC, chiavetta, CD-R), 60 domande con le risposte ufficiali | **53 domande verificate sulle immagini: risposte uguali a quelle NIST**, salvo poche differenze, spiegate, tra i dati delle immagini e le risposte NIST (e un messaggio di posta nello spazio non usato dell'OST, che RepertIA non legge); le altre 7 sono di ragionamento dell'analista. Sette difetti trovati e corretti → [dettagli](docs/prove/nist-data-leakage.it.md) |
-| **Smartphone** | Android 14 e iOS 17 di Joshua Hickman, con il diario delle azioni | **Tutte le 262 azioni presenti nei dati dei telefoni** ritrovate, con i dati giusti anche dove il diario sbaglia verso, ora o numero (5 casi). Le altre 2 annotate nel diario non sono nel registro del telefono → [dettagli](docs/prove/smartphone-hickman.it.md) |
+| **Recupero dei file cancellati** | 90 immagini NIST CFTT «Deleted File Recovery» | File completi e giusti: **primo o pari al primo** rispetto ai rapporti pubblicati, su FAT, exFAT, NTFS ed ext. Su exFAT **tutti** (273/273 e 376/376) → [dettagli](prove/nist-dfr-carving.it.md) |
+| **Carving di immagini** | 26 immagini NIST CFTT «Graphic File Carving» (2014 e 2023) | File interi, anche non allineati ai settori: **pari al miglior risultato pubblicato**, zero falsi positivi. File frammentati del 2014: **sotto** il migliore → [dettagli](prove/nist-dfr-carving.it.md) |
+| **Caso completo** | NIST CFReDS «Data Leakage» (PC, chiavetta, CD-R), 60 domande con le risposte ufficiali | **53 domande verificate sulle immagini: risposte uguali a quelle NIST**, salvo poche differenze, spiegate, tra i dati delle immagini e le risposte NIST (e un messaggio di posta nello spazio non usato dell'OST, che RepertIA non legge); le altre 7 sono di ragionamento dell'analista. Sette difetti trovati e corretti → [dettagli](prove/nist-data-leakage.it.md) |
+| **Smartphone** | Android 14 e iOS 17 di Joshua Hickman, con il diario delle azioni | **Tutte le 262 azioni presenti nei dati dei telefoni** ritrovate, con i dati giusti anche dove il diario sbaglia verso, ora o numero (5 casi). Le altre 2 annotate nel diario non sono nel registro del telefono → [dettagli](prove/smartphone-hickman.it.md) |
 
 Non è una certificazione: NIST e Joshua Hickman non hanno provato RepertIA. Abbiamo usato i loro dati pubblici.
 
@@ -62,13 +62,13 @@ Non è una certificazione: NIST e Joshua Hickman non hanno provato RepertIA. Abb
 
 *Schermate reali di RepertIA, realizzate con dati di prova pubblici o costruiti e nomi di fantasia.*
 
-![Albero del file system con una voce cancellata](docs/img/it/risultati.jpg)
+![Albero del file system con una voce cancellata](img/it/risultati.jpg)
 
 ### Che cosa si può caricare
 
 | Memorie di massa | Smartphone |
 |---|---|
-| <img src="docs/img/it/carica-memorie.jpg" alt="Scelta della copia forense di un disco" width="420"> | <img src="docs/img/it/carica-smartphone.jpg" alt="Scelta dell'estrazione di uno smartphone" width="420"> |
+| <img src="img/it/carica-memorie.jpg" alt="Scelta della copia forense di un disco" width="420"> | <img src="img/it/carica-smartphone.jpg" alt="Scelta dell'estrazione di uno smartphone" width="420"> |
 | Copie forensi di dischi, SSD, pendrive e schede: E01, raw/dd, img, dmg | Estrazioni del file system completo di iPhone e Android (Cellebrite, GrayKey, altri): zip, tar, tar.gz o cartella. Facoltativi: portachiavi e sysdiagnose di iOS |
 
 Dalla 3.0.8 ogni pacchetto ha un **avvio portatile**: lo si estrae su una pendrive o su un disco esterno e lo si avvia dal computer da esaminare, senza installare nulla e senza rete (`RepertIA portatile.bat`, `Avvia RepertIA portatile.command`, `RepertIA-portatile.sh`). Casi, impostazioni e file temporanei restano sul disco esterno, e il caso e il report riportano che RepertIA è stato avviato così. Da lì si può approfondire con le stesse funzioni dell'uso normale, perché i pacchetti di Mac, Windows e Linux (Intel/AMD a 64 bit) contengono gli stessi strumenti. Nel triage di un volume montato RepertIA apre file e cartelle chiedendo al sistema di non spostarne la data di **ultimo accesso** (Windows e Linux; macOS non ha un equivalente), annota nel registro la data di partenza di ogni file aperto e, se dopo la lettura è cambiata, lo scrive.
@@ -77,7 +77,7 @@ Dalla 3.0.7 anche il **triage dei dischi**, senza farne prima la copia: dischi e
 
 | Scelta del dispositivo | Acquisizione selettiva |
 |---|---|
-| <img src="docs/img/it/dispositivo.jpg" alt="Scelta di un disco o di una pendrive collegati" width="420"> | <img src="docs/img/it/acquisizione-selettiva.jpg" alt="Acquisizione selettiva dei file scelti" width="420"> |
+| <img src="img/it/dispositivo.jpg" alt="Scelta di un disco o di una pendrive collegati" width="420"> | <img src="img/it/acquisizione-selettiva.jpg" alt="Acquisizione selettiva dei file scelti" width="420"> |
 | Solo i dispositivi esterni, con modello, dimensione e avvertenza sul write blocker (dispositivo di prova) | I file scelti in un archivio con manifest e impronte |
 
 Dalla 3.0.6 anche le **chat esportate da WhatsApp** («Esporta chat» di iPhone e Android, zip o cartella, con o senza media): come sorgente logica o, in ogni tipo di caso, con un'analisi aggiuntiva che le cerca anche dentro gli zip. Nelle copie di dischi e di smartphone un avviso all'apertura del caso dice quante ce ne sono e apre la finestra di scelta. Gli orari restano l'ora del telefono finché non si sceglie di adeguarli al fuso del caso.
@@ -86,7 +86,7 @@ Dalla 3.0.4 anche i **dump della memoria RAM** di computer Windows (raw, mem, vm
 
 | Scelta del dump | Processi in memoria |
 |---|---|
-| <img src="docs/img/it/carica-ram.jpg" alt="Scelta di un dump della memoria RAM" width="420"> | <img src="docs/img/it/ram.jpg" alt="Processi letti da un dump della memoria RAM" width="420"> |
+| <img src="img/it/carica-ram.jpg" alt="Scelta di un dump della memoria RAM" width="420"> | <img src="img/it/ram.jpg" alt="Processi letti da un dump della memoria RAM" width="420"> |
 | Il dump si indica come una copia forense, con la casella «È un dump della memoria RAM» | Ogni processo con PID, riga di comando, processo padre e utente (dump pubblico di prova) |
 
 Dalla 3.0.2 anche **🗂️ Sorgente logica**: file già raccolti da altri (zip, tar, tar.gz, 7z, rar, immagini logiche AD1 di FTK Imager con gli hash di FTK ricontrollati file per file, immagini di CD/DVD ISO 9660 e UDF, una cartella).
@@ -98,46 +98,46 @@ Dalla 3.0.2 anche **🗂️ Sorgente logica**: file già raccolti da altri (zip,
 
 **Timeline**: dalla 3.0.4 in una pagina a sé, dal pulsante in alto; grafico dell'attività ed eventi, con filtri per data, evento e fonte.
 
-<img src="docs/img/it/timeline.jpg" alt="Timeline" width="800">
+<img src="img/it/timeline.jpg" alt="Timeline" width="800">
 
 **Ricerca**: parole, espressioni regolari o hash, fino ai byte grezzi della copia.
 
-<img src="docs/img/it/ricerca.jpg" alt="Ricerca" width="800">
+<img src="img/it/ricerca.jpg" alt="Ricerca" width="800">
 
 **Chat**: conversazioni con database, tabella e riga di ogni messaggio. Qui iMessage da un'immagine pubblica di prova.
 
-<img src="docs/img/it/chat.jpg" alt="Vista chat" width="800">
+<img src="img/it/chat.jpg" alt="Vista chat" width="800">
 **Chat esportate da WhatsApp** (3.0.6): le chat salvate con «Esporta chat», con allegati, chi ha esportato e fuso dichiarato. Qui una chat inventata.
 
-<img src="docs/img/it/chat-esportate.jpg" alt="Chat esportata da WhatsApp" width="800">
+<img src="img/it/chat-esportate.jpg" alt="Chat esportata da WhatsApp" width="800">
 
 **Fatture elettroniche e file firmati** (3.0.7): le fatture XML si leggono a tabelle, anche dentro un `.p7m`; dei file firmati si vede il documento con firmatario e data (la firma non viene verificata, e RepertIA lo dichiara). Qui una fattura inventata.
 
-<img src="docs/img/it/fattura.jpg" alt="Fattura elettronica mostrata a tabelle" width="800">
+<img src="img/it/fattura.jpg" alt="Fattura elettronica mostrata a tabelle" width="800">
 
 **Mosaico dei video** (3.0.7): 16 fotogrammi a intervalli regolari, ognuno con il suo istante, per farsi un'idea del filmato senza riprodurlo.
 
-<img src="docs/img/it/mosaico.jpg" alt="Mosaico di un video" width="800">
+<img src="img/it/mosaico.jpg" alt="Mosaico di un video" width="800">
 
 **Sysdiagnose di iOS**: acquisiti a parte e letti con iLEAPP.
 
-<img src="docs/img/it/sysdiagnose.jpg" alt="Righe dei sysdiagnose" width="800">
+<img src="img/it/sysdiagnose.jpg" alt="Righe dei sysdiagnose" width="800">
 
 **Portachiavi**: password, chiavi e token restano nascosti; mostrarne uno viene registrato (portachiavi finto).
 
-<img src="docs/img/it/valori-segreti.jpg" alt="Valori segreti nascosti" width="800">
+<img src="img/it/valori-segreti.jpg" alt="Valori segreti nascosti" width="800">
 
 **Sistema operativo in evidenza** (3.0.8): per ogni partizione con un sistema, tipo, versione e data di installazione con la fonte, nel pannello del caso, nel Riepilogo e nel report. Qui l'immagine pubblica M57-Jean.
 
-<img src="docs/img/it/sistema-operativo.jpg" alt="Riquadro del sistema operativo nel pannello del caso" width="800">
+<img src="img/it/sistema-operativo.jpg" alt="Riquadro del sistema operativo nel pannello del caso" width="800">
 
 **Conversazione esportata** (3.0.8): domande e risposte dell'IA in un documento HTML, PDF o Word da allegare a una relazione, con i dati del caso, il modello usato e l'avvertenza che le risposte vanno verificate.
 
-<img src="docs/img/it/esporta-conversazione.jpg" alt="Finestra per esportare la conversazione" width="800">
+<img src="img/it/esporta-conversazione.jpg" alt="Finestra per esportare la conversazione" width="800">
 
 **Reperti dell'IA**: ogni reperto nasce «da verificare» finché l'analista non lo conferma. Qui il n. 1 contiene un errore vero del modello, un'ora locale indicata come UTC: per questo va controllato.
 
-<img src="docs/img/it/reperti.jpg" alt="Reperti dell'IA da verificare e verificati" width="320">
+<img src="img/it/reperti.jpg" alt="Reperti dell'IA da verificare e verificati" width="320">
 
 </details>
 
@@ -198,7 +198,7 @@ scarica solo i sorgenti, non il programma da installare.
 
 Interfaccia, report e testi dei casi **in italiano o in inglese** (la lingua di ogni caso si sceglie alla creazione). Dalla 3.0.7 al primo avvio l'interfaccia è in inglese: l'italiano si sceglie dal menu della lingua in alto a destra e resta ricordato.
 
-Documentazione completa: [src/README.md](src/README.md) (in inglese: [docs/MANUAL.md](docs/MANUAL.md)). Metodo, collaudi e limiti
+Documentazione completa: [src/README.md](src/README.md) (in inglese: [docs/MANUAL.md](MANUAL.md)). Metodo, collaudi e limiti
 noti: [VALIDAZIONE.md](VALIDAZIONE.md) (in inglese: [VALIDATION.md](VALIDATION.md)).
 
 ## Scaricare e installare
@@ -291,7 +291,7 @@ cd RepertIA/src
 python3 forense_gui.py          # Python 3.12; servono The Sleuth Kit, libewf e i moduli libyal (vedi src/README.md)
 ```
 
-Come costruire i pacchetti: [docs/COSTRUZIONE.md](docs/COSTRUZIONE.md).
+Come costruire i pacchetti: [docs/COSTRUZIONE.md](COSTRUZIONE.md).
 
 ## IA, tracciabilità e normativa
 
